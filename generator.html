@@ -296,8 +296,8 @@ return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="v
  apply('red');
  button.addEventListener('click',()=>apply(root.dataset.theme==='blue'?'red':'blue'));
 })();
-</script>
-<script src="film-motion.js" defer></script>
+<\/script>
+<script src="film-motion.js" defer><\/script>
 </body></html>`;
 }
 function render(){const doc=build(data());$("preview").srcdoc=doc;$("download").dataset.html=doc;}
