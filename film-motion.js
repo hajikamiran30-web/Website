@@ -5,12 +5,12 @@
  const home=!!document.querySelector('.earth-intro')||!!document.querySelector('.cinema-tour');
  const candidates=home
   ?['.hero','.immersive-showcase','.cinema-tour','#leistungen','#ablauf','#preise','.band','#kontakt','.footer']
-  :['.intro','.notice','.workspace .panel','.workspace .preview-panel','.section','.contact','.footer'];
+  :['.hero','.intro','.notice','.workspace .panel','.workspace .preview-panel','.section','.contact','.footer'];
  const scenes=[...new Set(candidates.flatMap(sel=>[...document.querySelectorAll(sel)]))].filter(el=>!el.closest('iframe'));
  scenes.forEach((el,i)=>{el.classList.add('wp-film-scene');el.dataset.filmIndex=String(i);el.dataset.filmWord=el.dataset.filmWord||(['THE OPENING','WORLDS','CRAFT','THE PROCESS','DETAILS','NEXT CHAPTER','THE ENDING'][i%7]);el.dataset.filmTitle=el.dataset.filmTitle||el.dataset.filmWord});
  const revealSelector=home
   ?'.hero .hero-copy,.hero .visual,.immersive-showcase .wrap,.cinema-tour .cinema-sticky,#leistungen .heading,#leistungen .card,#ablauf .heading,#ablauf .steps article,#preise h2,#preise .test-note,.band .wrap,#kontakt h2,#kontakt .test-note,.footer .wrap'
-  :['.intro h1','.intro p','.notice','.workspace .panel h2','.workspace .ai-card','.workspace .preview-panel','.section h2','.contact h2','.footer .wrap'].join(',');
+  :['.hero h1','.hero p','.hero .cta','.intro h1','.intro p','.notice','.workspace .panel h2','.workspace .ai-card','.workspace .preview-panel','.section h2','.contact h2','.footer .wrap'].join(',');
  const reveals=[...document.querySelectorAll(revealSelector)];
  reveals.forEach((el,i)=>{el.classList.add('wp-film-reveal');el.style.setProperty('--wp-delay',(i%4)*85+'ms')});
  const grain=document.createElement('div');grain.className='wp-film-grain';grain.setAttribute('aria-hidden','true');
