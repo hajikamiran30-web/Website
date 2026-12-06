@@ -246,6 +246,47 @@ input::placeholder,textarea::placeholder{color:#777784}
 @media(max-width:700px){nav{background:#0d0d12;border-color:var(--site-line)}.hero{padding:55px 0 40px}.visual{height:310px}.immersive-grid{gap:18px}.portal-wrap{min-height:340px}.test-banner{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.visual-eye,.visual-eye:before,.visual-tower:after{animation:none!important}}
 
+
+/* Cinematic real-estate scroll experience — desktop-first, responsive */
+.cinema-tour{--cinema-accent:var(--theme-accent,#ff334f);position:relative;background:#07080b;color:#fff;isolation:isolate}
+.cinema-tour-head{max-width:1180px;margin:auto;padding:clamp(58px,8vw,100px) 28px 34px}
+.cinema-tour-head .eyebrow{color:var(--cinema-accent);letter-spacing:2px;font-weight:800;font-size:11px}
+.cinema-tour-head h2{font-size:clamp(34px,5vw,68px);line-height:.98;letter-spacing:-.045em;max-width:760px;margin:18px 0}
+.cinema-tour-head h2 span{color:var(--cinema-accent)}
+.cinema-tour-head p{max-width:580px;color:#b8bac4;line-height:1.8}
+.cinema-track{height:260vh;position:relative}
+.cinema-sticky{position:sticky;top:0;height:100svh;min-height:620px;max-height:1000px;overflow:hidden;background:#111}
+.cinema-scene{position:absolute;inset:0;opacity:0;transform:scale(1.075);transition:opacity 1s ease,transform 1.8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.cinema-scene.is-active{opacity:1;transform:scale(1);pointer-events:auto}
+.cinema-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08090df2 0%,#08090d9c 42%,#08090d18 100%),linear-gradient(0deg,#08090dcc,transparent 55%);z-index:2}
+.cinema-art{position:absolute;inset:0;overflow:hidden;background:linear-gradient(145deg,#8c6b52,#d6a77a 38%,#26364a 75%,#10141e)}
+.cinema-sun{position:absolute;width:24vw;min-width:180px;aspect-ratio:1;border-radius:50%;right:19%;top:8%;background:radial-gradient(circle,#fff6dc 0 4%,#ffd49a 24%,#f4a35e66 58%,transparent 72%);filter:blur(2px);box-shadow:0 0 100px #ffbd8055}
+.cinema-skyline{position:absolute;inset:auto 0 0;height:77%;display:flex;align-items:flex-end;justify-content:center;gap:1.6%;padding:0 5%;perspective:900px}
+.cinema-tower{position:relative;flex:1;max-width:17%;height:65%;border:1px solid #e8c9a477;background:linear-gradient(90deg,#1c2633,#66717c 28%,#c2a58a 52%,#38404c 78%,#171d28);box-shadow:inset 12px 0 24px #fff2,0 0 30px #0005;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.cinema-tower:nth-child(2){height:92%;max-width:19%;background:linear-gradient(90deg,#202a37,#9b8a7a 35%,#e0c3a0 53%,#4a5867 82%,#171d28)}
+.cinema-tower:nth-child(3){height:76%}.cinema-tower:nth-child(4){height:57%}.cinema-tower:nth-child(5){height:83%}
+.cinema-tower:after{content:"";position:absolute;inset:5% 13%;background:repeating-linear-gradient(0deg,transparent 0 18px,#ffd9a777 19px 22px),repeating-linear-gradient(90deg,transparent 0 22px,#11182766 23px 25px);mix-blend-mode:screen;animation:cinemaLights 5s ease-in-out infinite alternate}
+.cinema-villa{position:absolute;right:9%;bottom:0;width:min(47vw,660px);height:57%;background:linear-gradient(100deg,#332a27,#a68a72 22%,#e2c5a1 48%,#68594e 75%,#1d242d);clip-path:polygon(0 22%,50% 0,100% 22%,100% 100%,0 100%);box-shadow:0 0 80px #ffbd8044}
+.cinema-villa:before{content:"";position:absolute;inset:25% 8% 0;background:repeating-linear-gradient(90deg,transparent 0 17%,#f4d7ae 18% 19%,#151c25 20% 22%,transparent 23% 34%),repeating-linear-gradient(0deg,transparent 0 28%,#e8c69b 29% 31%,#1b2029 32% 35%,transparent 36%);border:8px solid #282b30;box-shadow:inset 0 0 40px #ffd9a855}
+.cinema-villa:after{content:"";position:absolute;left:45%;bottom:0;width:13%;height:45%;background:linear-gradient(90deg,#151b24,#c6a17b,#222);border:2px solid #e6c9a4}
+.cinema-interior{position:absolute;inset:0;background:linear-gradient(90deg,#151a21,#80654d 28%,#e0b98b 58%,#342b29 100%)}
+.cinema-interior:before{content:"";position:absolute;inset:0 0 0 48%;background:linear-gradient(90deg,#151c23 0 3%,#f5c990 3.5% 4%,#202831 4.5% 7%,transparent 7.5%),repeating-linear-gradient(90deg,transparent 0 24%,#fff0d422 25% 26%,transparent 27% 48%)}
+.cinema-interior:after{content:"";position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(175deg,transparent,#120f0ddd),repeating-linear-gradient(90deg,#d9b48b22 0 2px,transparent 2px 90px)}
+.cinema-copy{position:absolute;z-index:4;left:max(6vw,calc((100vw - 1180px)/2));top:50%;transform:translateY(-42%);max-width:min(48%,590px)}
+.cinema-copy small{color:#ffd4a2;letter-spacing:3px;font-size:11px;font-weight:800}
+.cinema-copy h3{font-size:clamp(42px,6.6vw,92px);line-height:.91;letter-spacing:-.055em;margin:20px 0;text-transform:uppercase;text-shadow:0 6px 40px #0008}
+.cinema-copy p{color:#eee0d1;max-width:390px;line-height:1.7;font-size:clamp(13px,1.3vw,16px)}
+.cinema-index{position:absolute;z-index:5;right:6%;bottom:9%;display:flex;gap:9px}
+.cinema-index i{width:34px;height:3px;background:#ffffff55;transition:background .3s,width .3s}
+.cinema-index i.is-active{width:58px;background:var(--cinema-accent)}
+.cinema-caption{position:absolute;z-index:5;right:6%;top:9%;font-size:10px;letter-spacing:2px;color:#fff9}
+:root[data-theme="blue"] .cinema-tour{--cinema-accent:#4b83ff}
+:root[data-theme="blue"] .cinema-tour-head h2 span{color:#70a0ff}
+@keyframes cinemaLights{to{opacity:.95;filter:brightness(1.3)}}
+@media(min-width:1200px){.cinema-sticky{min-height:720px}.cinema-copy{left:max(8vw,calc((100vw - 1180px)/2))}.cinema-villa{height:64%;width:min(50vw,760px)}}
+@media(max-width:760px){.cinema-track{height:220vh}.cinema-sticky{min-height:600px}.cinema-scene:before{background:linear-gradient(0deg,#08090df5 0%,#08090d88 58%,#08090d12 100%)}.cinema-copy{left:7%;right:7%;top:auto;bottom:15%;transform:none;max-width:86%}.cinema-copy h3{font-size:clamp(42px,12vw,68px)}.cinema-skyline{height:58%;padding:0 2%;gap:2%}.cinema-villa{width:82%;height:43%;right:4%}.cinema-sun{right:12%;top:12%;width:48vw}.cinema-caption{top:6%;right:7%}.cinema-index{bottom:7%;left:7%;right:auto}}
+@media(prefers-reduced-motion:reduce){.cinema-scene,.cinema-scene.is-active{transition:none;transform:none}.cinema-tower:after{animation:none}}
+
 </style></head>
 <body>
 <div class="test-banner" role="status">TESTVERSION · KEIN OFFIZIELLES ANGEBOT · KEINE KUNDENAUFTRÄGE</div>
@@ -253,6 +294,19 @@ input::placeholder,textarea::placeholder{color:#777784}
 <main id="top"><section class="wrap hero"><div><div class="eyebrow">KLICKBARER WEBSITE-ENTWURF · TEST</div><h1>Dein Können verdient <span>einen starken</span> Online-Auftritt.</h1><p class="lead">Dies ist eine technische Vorschau des geplanten WebsitePilot-Auftritts. Sie dient nur zum Testen von Design und Bedienung – es besteht noch kein offizielles Dienstleistungsangebot.</p><div class="actions"><a class="btn" href="generator.html">Website-Generator öffnen ↗</a><a class="plain" href="#leistungen">Leistungen entdecken ↓</a></div><p class="proof"><strong>Persönlich statt kompliziert.</strong><br>Klare Gestaltung. Moderne Technik. Eine unverbindliche Vorschau.</p></div><div class="visual"><div class="visual-scene" aria-hidden="true"><div class="visual-towers"><i class="visual-tower"></i><i class="visual-tower"></i><i class="visual-tower"></i><i class="visual-tower"></i><i class="visual-tower"></i></div><div class="visual-house"></div><div class="visual-eye"></div></div><div class="browser"><div class="bar">● ● ●　　dein-unternehmen.de</div><div class="screen"><div class="mockbrand">DEIN<b>BUSINESS</b></div><div class="mocktitle">Gute Arbeit.<br><em>Starker Eindruck.</em></div><div class="shape"></div></div></div><div class="tag one">✦ Modernes Design</div><div class="tag two">✓ Für Smartphone optimiert</div></div></section>
 <div class="trust"><div class="wrap"><span>HANDWERK</span><span>GASTRONOMIE</span><span>DIENSTLEISTUNG</span><span>HANDEL</span><span>UND MEHR</span></div></div>
 <section class="immersive-showcase"><div class="wrap immersive-grid"><div class="immersive-copy"><div class="eyebrow">MEHR ALS EINE NORMALE WEBSITE</div><h2>Deine Website wird zum <span>Erlebnis.</span></h2><p>Räumliche Tiefe, sanfte Bewegung und klare Orientierung – passend zur Branche. Vom Handwerksbetrieb über Gastronomie und Praxen bis zu Immobilien und Handel.</p><div class="immersive-chips"><span>3D-Tiefenwirkung</span><span>Interaktive Details</span><span>Für Smartphone optimiert</span><span>Barrierearme Bewegung</span></div><div class="actions"><a class="btn" href="generator.html">Branchen-Demo ausprobieren ↗</a></div></div><div class="portal-wrap" data-portal><div class="portal"><div class="portal-frame"><div class="portal-top"><i></i><i></i><i></i></div><div class="portal-scene"><div class="portal-glow"></div><div class="portal-skyline" aria-hidden="true"><i class="portal-tower"></i><i class="portal-tower"></i><i class="portal-tower"></i><i class="portal-tower"></i><i class="portal-tower"></i></div><div class="portal-eye" aria-hidden="true"></div><div class="portal-scan" aria-hidden="true"></div><div class="portal-copy">STEP INTO<br><em>YOUR NEXT SITE.</em></div><div class="portal-door"></div><div class="portal-floor"></div></div></div><div class="portal-float one">✦ Individuelles Branchen-Design</div><div class="portal-float two">↗ Ein Erlebnis auf jedem Display</div></div></div></div></section>
+
+<section class="cinema-tour" aria-label="Filmische Architektur- und Immobilienpräsentation">
+ <header class="cinema-tour-head"><div class="eyebrow">CINEMATIC WEBSITE EXPERIENCE</div><h2>Architektur, die man <span>erleben</span> kann.</h2><p>Eine scrollgesteuerte Präsentation mit Skyline, moderner Architektur und warm ausgeleuchteten Wohnwelten – für große Desktop-Bildschirme genauso wie für mobile Geräte.</p></header>
+ <div class="cinema-track" data-cinema-track>
+  <div class="cinema-sticky">
+   <article class="cinema-scene is-active" data-cinema-scene><div class="cinema-art"><div class="cinema-sun"></div><div class="cinema-skyline"><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i></div></div><div class="cinema-copy"><small>01 / THE CITY</small><h3>Über den Dächern der Stadt.</h3><p>Eine neue Perspektive auf urbane Architektur und außergewöhnliche Standorte.</p></div></article>
+   <article class="cinema-scene" data-cinema-scene><div class="cinema-art"><div class="cinema-sun"></div><div class="cinema-skyline"><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i></div><div class="cinema-villa"></div></div><div class="cinema-copy"><small>02 / THE ARCHITECTURE</small><h3>Form. Licht. Charakter.</h3><p>Architektur wird zur Bühne – mit räumlicher Tiefe, warmem Licht und klaren Linien.</p></div></article>
+   <article class="cinema-scene" data-cinema-scene><div class="cinema-art cinema-interior"></div><div class="cinema-copy"><small>03 / THE LIVING</small><h3>Ein Zuhause mit Gefühl.</h3><p>Von der ersten Außenansicht bis in die Räume hinein: ein durchgängiges digitales Erlebnis.</p></div></article>
+   <div class="cinema-caption">WEBSITEPILOT · IMMERSIVE SHOWCASE</div><div class="cinema-index" aria-hidden="true"><i class="is-active"></i><i></i><i></i></div>
+  </div>
+ </div>
+</section>
+
 <section id="leistungen" class="section wrap"><div class="heading"><div><div class="eyebrow">WAS WIR FÜR DICH TUN</div><h2>Ein guter Auftritt.<br><span>Ohne Technikstress.</span></h2></div><p>Die folgenden Bereiche zeigen beispielhaft, wie ein späterer Webdesign-Auftritt aussehen könnte. Sie sind keine bestätigten Kundenleistungen.</p></div><div class="grid"><article class="card"><div class="ico">✳</div><div class="num">01 / DESIGN</div><h3>Modernes Webdesign</h3><p>Ein klarer, professioneller Auftritt, der zu deinem Unternehmen und deinen Kunden passt.</p><a href="#kontakt">Beispiel ansehen ↗</a></article><article class="card"><div class="ico">▣</div><div class="num">02 / ENTWICKLUNG</div><h3>Mobiloptimierte Website</h3><p>Schnell verständlich und auf Smartphone, Tablet und Desktop angenehm nutzbar.</p><a href="generator.html">Beispiel gestalten ↗</a></article><article class="card"><div class="ico">⌁</div><div class="num">03 / SICHTBARKEIT</div><h3>SEO-Grundlagen</h3><p>Saubere Seitenstruktur, passende Seitentitel und eine gute technische Basis für Suchmaschinen.</p><a href="#kontakt">Beispiel gestalten ↗</a></article></div></section>
 <section id="ablauf" class="dark section"><div class="wrap"><div class="heading"><div><div class="eyebrow">IN DREI KLAREN SCHRITTEN</div><h2>Von der Idee<br><span>zur Website.</span></h2></div><p>Keine Überraschungen und kein Fachchinesisch. Du weißt jederzeit, was als Nächstes passiert.</p></div><div class="steps"><article><span>01</span><div><h3>Wir lernen dein Geschäft kennen.</h3><p>In einem späteren Projekt würden Anforderungen und Umfang gemeinsam geklärt.</p></div></article><article><span>02</span><div><h3>Du siehst einen Entwurf.</h3><p>Dieser Entwurf dient ausschließlich der technischen und gestalterischen Erprobung.</p></div></article><article><span>03</span><div><h3>Gemeinsam bereit für den Start.</h3><p>Es werden keine Kundenaufträge angenommen und keine Kundenwebsites veröffentlicht.</p></div></article></div></div></section>
 <section id="preise" class="section wrap"><div class="eyebrow">TESTHINWEIS</div><h2>Nur eine <span>Vorschau.</span></h2><div class="test-note"><strong>Keine offiziellen Preise oder Bestellmöglichkeit.</strong><br>Alle zuvor gezeigten Preise und Leistungsbeschreibungen wurden für diese Testversion entfernt. Es gibt noch kein angemeldetes Gewerbe und keinen laufenden Kundenbetrieb.</div></section>
@@ -294,4 +348,9 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
  button.addEventListener('click',()=>apply(root.dataset.theme==='blue'?'red':'blue'));
 })();
 </script>
+
+<script>
+(()=>{const track=document.querySelector('[data-cinema-track]');if(!track)return;const scenes=[...track.querySelectorAll('[data-cinema-scene]')];const bars=[...track.querySelectorAll('.cinema-index i')];if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){const index=scenes.indexOf(entry.target);scenes.forEach((scene,i)=>scene.classList.toggle('is-active',i===index));bars.forEach((bar,i)=>bar.classList.toggle('is-active',i===index));}}},{rootMargin:'-38% 0px -38% 0px',threshold:0});scenes.forEach(scene=>io.observe(scene));})();
+</script>
+
 </body></html>
