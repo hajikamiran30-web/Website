@@ -421,10 +421,10 @@ return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="v
 @keyframes buildStepLabel{0%,24.99%{content:"01 / FUNDAMENT"}25%,49.99%{content:"02 / ROHBAU"}50%,74.99%{content:"03 / DACH"}75%,100%{content:"04 / FERTIG"}}
 
 .build-phase{position:absolute;inset:0;opacity:0;animation-duration:20s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
-.build-phase:nth-of-type(4){animation-name:buildPhase1}
-.build-phase:nth-of-type(5){animation-name:buildPhase2}
-.build-phase:nth-of-type(6){animation-name:buildPhase3}
-.build-phase:nth-of-type(7){animation-name:buildPhase4}
+.build-phase:nth-of-type(6){animation-name:buildPhase1}
+.build-phase:nth-of-type(7){animation-name:buildPhase2}
+.build-phase:nth-of-type(8){animation-name:buildPhase3}
+.build-phase:nth-of-type(9){animation-name:buildPhase4}
 .build-slab{position:absolute;left:29%;bottom:28%;width:47%;height:9%;background:linear-gradient(180deg,#c8c3b9,#77736d);border:2px solid #e3d8c6;box-shadow:0 8px 18px #0008}
 .build-rebar{position:absolute;left:34%;bottom:36%;width:37%;height:22%;border:2px solid #b66f4c;background:repeating-linear-gradient(90deg,transparent 0 9%,#b66f4c 9.5% 10.5%),repeating-linear-gradient(0deg,transparent 0 18%,#b66f4c 18.5% 20%)}
 .build-wall{position:absolute;bottom:37%;height:31%;width:12%;background:linear-gradient(90deg,#9b8d7a,#e0d1b9 48%,#877867);border:2px solid #d6c6ad}
@@ -460,7 +460,7 @@ return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="v
 @keyframes eventLights{50%{background-position:35px 0,-25px 0}}
 @keyframes fieldDrift{to{background-position:0 64px,64px 0}}
 @media(max-width:620px){.build-machine{transform:scale(.7);transform-origin:left bottom}.build-caption{font-size:8px}.build-progress{bottom:6%}.build-step-label{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.scene-handwerk .scene-building,.scene-restaurant:before,.scene-beauty:before,.scene-beratung .scene-building,.scene-immobilien .scene-house,.scene-fitness .scene-building,.scene-auto .scene-building,.scene-handel .scene-building,.scene-medizin .scene-building,.scene-bildung .scene-building,.scene-hotel .scene-building,.scene-event:before,.scene-landwirtschaft .scene-floor,.scene-general .scene-building,.build-phase,.build-progress i{animation:none!important}.build-phase{animation:none!important;opacity:0!important}.build-phase:nth-of-type(7){opacity:1!important}.build-progress i{animation:none!important;width:100%}}
+@media(prefers-reduced-motion:reduce){.scene-handwerk .scene-building,.scene-restaurant:before,.scene-beauty:before,.scene-beratung .scene-building,.scene-immobilien .scene-house,.scene-fitness .scene-building,.scene-auto .scene-building,.scene-handel .scene-building,.scene-medizin .scene-building,.scene-bildung .scene-building,.scene-hotel .scene-building,.scene-event:before,.scene-landwirtschaft .scene-floor,.scene-general .scene-building,.build-phase,.build-progress i{animation:none!important}.build-phase{animation:none!important;opacity:0!important}.build-phase:nth-of-type(9){opacity:1!important}.build-progress i{animation:none!important;width:100%}}
 
 /* Distinct composition per business category */
 body.industry-restaurant .hero{text-align:center;background:radial-gradient(ellipse at 50% 30%,#a65a2d55,transparent 55%),linear-gradient(145deg,#21130e,#09090b)}
@@ -482,7 +482,7 @@ body.industry-event .hero{background:radial-gradient(ellipse at 75% 20%,#9a4f9a4
 body.industry-landwirtschaft .hero{background:linear-gradient(135deg,#152216,#34472d 52%,#09090b)}
 body.industry-beratung .hero{background:linear-gradient(135deg,#111c29,#293e52 52%,#09090b)}
 body.industry-general .hero{background:linear-gradient(135deg,#17171d,#303039 52%,#09090b)}
-@media(prefers-reduced-motion:reduce){.build-phase{animation:none!important;opacity:0!important}.build-phase:nth-of-type(7){opacity:1!important}.build-progress i{animation:none!important;width:100%}}
+@media(prefers-reduced-motion:reduce){.build-phase{animation:none!important;opacity:0!important}.build-phase:nth-of-type(9){opacity:1!important}.build-progress i{animation:none!important;width:100%}}
 
 /* Cinematic page transitions: restrained, performant and accessible */
 @media(prefers-reduced-motion:no-preference){
