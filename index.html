@@ -342,6 +342,63 @@ main section,.card,.btn,.nav a,.portal,.visual,.cinema-scene{transition-timing-f
 @media(max-width:900px){.earth-stage{right:-13%;width:78vw;top:44%;opacity:.9}.earth-copy{padding-top:27vh}.earth-copy h1{max-width:560px}.earth-copy p{max-width:370px}.earth-copy:before{content:"";position:absolute;z-index:-1;inset:-25px -20px -35px;background:linear-gradient(90deg,#03050bea 0%,#03050bbd 68%,transparent);filter:blur(8px)}}
 @media(max-width:600px){.earth-intro{height:154svh}.earth-sticky{min-height:580px;align-items:start}.earth-copy{width:calc(100% - 42px);padding-top:18svh}.earth-copy h1{font-size:clamp(43px,12vw,64px);max-width:420px;margin:17px 0}.earth-copy p{font-size:14px;max-width:300px}.earth-stage{width:105vw;right:-31%;top:61%;opacity:.88}.earth-enter{padding:14px 17px}.earth-scroll{bottom:20px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.earth-sticky:before,.earth-surface,.earth-cloud-layer,.earth-scroll i{animation:none!important}.earth-enter{transition:none}}
+</style><style id="cinematic-desktop-upgrade">
+/* Desktop-first cinematic direction: real photography, editorial type, and smooth scene hand-offs */
+:root{--display-font:Inter,"SF Pro Display","Segoe UI",Arial,sans-serif;--editorial-font:"Iowan Old Style","Baskerville",Georgia,serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--display-font);font-optical-sizing:auto;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:var(--display-font);font-weight:760;letter-spacing:-.055em}
+.hero h1{font-size:clamp(54px,6.1vw,88px);line-height:.98;letter-spacing:-.075em;max-width:760px}
+.hero h1 span,.cinema-copy h3 em,.cinema-tour-head h2 span{font-family:var(--editorial-font);font-style:italic;font-weight:500;letter-spacing:-.055em}
+.header{height:82px;padding-inline:max(32px,calc((100vw - 1320px)/2));backdrop-filter:blur(22px) saturate(150%);background:rgba(8,8,11,.86)}
+.wrap{width:min(1320px,calc(100% - 64px))}
+.eyebrow{letter-spacing:.22em;font-size:10px}
+.hero{min-height:78svh;padding-block:clamp(90px,10vw,150px);gap:clamp(44px,6vw,100px)}
+.visual{height:clamp(500px,48vw,700px);border-radius:8px;overflow:hidden}
+.visual-scene{transform:scale(1.08)}
+.browser{transform:rotate(-4deg) translateY(10px);border-radius:5px}
+.visual:hover .browser{transform:rotate(-1deg) translateY(-8px) scale(1.025)}
+.section{padding-block:clamp(110px,11vw,170px)}
+.heading h2,.contact h2{font-size:clamp(48px,5.5vw,76px);line-height:.98;letter-spacing:-.07em}
+.card{border-radius:5px;padding:34px}
+.card h3{font-size:22px;letter-spacing:-.04em}
+.band{padding-block:clamp(78px,8vw,120px)}
+.band h2{font-size:clamp(48px,5.2vw,74px);line-height:.98;letter-spacing:-.07em}
+.cinema-tour{--cinema-accent:#ff3d55;background:#050609;color:#fff;isolation:isolate}
+.cinema-tour-head{max-width:1320px;padding:clamp(100px,12vw,170px) 32px 64px}
+.cinema-tour-head .eyebrow{color:#ff6478;font-size:10px;letter-spacing:.24em}
+.cinema-tour-head h2{font-size:clamp(58px,7.2vw,112px);line-height:.91;letter-spacing:-.085em;max-width:1100px;margin:26px 0}
+.cinema-tour-head h2 span{color:#ff6478}
+.cinema-tour-head p{max-width:620px;color:#b8bac4;font-size:15px;line-height:1.9}
+.cinema-track{height:650vh;position:relative}
+.cinema-sticky{position:sticky;top:0;height:100svh;min-height:720px;max-height:1200px;overflow:hidden;background:#08090d;isolation:isolate}
+.cinema-scene{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.035);filter:blur(10px);transition:opacity 1.25s cubic-bezier(.2,.72,.2,1),transform 2s cubic-bezier(.18,.72,.2,1),filter 1.25s ease,visibility 1.25s;pointer-events:none}
+.cinema-scene.is-active{opacity:1;visibility:visible;transform:scale(1);filter:blur(0);pointer-events:auto}
+.cinema-scene:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,5,10,.88) 0%,rgba(3,5,10,.48) 39%,rgba(3,5,10,.06) 76%),linear-gradient(0deg,rgba(3,5,10,.56),transparent 42%);pointer-events:none}
+.cinema-art{position:absolute;inset:0;overflow:hidden;background:#15171c}
+.cinema-art:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.07),transparent 32%,transparent 72%,rgba(255,255,255,.08));mix-blend-mode:soft-light;pointer-events:none}
+.cinema-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:0;filter:saturate(.88) contrast(1.04) brightness(.78);transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) scale(var(--zoom,1.08));transition:opacity 1.5s cubic-bezier(.2,.72,.2,1),filter 1.5s ease;will-change:transform,opacity}
+.cinema-scene.image-ready .cinema-photo{opacity:1}
+.cinema-scene:nth-child(3) .cinema-photo{object-position:center 55%}
+.cinema-vignette{position:absolute;inset:0;z-index:1;box-shadow:inset 0 0 180px rgba(0,0,0,.38);pointer-events:none}
+.cinema-copy{position:absolute;z-index:3;left:max(8vw,calc((100vw - 1320px)/2));top:50%;bottom:auto;transform:translate3d(0,-42%,0);max-width:min(62%,860px);opacity:0;transition:opacity .85s ease,transform 1.15s cubic-bezier(.18,.72,.2,1)}
+.cinema-scene.is-active .cinema-copy{opacity:1;transform:translate3d(0,-50%,0)}
+.cinema-copy small{color:#ff9eaa;font-size:10px;letter-spacing:.26em;font-weight:800}
+.cinema-copy h3{font-size:clamp(68px,8.4vw,132px);line-height:.86;letter-spacing:-.085em;margin:28px 0 24px;text-transform:none;text-shadow:0 12px 70px rgba(0,0,0,.38);max-width:920px}
+.cinema-copy h3 em{color:#fff;font-style:italic}
+.cinema-copy p{color:rgba(255,255,255,.82);max-width:490px;line-height:1.85;font-size:clamp(14px,1.25vw,17px)}
+.cinema-credit{position:absolute;z-index:5;right:5.5%;bottom:5%;font-size:9px;letter-spacing:.08em;color:rgba(255,255,255,.7);text-shadow:0 2px 12px #000;text-decoration:underline;text-underline-offset:3px}
+.cinema-caption{top:6%;right:5.5%;font-size:9px;letter-spacing:.24em;color:#ffffffa8}
+.cinema-index{right:5.5%;bottom:12%;gap:7px}
+.cinema-index i{width:24px;height:2px;background:#ffffff55;transition:width .6s cubic-bezier(.2,.72,.2,1),background .4s}
+.cinema-index i.is-active{width:52px;background:#ff5269}
+.cinema-counter{position:absolute;z-index:6;right:5.5%;bottom:6%;display:flex;align-items:center;gap:12px;color:#ffffffa8;font-size:9px;letter-spacing:.18em}
+.cinema-counter span{font-size:18px;color:#fff;font-weight:700;letter-spacing:-.04em}
+.cinema-counter i{width:34px;height:1px;background:#ffffff70}
+@media(min-width:1500px){.cinema-track{height:690vh}.cinema-copy{max-width:900px}.cinema-copy h3{font-size:clamp(90px,7.8vw,150px)}}
+@media(max-width:1050px){.wrap{width:min(100% - 42px,900px)}.hero{min-height:auto;padding-block:85px}.cinema-track{height:520vh}.cinema-sticky{min-height:620px}.cinema-copy{left:6%;max-width:78%}.cinema-copy h3{font-size:clamp(54px,8vw,88px)}}
+@media(max-width:700px){.wrap{width:calc(100% - 38px)}.header{height:67px;padding-inline:19px}.hero{padding:60px 0 45px;gap:12px}.hero h1{font-size:clamp(43px,12vw,58px)}.visual{height:300px}.section{padding-block:70px}.cinema-tour-head{padding:72px 20px 30px}.cinema-tour-head h2{font-size:clamp(42px,11vw,58px)}.cinema-track{height:470vh}.cinema-sticky{min-height:560px;height:100svh}.cinema-scene:before{background:linear-gradient(0deg,rgba(3,5,10,.9) 0%,rgba(3,5,10,.35) 68%,rgba(3,5,10,.08) 100%)}.cinema-photo{object-position:center!important;filter:saturate(.78) brightness(.65)}.cinema-copy{left:7%;right:7%;top:auto;bottom:15%;transform:translate3d(0,18px,0);max-width:86%}.cinema-scene.is-active .cinema-copy{transform:translate3d(0,0,0)}.cinema-copy h3{font-size:clamp(42px,11vw,64px);line-height:.93;margin:15px 0}.cinema-copy p{font-size:13px;line-height:1.65}.cinema-credit{right:7%;bottom:6%;font-size:8px}.cinema-caption{top:5%;right:7%;font-size:8px}.cinema-index{left:7%;right:auto;bottom:11%;gap:5px}.cinema-index i{width:14px}.cinema-index i.is-active{width:28px}.cinema-counter{right:7%;bottom:10%}.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cinema-scene,.cinema-scene.is-active{transition:none!important;transform:none!important;filter:none!important}.cinema-copy,.cinema-scene.is-active .cinema-copy{transition:none!important;transform:none!important;opacity:1}.cinema-photo{transform:none!important;transition:none!important}}
 </style></head>
 <body>
 
@@ -396,15 +453,48 @@ main section,.card,.btn,.nav a,.portal,.visual,.cinema-scene{transition-timing-f
 <div class="trust"><div class="wrap"><span>HANDWERK</span><span>GASTRONOMIE</span><span>DIENSTLEISTUNG</span><span>HANDEL</span><span>UND MEHR</span></div></div>
 <section class="immersive-showcase"><div class="wrap immersive-grid"><div class="immersive-copy"><div class="eyebrow">MEHR ALS EINE NORMALE WEBSITE</div><h2>Deine Website wird zum <span>Erlebnis.</span></h2><p>Räumliche Tiefe, sanfte Bewegung und klare Orientierung – passend zur Branche. Vom Handwerksbetrieb über Gastronomie und Praxen bis zu Immobilien und Handel.</p><div class="immersive-chips"><span>3D-Tiefenwirkung</span><span>Interaktive Details</span><span>Für Smartphone optimiert</span><span>Barrierearme Bewegung</span></div><div class="actions"><a class="btn" href="generator.html">Branchen-Demo ausprobieren ↗</a></div></div><div class="portal-wrap" data-portal><div class="portal"><div class="portal-frame"><div class="portal-top"><i></i><i></i><i></i></div><div class="portal-scene"><div class="portal-glow"></div><div class="portal-skyline" aria-hidden="true"><i class="portal-tower"></i><i class="portal-tower"></i><i class="portal-tower"></i><i class="portal-tower"></i><i class="portal-tower"></i></div><div class="portal-eye" aria-hidden="true"></div><div class="portal-scan" aria-hidden="true"></div><div class="portal-copy">STEP INTO<br><em>YOUR NEXT SITE.</em></div><div class="portal-door"></div><div class="portal-floor"></div></div></div><div class="portal-float one">✦ Individuelles Branchen-Design</div><div class="portal-float two">↗ Ein Erlebnis auf jedem Display</div></div></div></div></section>
 
-<section class="cinema-tour" aria-label="Scrollgesteuerte Architektur-, Wohn- und Auto-Showcase-Präsentation">
- <header class="cinema-tour-head"><div class="eyebrow">CINEMATIC WEBSITE EXPERIENCE</div><h2>Architektur, die man <span>erleben</span> kann.</h2><p>Eine zusammenhängende Scrollreise: von der Skyline über Architektur und Wohnwelten bis zum Premium-Showroom – auf Desktop und Smartphone.</p></header>
+<section class="cinema-tour" aria-label="Cinematische Branchenwelten für WebsitePilot">
+ <header class="cinema-tour-head"><div class="eyebrow">WEBSITEPILOT · INDUSTRY WORLDS</div><h2>Sieben Branchen. Eine digitale Bühne mit <span>Wirkung.</span></h2><p>Eine zusammenhängende Kamerafahrt durch echte Bildwelten – von Immobilien und Handwerk bis Gastronomie, Auto, Beauty und Fitness. Für große Bildschirme gestaltet.</p></header>
  <div class="cinema-track" data-cinema-track>
   <div class="cinema-sticky">
-   <article class="cinema-scene is-active" data-cinema-scene><div class="cinema-art"><div class="cinema-sun"></div><div class="cinema-skyline"><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i></div></div><div class="cinema-copy"><small>01 / THE CITY</small><h3>Über den Dächern der Stadt.</h3><p>Eine neue Perspektive auf urbane Architektur und außergewöhnliche Standorte.</p></div></article>
-   <article class="cinema-scene" data-cinema-scene><div class="cinema-art"><div class="cinema-sun"></div><div class="cinema-skyline"><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i></div><div class="cinema-villa"></div></div><div class="cinema-copy"><small>02 / THE ARCHITECTURE</small><h3>Form. Licht. Charakter.</h3><p>Architektur wird zur Bühne – mit räumlicher Tiefe, warmem Licht und klaren Linien.</p></div></article>
-   <article class="cinema-scene" data-cinema-scene><div class="cinema-art cinema-interior"></div><div class="cinema-copy"><small>03 / THE LIVING</small><h3>Ein Zuhause mit Gefühl.</h3><p>Von der ersten Außenansicht bis in die Räume hinein: ein durchgängiges digitales Erlebnis.</p></div></article>
-   <article class="cinema-scene cinema-auto" data-cinema-scene><div class="cinema-art cinema-showroom"><div class="cinema-showroom-light"></div><div class="cinema-car"></div><i class="cinema-car-wheel left"></i><i class="cinema-car-wheel right"></i></div><div class="cinema-copy"><small>04 / THE DRIVE</small><h3>Design in Bewegung.</h3><p>Ein Premium-Auftritt für Mobilität und Automobile – mit Licht, Tiefe und einer klaren Bühne für das Fahrzeug.</p></div></article>
-   <div class="cinema-caption">WEBSITEPILOT · IMMERSIVE SHOWCASE</div><div class="cinema-index" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i></div>
+   <article class="cinema-scene is-active" data-cinema-scene>
+    <div class="cinema-art"><img class="cinema-photo" data-src="https://images.unsplash.com/photo-1768069803726-be26937ec6d8?auto=format&fit=crop&w=2400&q=82" alt="" aria-hidden="true" decoding="async"><div class="cinema-vignette"></div></div>
+    <div class="cinema-copy"><small>01 / REAL ESTATE</small><h3>Räume für neue<br><em>Perspektiven.</em></h3><p>Immobilien, Makler und Projektentwickler – mit starken Bildwelten, die Lage und Lebensgefühl sichtbar machen.</p></div>
+    <a class="cinema-credit" href="https://unsplash.com/photos/cityscape-with-modern-buildings-at-sunset-36A7bvNDDK4" target="_blank" rel="noopener noreferrer">Foto: Nejc Soklič · Unsplash</a>
+   </article>
+   <article class="cinema-scene" data-cinema-scene>
+    <div class="cinema-art"><img class="cinema-photo" data-src="https://images.unsplash.com/photo-1771868453049-b7b4a4680b5c?auto=format&fit=crop&w=2400&q=82" alt="" aria-hidden="true" decoding="async"><div class="cinema-vignette"></div></div>
+    <div class="cinema-copy"><small>02 / HANDWERK & BAU</small><h3>Aus Können wird<br><em>Vertrauen.</em></h3><p>Für Bau, Handwerk und Sanierung: Projekte, Qualität und echte Arbeit klar und hochwertig präsentieren.</p></div>
+    <a class="cinema-credit" href="https://unsplash.com/photos/construction-workers-on-a-building-site-5SPsecqLyDo" target="_blank" rel="noopener noreferrer">Foto: Angelyn Sanjorjo · Unsplash</a>
+   </article>
+   <article class="cinema-scene" data-cinema-scene>
+    <div class="cinema-art"><img class="cinema-photo" data-src="https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=2400&q=82" alt="" aria-hidden="true" decoding="async"><div class="cinema-vignette"></div></div>
+    <div class="cinema-copy"><small>03 / INTERIOR & ARCHITEKTUR</small><h3>Design, das man<br><em>spüren kann.</em></h3><p>Für Architekten, Interior-Designer und hochwertige Wohnkonzepte – mit Licht, Material und räumlicher Tiefe.</p></div>
+    <a class="cinema-credit" href="https://unsplash.com/photos/luxurious-modern-living-room-with-large-windows-and-staircase-Ez7fz5mavj0" target="_blank" rel="noopener noreferrer">Foto: Aalo Lens · Unsplash</a>
+   </article>
+   <article class="cinema-scene" data-cinema-scene>
+    <div class="cinema-art"><img class="cinema-photo" data-src="https://images.unsplash.com/photo-1774989423979-6a7bf5add3f0?auto=format&fit=crop&w=2400&q=82" alt="" aria-hidden="true" decoding="async"><div class="cinema-vignette"></div></div>
+    <div class="cinema-copy"><small>04 / GASTRONOMIE & HOTELS</small><h3>Ein Erlebnis, das<br><em>in Erinnerung bleibt.</em></h3><p>Restaurants, Cafés und Hotels zeigen Atmosphäre, Küche und Gastlichkeit schon vor dem ersten Besuch.</p></div>
+    <a class="cinema-credit" href="https://unsplash.com/photos/elegant-restaurant-dining-area-with-warm-lighting-Ph7Y42lXzyw" target="_blank" rel="noopener noreferrer">Foto: Leonardo Ziaja · Unsplash</a>
+   </article>
+   <article class="cinema-scene" data-cinema-scene>
+    <div class="cinema-art"><img class="cinema-photo" data-src="https://images.unsplash.com/photo-1653407497540-26207a2408d7?auto=format&fit=crop&w=2400&q=82" alt="" aria-hidden="true" decoding="async"><div class="cinema-vignette"></div></div>
+    <div class="cinema-copy"><small>05 / AUTO & MOBILITÄT</small><h3>Performance mit<br><em>Charakter.</em></h3><p>Für Autohäuser, Werkstätten und Fahrzeugaufbereitung: starke Inszenierung statt austauschbarer Produktkarten.</p></div>
+    <a class="cinema-credit" href="https://unsplash.com/photos/a-black-sports-car-in-a-dark-room-tMz6oeQ-X8Q" target="_blank" rel="noopener noreferrer">Foto: Mario Canino · Unsplash</a>
+   </article>
+   <article class="cinema-scene" data-cinema-scene>
+    <div class="cinema-art"><img class="cinema-photo" data-src="https://images.unsplash.com/photo-1781450090585-1a511b7066d9?auto=format&fit=crop&w=2400&q=82" alt="" aria-hidden="true" decoding="async"><div class="cinema-vignette"></div></div>
+    <div class="cinema-copy"><small>06 / BEAUTY & SALON</small><h3>Deine Marke. Dein<br><em>Signature-Look.</em></h3><p>Beauty, Kosmetik und Friseur: elegante Räume, klare Leistungen und ein visueller Auftritt mit Wiedererkennung.</p></div>
+    <a class="cinema-credit" href="https://unsplash.com/photos/a-modern-hair-salon-interior-with-stylish-chairs-and-mirrors-_Fy7Kq0w6OI" target="_blank" rel="noopener noreferrer">Foto: Barney Goodman · Unsplash</a>
+   </article>
+   <article class="cinema-scene" data-cinema-scene>
+    <div class="cinema-art"><img class="cinema-photo" data-src="https://images.unsplash.com/photo-1775993167276-743bbcde77e1?auto=format&fit=crop&w=2400&q=82" alt="" aria-hidden="true" decoding="async"><div class="cinema-vignette"></div></div>
+    <div class="cinema-copy"><small>07 / FITNESS & WELLNESS</small><h3>Motivation bekommt<br><em>eine Bühne.</em></h3><p>Fitness, Personal Training und Wellness – Energie, Räume und Angebote eindrucksvoll in Szene setzen.</p></div>
+    <a class="cinema-credit" href="https://unsplash.com/photos/modern-gym-with-treadmills-and-exercise-equipment-EC4mdytpvmk" target="_blank" rel="noopener noreferrer">Foto: Palak Pitroda · Unsplash</a>
+   </article>
+   <div class="cinema-caption">WEBSITEPILOT · BRANCHEN-SHOWCASE</div>
+   <div class="cinema-index" aria-label="Sieben Branchen-Szenen"><i class="is-active"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="cinema-counter"><span data-cinema-current>01</span><i></i>07</div>
   </div>
  </div>
 </section>
@@ -452,7 +542,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
 </script>
 
 <script>
-(()=>{const track=document.querySelector('[data-cinema-track]');if(!track)return;const scenes=[...track.querySelectorAll('[data-cinema-scene]')],bars=[...track.querySelectorAll('.cinema-index i')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0,last=-1;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));function update(){raf=0;const r=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight),progress=clamp(-r.top/travel,0,.9999),index=Math.min(scenes.length-1,Math.floor(progress*scenes.length)),local=progress*scenes.length-index;if(index!==last){last=index;scenes.forEach((s,i)=>s.classList.toggle('is-active',i===index));bars.forEach((b,i)=>b.classList.toggle('is-active',i===index));}if(!reduce){scenes.forEach((s,i)=>{const art=s.querySelector('.cinema-art');if(art){const active=i===index;art.style.transform=active?'scale('+(1.025+local*.025)+') translateY('+(-local*16)+'px)':'scale(1.06)';}})}}function request(){if(!raf)raf=requestAnimationFrame(update)}addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request();const sticky=track.querySelector('.cinema-sticky');if(sticky&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){sticky.addEventListener('pointermove',e=>{const r=sticky.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,active=scenes[last<0?0:last],art=active&&active.querySelector('.cinema-art');if(art)art.style.transform='scale(1.045) translate3d('+(-x*13)+'px,'+(-y*10)+'px,0)' });sticky.addEventListener('pointerleave',request)}})();
+(()=>{const track=document.querySelector('[data-cinema-track]');if(!track)return;const scenes=[...track.querySelectorAll('[data-cinema-scene]')],bars=[...track.querySelectorAll('.cinema-index i')],counter=track.querySelector('[data-cinema-current]'),sticky=track.querySelector('.cinema-sticky'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let raf=0,last=-1;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));function loadScene(scene){const image=scene.querySelector('.cinema-photo');if(!image||image.dataset.loaded)return;image.dataset.loaded='1';image.src=image.dataset.src;image.addEventListener('load',()=>scene.classList.add('image-ready'),{once:true});image.addEventListener('error',()=>{scene.classList.add('image-failed');image.removeAttribute('src')},{once:true});if(image.complete&&image.naturalWidth)scene.classList.add('image-ready')}function update(){raf=0;const r=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight),progress=clamp(-r.top/travel,0,.99999),position=progress*scenes.length,index=Math.min(scenes.length-1,Math.floor(position)),local=position-index;if(index!==last){last=index;scenes.forEach((scene,i)=>{const active=i===index;scene.classList.toggle('is-active',active);if(active)loadScene(scene)});bars.forEach((bar,i)=>bar.classList.toggle('is-active',i===index));if(counter)counter.textContent=String(index+1).padStart(2,'0')}if(!reduce){const active=scenes[index],image=active&&active.querySelector('.cinema-photo');if(image){image.style.setProperty('--zoom',(1.075+local*.055).toFixed(3));image.style.setProperty('--parallax-y',(-local*20).toFixed(1)+'px')}}}function request(){if(!raf)raf=requestAnimationFrame(update)}addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request();if(sticky&&!reduce&&fine){sticky.addEventListener('pointermove',event=>{const rect=sticky.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width-.5,y=(event.clientY-rect.top)/rect.height-.5,active=scenes[last<0?0:last],image=active&&active.querySelector('.cinema-photo');if(image){image.style.setProperty('--parallax-x',(-x*22).toFixed(1)+'px');image.style.setProperty('--parallax-y',(-y*18).toFixed(1)+'px')}});sticky.addEventListener('pointerleave',()=>{const image=scenes[last<0?0:last]?.querySelector('.cinema-photo');if(image){image.style.setProperty('--parallax-x','0px');image.style.setProperty('--parallax-y','0px')}})}})();
 </script>
 
 
