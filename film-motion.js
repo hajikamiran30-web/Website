@@ -37,7 +37,7 @@
   scenes.forEach((el,i)=>{
    const r=el.getBoundingClientRect();
    const local=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));
-   el.style.setProperty('--wp-scene-progress',local.toFixed(3));
+   el.style.setProperty('--wp-scene-progress',local.toFixed(3));el.style.setProperty('--wp-parallax-y',((.5-local)*-20)+'px');el.style.setProperty('--wp-title-parallax-y',((.5-local)*-28)+'px');
    const d=Math.abs(r.top+Math.min(r.height,innerHeight)*.42-innerHeight*.5);
    if(r.bottom>innerHeight*.15&&r.top<innerHeight*.85&&d<distance){distance=d;nearest=i}
   });
