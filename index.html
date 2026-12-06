@@ -685,6 +685,52 @@ html.cinematic-intro-active .earth-clouds{z-index:5;inset:-25%;animation:cinemat
 </style>
 
 
+<style id="websitepilot-film-experience">
+/* WEBSITEPILOT — CONTINUOUS FILM EXPERIENCE */
+:root{--film-amber:#d78a55;--film-ice:#9dbbd2;--film-ruby:#b94d58}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:#080a0e}
+body:after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.24) 100%);opacity:.55}
+.film-edge{position:fixed;left:0;right:0;height:1px;z-index:91;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+.film-edge.top{top:0}.film-edge.bottom{bottom:0;opacity:.5}
+#film-chapter-label{position:fixed;right:clamp(14px,3vw,42px);bottom:18px;z-index:92;padding:8px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(8,10,14,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#dbe1e9;font:500 9px/1.2 Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+#film-chapter-label.is-visible{opacity:1;transform:translateY(0)}
+#film-chapter-label span{color:var(--film-amber);margin-right:8px}
+.film-chapter{position:relative;isolation:isolate;--film-progress:.5;--film-glow:rgba(215,138,85,.12);--film-word:"EXPERIENCE"}
+.film-chapter:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-1px 0;background:radial-gradient(ellipse at 82% 28%,var(--film-glow),transparent 42%),linear-gradient(180deg,rgba(255,255,255,.018),transparent 28%,rgba(0,0,0,.12));opacity:calc(.35 + var(--film-progress)*.45);transform:translate3d(0,calc((.5 - var(--film-progress))*-24px),0) scale(calc(1.015 + var(--film-progress)*.018));transform-origin:center;will-change:transform,opacity}
+.film-chapter:after{content:var(--film-word);position:absolute;z-index:-1;pointer-events:none;top:clamp(18px,4vw,54px);right:4vw;color:rgba(255,255,255,.035);font:800 clamp(38px,9vw,132px)/.8 Inter,Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap;transform:translate3d(0,calc((.5 - var(--film-progress))*-34px),0);transition:opacity .6s ease}
+#top.film-chapter{--film-glow:rgba(215,138,85,.18);--film-word:"THE OPENING"}
+#branchen.film-chapter{--film-glow:rgba(116,155,190,.16);--film-word:"WORLDS"}
+#leistungen.film-chapter{--film-glow:rgba(188,82,92,.14);--film-word:"CRAFT"}
+#ablauf.film-chapter{--film-glow:rgba(106,143,171,.16);--film-word:"THE PROCESS"}
+#preise.film-chapter{--film-glow:rgba(215,138,85,.13);--film-word:"TRANSPARENCY"}
+.band.film-chapter{--film-glow:rgba(186,78,87,.2);--film-word:"NEXT CHAPTER"}
+#kontakt.film-chapter{--film-glow:rgba(155,183,203,.13);--film-word:"THE ENDING"}
+.film-reveal{opacity:0;transform:translate3d(0,34px,0) scale(.985);filter:blur(8px);transition:opacity .85s cubic-bezier(.2,.7,.15,1),transform 1s cubic-bezier(.2,.7,.15,1),filter .9s ease;transition-delay:var(--film-delay,0ms)}
+.film-reveal.film-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+#leistungen .card{--film-delay:0ms;transition:opacity .85s cubic-bezier(.2,.7,.15,1),transform .95s cubic-bezier(.2,.7,.15,1),filter .9s ease,border-color .35s ease,box-shadow .45s ease}
+#leistungen .card:nth-child(2){--film-delay:100ms}#leistungen .card:nth-child(3){--film-delay:200ms}
+#leistungen .card.film-visible:hover{transform:translate3d(0,-9px,0) scale(1.012);box-shadow:0 28px 80px rgba(0,0,0,.34),0 0 34px rgba(215,138,85,.09)}
+#ablauf .steps article{--film-delay:0ms}
+#ablauf .steps article:nth-child(2){--film-delay:130ms}#ablauf .steps article:nth-child(3){--film-delay:260ms}
+#preise .test-note,#kontakt .test-note{border-color:rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.018));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.band.film-chapter .btn{box-shadow:0 0 0 1px rgba(255,255,255,.18),0 14px 50px rgba(0,0,0,.28);transition:transform .35s ease,box-shadow .35s ease}
+.band.film-chapter .btn:hover{transform:translateY(-4px);box-shadow:0 0 32px rgba(215,138,85,.2),0 18px 55px rgba(0,0,0,.4)}
+.footer{position:relative;overflow:hidden}
+.footer:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(215,138,85,.1),transparent 65%)}
+@media(max-width:767px){
+ #film-chapter-label{right:12px;bottom:12px;font-size:8px;padding:7px 10px}
+ .film-chapter:after{top:22px;right:5vw;font-size:clamp(34px,12vw,70px)}
+ .film-chapter:before{transform:translate3d(0,0,0);opacity:.55}
+ .film-reveal{transform:translate3d(0,18px,0);filter:blur(4px);transition-duration:.65s}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ body:after,.film-edge,#film-chapter-label{display:none!important}
+ .film-chapter:before,.film-chapter:after{transform:none!important}
+ .film-reveal,.film-reveal.film-visible{opacity:1;transform:none;filter:none;transition:none}
+}
+</style>
 </head>
 <body>
 <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('cinematic-intro-active')}</script>
@@ -900,6 +946,35 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
    },{threshold:.18});
    outro.observe(footer);
  }else footer?.classList.add('outro-visible');
+})();
+</script>
+
+
+<script id="websitepilot-film-experience">
+(()=> {
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const chapters=[
+  ['top','THE OPENING'],['branchen','WORLDS'],['leistungen','CRAFT'],
+  ['ablauf','THE PROCESS'],['preise','TRANSPARENCY'],['kontakt','THE ENDING']
+ ];
+ const targets=chapters.map(([id])=>document.getElementById(id)).filter(Boolean);
+ const band=document.querySelector('.band');
+ if(band)targets.splice(Math.max(0,targets.findIndex(x=>x.id==='kontakt')),0,band);
+ targets.forEach((el,i)=>{el.classList.add('film-chapter');el.dataset.filmChapter=String(i+1).padStart(2,'0');el.dataset.filmTitle=chapters.find(x=>x[0]===el.id)?.[1]||(el.classList.contains('band')?'NEXT CHAPTER':'CHAPTER')});
+ const edgeTop=document.createElement('i');edgeTop.className='film-edge top';edgeTop.setAttribute('aria-hidden','true');
+ const edgeBottom=document.createElement('i');edgeBottom.className='film-edge bottom';edgeBottom.setAttribute('aria-hidden','true');
+ const label=document.createElement('div');label.id='film-chapter-label';label.setAttribute('aria-hidden','true');label.innerHTML='<span>01</span> THE OPENING';
+ document.body.append(edgeTop,edgeBottom,label);
+ const revealSelectors='.heading,.card,.steps article,.test-note,.band .wrap,.footer .wrap,.cinema-caption';
+ const revealNodes=[...document.querySelectorAll('#top .hero-copy,.immersive-showcase,.cinema-tour .cinema-sticky,#leistungen .heading,#leistungen .card,#ablauf .heading,#ablauf .steps article,#preise .eyebrow,#preise h2,#preise .test-note,.band .wrap,#kontakt .eyebrow,#kontakt h2,#kontakt .test-note,.footer .wrap')];
+ revealNodes.forEach((el,i)=>{el.classList.add('film-reveal');if(!el.style.getPropertyValue('--film-delay'))el.style.setProperty('--film-delay',Math.min(i%4,3)*75+'ms')});
+ if(reduce){revealNodes.forEach(el=>el.classList.add('film-visible'));return}
+ let active=-1,raf=0;
+ const setActive=(index)=>{if(index===active)return;active=index;const el=targets[index];if(!el)return;label.innerHTML='<span>'+String(index+1).padStart(2,'0')+'</span> '+(el.dataset.filmTitle||'CHAPTER');label.classList.add('is-visible')};
+ const update=()=>{raf=0;let best=0,bestDistance=Infinity;targets.forEach((el,i)=>{const r=el.getBoundingClientRect();const p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));el.style.setProperty('--film-progress',p.toFixed(3));const distance=Math.abs(r.top+Math.min(r.height,innerHeight)*.42-innerHeight*.5);if(r.bottom>innerHeight*.18&&r.top<innerHeight*.82&&distance<bestDistance){bestDistance=distance;best=i}});setActive(best)};
+ const request=()=>{if(!raf)raf=requestAnimationFrame(update)};
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('film-visible');io.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});revealNodes.forEach(el=>io.observe(el))}
+ addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request();
 })();
 </script>
 
