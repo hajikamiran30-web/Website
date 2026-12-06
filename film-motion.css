@@ -12,7 +12,7 @@ body{position:relative;isolation:isolate}
 #wp-film-chapter b{color:var(--wp-amber);font-weight:700;margin-right:9px}
 .wp-film-scene{position:relative;isolation:isolate;--wp-scene-glow:rgba(227,154,98,.12);--wp-scene-progress:.5;--wp-scene-word:"EXPERIENCE"}
 .wp-film-scene:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 24%,var(--wp-scene-glow),transparent 44%),linear-gradient(180deg,rgba(255,255,255,.018),transparent 34%,rgba(0,0,0,.13));opacity:.8;transform:translate3d(0,var(--wp-parallax-y,0px),0);will-change:transform}
-.wp-film-scene:after{content:var(--wp-scene-word);position:absolute;z-index:-1;pointer-events:none;top:clamp(20px,4vw,55px);right:4vw;color:rgba(255,255,255,.035);font:800 clamp(40px,9vw,132px)/.8 Inter,Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap;transform:translate3d(0,var(--wp-title-parallax-y,0px),0)}
+.wp-film-scene:after{content:attr(data-film-word);position:absolute;z-index:-1;pointer-events:none;top:clamp(20px,4vw,55px);right:4vw;color:rgba(255,255,255,.035);font:800 clamp(40px,9vw,132px)/.8 Inter,Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap;transform:translate3d(0,var(--wp-title-parallax-y,0px),0)}
 .wp-film-scene[data-film-index="0"]{--wp-scene-glow:rgba(227,154,98,.18);--wp-scene-word:"THE OPENING"}
 .wp-film-scene[data-film-index="1"]{--wp-scene-glow:rgba(130,167,202,.17);--wp-scene-word:"DISCOVERY"}
 .wp-film-scene[data-film-index="2"]{--wp-scene-glow:rgba(207,76,94,.15);--wp-scene-word:"CRAFT"}
