@@ -310,8 +310,86 @@ main section,.card,.btn,.nav a,.portal,.visual,.cinema-scene{transition-timing-f
 .cinema-scene.is-active .cinema-copy h3{animation:cinemaTitleIn .95s cubic-bezier(.2,.7,.2,1) both}
 @keyframes cinemaTitleIn{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.cinema-art,.cinema-scene .cinema-copy{transition:none!important}.cinema-scene.is-active .cinema-copy h3{animation:none!important}}
+
+/* Immersive Earth-to-website opening sequence */
+.earth-intro{height:172svh;position:relative;isolation:isolate;background:#03050b;color:#fff;overflow:clip;--earth-progress:0}
+.earth-sticky{height:100svh;min-height:620px;position:sticky;top:0;overflow:hidden;display:grid;align-items:center;background:radial-gradient(ellipse at 72% 48%,#142b4a 0%,#080d19 42%,#03050b 78%)}
+.earth-sticky:before,.earth-sticky:after{content:"";position:absolute;inset:-20%;pointer-events:none}
+.earth-sticky:before{opacity:.7;background-image:radial-gradient(1px 1px at 8% 18%,#fff 55%,transparent 100%),radial-gradient(2px 2px at 24% 71%,#dceaff 55%,transparent 100%),radial-gradient(1px 1px at 47% 22%,#fff 55%,transparent 100%),radial-gradient(1px 1px at 61% 82%,#fff 55%,transparent 100%),radial-gradient(2px 2px at 84% 31%,#fff 55%,transparent 100%),radial-gradient(1px 1px at 93% 68%,#dceaff 55%,transparent 100%);background-size:420px 360px;animation:earthStars 90s linear infinite}
+.earth-sticky:after{background:radial-gradient(ellipse at 75% 55%,#3c70a733,transparent 45%);mix-blend-mode:screen}
+.earth-copy{position:relative;z-index:4;width:min(1120px,calc(100% - 48px));margin:auto;pointer-events:none;transform:translate3d(0,0,0);will-change:opacity,transform}
+.earth-copy .eyebrow{color:#ff6969;letter-spacing:3px}
+.earth-copy h1{max-width:570px;font:800 clamp(44px,6.6vw,88px)/.98 Arial,Helvetica,sans-serif;letter-spacing:-.065em;margin:22px 0 18px;text-shadow:0 12px 55px #000b}
+.earth-copy h1 span{color:#ff4d57}
+.earth-copy p{max-width:420px;color:#c5d0e2;line-height:1.75;font-size:clamp(14px,1.4vw,17px)}
+.earth-enter{pointer-events:auto;display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding:15px 20px;border:1px solid #ff626b88;border-radius:999px;background:linear-gradient(110deg,#ff3948,#a91428);color:white;font-size:12px;font-weight:800;letter-spacing:.04em;box-shadow:0 12px 40px #d21b3944;transition:transform .35s,box-shadow .35s}
+.earth-enter:hover{transform:translateY(-3px);box-shadow:0 18px 55px #d21b3977}
+.earth-stage{position:absolute;z-index:2;right:max(3vw,calc((100vw - 1380px)/2));top:50%;width:min(59vw,790px);aspect-ratio:1;transform:translate3d(0,-50%,0);will-change:transform,opacity}
+.earth-orb{position:absolute;inset:5%;border-radius:50%;filter:drop-shadow(0 0 48px #438de977) drop-shadow(0 0 120px #1c5a9b55);will-change:transform}
+.earth-orb svg{width:100%;height:100%;overflow:visible}
+.earth-surface{transform-origin:50% 50%;animation:earthRotate 48s linear infinite}
+.earth-cloud-layer{position:absolute;inset:-20%;border-radius:50%;background:conic-gradient(from 25deg,transparent 0 12%,#d9edff22 15%,transparent 19% 34%,#ffffff22 37%,transparent 41% 65%,#b5dfff22 69%,transparent 74%);filter:blur(8px);mix-blend-mode:screen;animation:earthClouds 32s linear infinite}
+.earth-atmosphere{position:absolute;inset:0;border:1px solid #9ed5ff77;border-radius:50%;box-shadow:inset -28px -8px 55px #000b,inset 14px 0 35px #8ecbff55,0 0 22px #75c4ff55}
+.earth-orbit{position:absolute;inset:10% -7%;border:1px solid #d5eaff35;border-radius:50%;transform:rotate(-18deg) scaleY(.28);box-shadow:0 0 16px #74bfff22}
+.earth-orbit:after{content:"";position:absolute;left:15%;top:5%;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 18px 5px #8dcaff}
+.earth-clouds{position:absolute;z-index:3;inset:-10%;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 62% 55%,#e8f4ff99 0%,#b9d7f155 20%,transparent 53%),linear-gradient(115deg,transparent 20%,#ffffff22 45%,transparent 68%);filter:blur(18px);mix-blend-mode:screen;will-change:opacity,transform}
+.earth-scroll{position:absolute;z-index:5;bottom:28px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:#aab8cd;font-size:9px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+.earth-scroll i{height:28px;width:1px;background:linear-gradient(#ff626b,transparent);animation:earthScrollPulse 1.7s ease-in-out infinite}
+@keyframes earthRotate{to{transform:rotate(360deg)}}
+@keyframes earthClouds{to{transform:rotate(-360deg)}}
+@keyframes earthStars{to{transform:translate3d(-90px,55px,0)}}
+@keyframes earthScrollPulse{50%{opacity:.35;transform:scaleY(.65);transform-origin:top}}
+@media(max-width:900px){.earth-stage{right:-13%;width:78vw;top:44%;opacity:.9}.earth-copy{padding-top:27vh}.earth-copy h1{max-width:560px}.earth-copy p{max-width:370px}.earth-copy:before{content:"";position:absolute;z-index:-1;inset:-25px -20px -35px;background:linear-gradient(90deg,#03050bea 0%,#03050bbd 68%,transparent);filter:blur(8px)}}
+@media(max-width:600px){.earth-intro{height:154svh}.earth-sticky{min-height:580px;align-items:start}.earth-copy{width:calc(100% - 42px);padding-top:18svh}.earth-copy h1{font-size:clamp(43px,12vw,64px);max-width:420px;margin:17px 0}.earth-copy p{font-size:14px;max-width:300px}.earth-stage{width:105vw;right:-31%;top:61%;opacity:.88}.earth-enter{padding:14px 17px}.earth-scroll{bottom:20px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.earth-sticky:before,.earth-surface,.earth-cloud-layer,.earth-scroll i{animation:none!important}.earth-enter{transition:none}}
 </style></head>
 <body>
+
+<section class="earth-intro" id="earth-intro" aria-label="Immersiver Einstieg WebsitePilot">
+ <div class="earth-sticky">
+  <div class="earth-copy">
+   <div class="eyebrow">WEBSITEPILOT · DIGITAL WORLDS</div>
+   <h1>Deine Website.<br><span>Eine neue Welt.</span></h1>
+   <p>Ein starker erster Eindruck beginnt mit einer neuen Perspektive. Entdecke die WebsitePilot-Testversion.</p>
+   <a class="earth-enter" href="#top">Website entdecken <span aria-hidden="true">↘</span></a>
+  </div>
+  <div class="earth-stage" aria-hidden="true">
+   <div class="earth-orbit"></div>
+   <div class="earth-orb">
+    <svg viewBox="0 0 600 600" role="presentation">
+     <defs>
+      <radialGradient id="earthOcean" cx="34%" cy="28%" r="76%"><stop offset="0" stop-color="#6fc8ff"/><stop offset=".35" stop-color="#1766a8"/><stop offset=".72" stop-color="#07345f"/><stop offset="1" stop-color="#020b1a"/></radialGradient>
+      <linearGradient id="earthLand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5dca8"/><stop offset=".45" stop-color="#4f9b72"/><stop offset="1" stop-color="#174e47"/></linearGradient>
+      <radialGradient id="earthShade" cx="30%" cy="28%" r="76%"><stop offset=".48" stop-color="#00101f" stop-opacity="0"/><stop offset="1" stop-color="#00040c" stop-opacity=".88"/></radialGradient>
+      <clipPath id="earthClip"><circle cx="300" cy="300" r="248"/></clipPath>
+     </defs>
+     <circle cx="300" cy="300" r="248" fill="url(#earthOcean)"/>
+     <g class="earth-surface" clip-path="url(#earthClip)" fill="url(#earthLand)" stroke="#d4f4d0" stroke-opacity=".22" stroke-width="2">
+      <path d="M92 154l28-28 37-8 22 17 30-7 24 22-10 27-27 12-10 28-24 13-7 34-23 13-18-22-25-5-17-31-18-11 5-28z"/>
+      <path d="M210 265l34-13 30 17 16 32-10 28 13 32-15 33-9 49-25 46-22-18-9-44-17-35-3-45-21-35z"/>
+      <path d="M302 112l35-22 49 9 23 25 43 2 38 29-8 24-37 5-23 25-32-3-19 25-30-10-19-33-29-8-12-34z"/>
+      <path d="M340 231l33-20 38 9 21 29 28 7 11 35-18 25-8 43-29 30-20 42-29-12-10-37-22-29 4-42-21-32z"/>
+      <path d="M474 386l28-5 25 22-8 32-30 15-24-18z"/>
+      <path d="M150 80l45-17 42 13 13 20-29 17-44-6z" opacity=".8"/>
+      <path d="M60 315l28-12 22 19-4 30-28 10-20-19z" opacity=".7"/>
+      <path d="M260 470l25-13 20 17-12 29-26 4z" opacity=".65"/>
+     </g>
+     <circle cx="300" cy="300" r="248" fill="url(#earthShade)"/>
+     <g clip-path="url(#earthClip)" fill="none" stroke="#e6f7ff" stroke-opacity=".22">
+      <path d="M45 230Q300 150 555 230M45 365Q300 445 555 365" stroke-width="2"/>
+      <path d="M300 52Q190 300 300 548M300 52Q410 300 300 548" stroke-width="1.5"/>
+      <path d="M72 180Q300 95 528 180M72 420Q300 505 528 420" stroke-width="1"/>
+     </g>
+     <circle cx="300" cy="300" r="248" fill="none" stroke="#bce8ff" stroke-opacity=".8" stroke-width="2"/>
+    </svg>
+    <div class="earth-cloud-layer"></div>
+    <div class="earth-atmosphere"></div>
+   </div>
+  </div>
+  <div class="earth-clouds"></div>
+  <div class="earth-scroll"><i></i> SCROLL TO EXPLORE <i></i></div>
+ </div>
+</section>
 <div class="test-banner" role="status">TESTVERSION · KEIN OFFIZIELLES ANGEBOT · KEINE KUNDENAUFTRÄGE</div>
 <header class="header"><a class="brand" href="#top">website<b>pilot</b></a><button class="theme-switch" data-theme-switch type="button">🔴 Rot-Schwarz ↔</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menü</button><nav id="primary-nav"><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#preise">Preise</a><a href="generator.html">Website erstellen</a><a class="navbtn" href="generator.html">Vorschau starten ↗</a><button class="pwa-install" data-pwa-install type="button">✦ App installieren</button></nav></header>
 <main id="top"><section class="wrap hero"><div><div class="eyebrow">KLICKBARER WEBSITE-ENTWURF · TEST</div><h1>Dein Können verdient <span>einen starken</span> Online-Auftritt.</h1><p class="lead">Dies ist eine technische Vorschau des geplanten WebsitePilot-Auftritts. Sie dient nur zum Testen von Design und Bedienung – es besteht noch kein offizielles Dienstleistungsangebot.</p><div class="actions"><a class="btn" href="generator.html">Website-Generator öffnen ↗</a><a class="plain" href="#leistungen">Leistungen entdecken ↓</a></div><p class="proof"><strong>Persönlich statt kompliziert.</strong><br>Klare Gestaltung. Moderne Technik. Eine unverbindliche Vorschau.</p></div><div class="visual"><div class="visual-scene" aria-hidden="true"><div class="visual-towers"><i class="visual-tower"></i><i class="visual-tower"></i><i class="visual-tower"></i><i class="visual-tower"></i><i class="visual-tower"></i></div><div class="visual-house"></div><div class="visual-eye"></div></div><div class="browser"><div class="bar">● ● ●　　dein-unternehmen.de</div><div class="screen"><div class="mockbrand">DEIN<b>BUSINESS</b></div><div class="mocktitle">Gute Arbeit.<br><em>Starker Eindruck.</em></div><div class="shape"></div></div></div><div class="tag one">✦ Modernes Design</div><div class="tag two">✓ Für Smartphone optimiert</div></div></section>
@@ -377,4 +455,8 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
 (()=>{const track=document.querySelector('[data-cinema-track]');if(!track)return;const scenes=[...track.querySelectorAll('[data-cinema-scene]')],bars=[...track.querySelectorAll('.cinema-index i')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0,last=-1;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));function update(){raf=0;const r=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight),progress=clamp(-r.top/travel,0,.9999),index=Math.min(scenes.length-1,Math.floor(progress*scenes.length)),local=progress*scenes.length-index;if(index!==last){last=index;scenes.forEach((s,i)=>s.classList.toggle('is-active',i===index));bars.forEach((b,i)=>b.classList.toggle('is-active',i===index));}if(!reduce){scenes.forEach((s,i)=>{const art=s.querySelector('.cinema-art');if(art){const active=i===index;art.style.transform=active?'scale('+(1.025+local*.025)+') translateY('+(-local*16)+'px)':'scale(1.06)';}})}}function request(){if(!raf)raf=requestAnimationFrame(update)}addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request();const sticky=track.querySelector('.cinema-sticky');if(sticky&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){sticky.addEventListener('pointermove',e=>{const r=sticky.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,active=scenes[last<0?0:last],art=active&&active.querySelector('.cinema-art');if(art)art.style.transform='scale(1.045) translate3d('+(-x*13)+'px,'+(-y*10)+'px,0)' });sticky.addEventListener('pointerleave',request)}})();
 </script>
 
+
+<script>
+(()=>{const intro=document.querySelector('#earth-intro');if(!intro)return;const orb=intro.querySelector('.earth-orb'),stage=intro.querySelector('.earth-stage'),copy=intro.querySelector('.earth-copy'),clouds=intro.querySelector('.earth-clouds'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));function paint(){raf=0;const r=intro.getBoundingClientRect(),distance=Math.max(1,intro.offsetHeight-innerHeight),p=clamp(-r.top/distance,0,1);if(reduce){orb.style.transform='none';return}const scale=1+p*4.1;orb.style.transform='scale('+scale+') translate3d('+(p*5)+'%,'+(p*-2)+'%,0)';stage.style.opacity=String(1-p*.94);copy.style.opacity=String(clamp(1-p*1.65,0,1));copy.style.transform='translate3d(0,'+(-p*48)+'px,0)';clouds.style.opacity=String(Math.sin(p*Math.PI)*.82);clouds.style.transform='scale('+(1+p*.8)+')'}function request(){if(!raf)raf=requestAnimationFrame(paint)}addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request();if(stage&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){intro.querySelector('.earth-sticky').addEventListener('pointermove',e=>{const r=intro.querySelector('.earth-sticky').getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.marginLeft=(x*14)+'px';stage.style.marginTop=(y*12)+'px'});intro.querySelector('.earth-sticky').addEventListener('pointerleave',()=>{stage.style.marginLeft='0';stage.style.marginTop='0'})}})();
+</script>
 </body></html>
