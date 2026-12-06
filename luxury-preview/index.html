@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>Website-Generator | WebsitePilot Deutschland</title><link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WebsitePilot">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light;--ink:#17243a;--muted:#68778d;--blue:#416ff0;--line:#e4e9f1;--paper:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.top{background:#101b2d;color:white;padding:15px max(20px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-weight:800;font-size:19px;letter-spacing:-.7px}.brand span{color:#8eacff}.top a:last-child{font-size:13px;color:#d9e2f2}
+.wrap{max-width:1200px;margin:0 auto;padding:30px 20px 60px}.intro{margin-bottom:24px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--blue)}h1{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-1.5px;margin:8px 0}.intro p{color:var(--muted);max-width:690px;margin:8px 0 0}
+.notice{background:#fff3d4;border:1px solid #f0dda7;border-radius:10px;padding:12px 14px;font-size:12px;color:#654c0a;margin:20px 0 24px}
+.workspace{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}.panel,.preview-panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px #17243a08}.panel{padding:20px;position:sticky;top:16px}.panel h2{font-size:18px;margin:0 0 14px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3ee;border-radius:8px;padding:11px 12px;font:14px Arial;color:var(--ink);background:#fff}.field textarea{min-height:76px;resize:vertical}.hint{font-size:11px;color:var(--muted)}
+.preview-panel{overflow:hidden}.preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);flex-wrap:wrap}.preview-head strong{font-size:13px}.controls{display:flex;gap:7px;align-items:center}.controls button,.primary,.secondary{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:white;color:var(--ink);font-weight:700;font-size:12px;cursor:pointer}.controls button[aria-pressed=true]{background:#eaf0ff;border-color:#cddaff;color:#244fc6}.preview-wrap{padding:18px;background:#eef1f6;min-height:600px;display:flex;justify-content:center;align-items:flex-start}.preview-wrap iframe{width:100%;height:760px;border:0;border-radius:9px;background:white;box-shadow:0 6px 25px #17243a18;transition:width .2s}.preview-wrap.mobile iframe{width:390px;max-width:100%;height:760px}.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.primary{background:var(--blue);color:white;border-color:var(--blue)}.secondary{background:white}.footnote{font-size:11px;color:var(--muted);padding:0 15px 15px}
+.ai-card{margin:18px 0;padding:14px;border:1px solid #dbe5ff;border-radius:12px;background:linear-gradient(135deg,#f3f6ff,#fbfaff)}
+.ai-card strong{display:block;font-size:13px;margin-bottom:5px}.ai-card p{font-size:11px;color:var(--muted);margin:0 0 10px}.ai-card button{width:100%;border:0;border-radius:8px;padding:11px;background:linear-gradient(100deg,#315eea,#8057db);color:#fff;font-weight:700;font-size:12px;cursor:pointer}.ai-card button:focus-visible,.controls button:focus-visible,.actions button:focus-visible{outline:3px solid #9db5ff;outline-offset:2px}
+.preview-panel{box-shadow:0 18px 55px #17243a12;transition:box-shadow .3s}.preview-panel:hover{box-shadow:0 22px 65px #17243a1c}
+@media(prefers-reduced-motion:no-preference){.preview-wrap iframe{transition:width .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.panel{animation:rise .55s both}.preview-panel{animation:rise .7s both}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.panel{position:static}.preview-wrap{min-height:480px;padding:10px}.preview-wrap iframe{height:680px}.preview-wrap.mobile iframe{width:360px}.top{padding:13px 18px}}
+/* App-like polish and install experience */
+:root{color-scheme:light}
+#app-progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,#4778f5,#8b5cf6,#54c7d5);z-index:1000;box-shadow:0 0 14px #4778f588}
+.pwa-install{display:inline-flex;align-items:center;gap:8px;border:1px solid #dce5ff;border-radius:999px;background:linear-gradient(110deg,#f1f5ff,#fff);color:#244fc6;padding:10px 14px;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 8px 24px #294b9612;transition:transform .2s,box-shadow .2s}
+.pwa-install:hover{transform:translateY(-2px);box-shadow:0 12px 28px #294b9620}
+.pwa-dialog{width:min(440px,calc(100% - 28px));border:1px solid #e1e8f4;border-radius:20px;padding:24px;color:#132238;box-shadow:0 25px 90px #101b2d40}
+.pwa-dialog::backdrop{background:#101b2d99;backdrop-filter:blur(5px)}
+.pwa-dialog h2{margin:0 0 8px;font-size:22px;letter-spacing:-.6px}
+.pwa-dialog p,.pwa-dialog li{font-size:14px;line-height:1.7;color:#5e6d82}
+.pwa-dialog .pwa-close{margin-top:10px;border:0;border-radius:9px;padding:12px 18px;background:#101b2d;color:white;font-weight:700}
+.pwa-step{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.pwa-step b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#edf2ff;color:#315eea}
+.reveal-ready .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.reveal-ready .reveal.is-visible{opacity:1;transform:none}
+:focus-visible{outline:3px solid #91adff;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.reveal-ready .reveal,.pwa-install{transition:none!important}.reveal-ready .reveal{opacity:1;transform:none}}
+
+/* Red & black premium generator shell */
+:root{color-scheme:dark;--ink:#f5f5f7;--muted:#a5a5ad;--line:#303037;--paper:#101014}
+body{background:#09090b;color:#f5f5f7}
+.top{background:rgba(9,9,11,.9);border-bottom:1px solid #29292f;box-shadow:0 10px 35px #0006}
+.brand{color:#fff}.brand span{color:#ff334f}
+.top a:last-child{color:#ff6578}
+.intro .eyebrow{color:#ff5269}.intro h1{color:#fff}
+.intro p,.hint,.footnote{color:#aaaab3}
+.panel,.preview-panel{background:linear-gradient(150deg,#17171c,#101014);border:1px solid #34343c;box-shadow:0 20px 60px #0007}
+.panel h2,.preview-head strong{color:#fff}
+.field label{color:#e4e4e7}
+input,select,textarea{background:#0d0d10;color:#f5f5f7;border:1px solid #393940}
+input:focus,select:focus,textarea:focus{border-color:#ef233c;outline:2px solid #ef233c33}
+.notice{background:#2b2108;border:1px solid #73571a;color:#ffe08a}
+.notice strong{color:#fff0bd}
+.pwa-install,.ai-card button{background:linear-gradient(135deg,#ff334f,#b80f2c);color:white;border:1px solid #ff5269;box-shadow:0 10px 28px #ef233c35}
+.primary{background:linear-gradient(135deg,#ff334f,#b80f2c);color:#fff;border:0}
+.secondary,.controls button{background:#222228;color:#f5f5f7;border:1px solid #42424b}
+.controls button[aria-pressed=true]{background:#4a101d;border-color:#ef233c;color:#fff}
+.ai-card{background:linear-gradient(145deg,#2b1118,#171116);border:1px solid #632333;color:#fff}
+.ai-card p{color:#c3aeb3}
+.preview-wrap{background:#08080a;border-color:#33333b}
+.preview-head{border-color:#303037}
+.pwa-dialog{background:#17171c;color:#fff;border-color:#3a3a43}
+.pwa-dialog p,.pwa-dialog li{color:#c3c3cc}.pwa-dialog .pwa-close{background:#ef233c}
+#app-progress{background:linear-gradient(90deg,#ff334f,#a80024);box-shadow:0 0 16px #ef233c88}
+:focus-visible{outline-color:#ff5269}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+.theme-switch{display:inline-flex;align-items:center;gap:7px;border:1px solid #474751;border-radius:999px;padding:9px 13px;background:#19191f;color:#f5f5f7;font:700 11px Arial,sans-serif;cursor:pointer;white-space:nowrap}
+:root[data-theme="blue"] .intro .eyebrow{color:#70a0ff}
+:root[data-theme="blue"] .top a:last-child{color:#70a0ff}
+:root[data-theme="blue"] .pwa-install,:root[data-theme="blue"] .ai-card button,:root[data-theme="blue"] .primary{background:linear-gradient(135deg,#4b83ff,#1747b8);border-color:#70a0ff;box-shadow:0 10px 28px #2864ef35}
+:root[data-theme="blue"] .controls button[aria-pressed=true]{background:#14264b;border-color:#4b83ff}
+:root[data-theme="blue"] .ai-card{background:linear-gradient(145deg,#14213d,#101827);border-color:#31528b}
+:root[data-theme="blue"] #app-progress{background:linear-gradient(90deg,#4b83ff,#1747b8);box-shadow:0 0 16px #2864ef88}
+:root[data-theme="blue"] :focus-visible{outline-color:#70a0ff}
+
+
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">website<span>pilot</span></a><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="theme-switch" data-theme-switch type="button">🟠 Amber-Schwarz ↔</button><button class="pwa-install" data-pwa-install type="button">✦ App installieren</button><a href="index.html">← Zur Test-Startseite</a></div></header>
+<main class="wrap">
+<section class="intro"><div class="eyebrow">KOSTENLOSER LIVE-ENTWURF</div><h1>Erstelle deine Website-Vorschau.</h1><p>Trage ein paar Angaben ein und sieh sofort, wie ein möglicher Internetauftritt für dein Unternehmen aussehen könnte. Du kannst die Vorschau direkt auf dem Smartphone oder am Computer ansehen.</p></section>
+<div class="notice"><strong>Nur eine Demo:</strong> Alle Änderungen passieren lokal in deinem Browser. Es werden keine Daten übertragen oder gespeichert. Die Vorschau ist kein fertiges Angebot und wird nicht automatisch veröffentlicht.</div>
+<div class="workspace">
+<aside class="panel">
+<h2>Dein Unternehmen</h2>
+<div class="field"><label for="business">Firmenname</label><input id="business" maxlength="60" value="Musterbetrieb" autocomplete="organization"></div>
+<div class="field"><label for="industry">Branche</label><select id="industry"><option value="handwerk">Handwerk & Bau</option><option value="restaurant">Restaurant, Café & Gastronomie</option><option value="beauty">Beauty, Kosmetik & Friseur</option><option value="beratung">Beratung & Dienstleistungen</option><option value="immobilien">Immobilien, Makler & Architektur</option><option value="fitness">Fitness, Sport & Wellness</option><option value="auto">Auto, Werkstatt & Mobilität</option><option value="handel">Einzelhandel & Onlineshop</option><option value="medizin">Praxis, Therapie & Gesundheit</option><option value="bildung">Bildung, Coaching & Kurse</option><option value="hotel">Hotel, Ferienwohnung & Tourismus</option><option value="event">Events, Hochzeit & Kreativ</option><option value="landwirtschaft">Landwirtschaft & Garten</option><option value="general">Andere Branche</select></div>
+<div class="field"><label for="city">Ort (optional)</label><input id="city" maxlength="60" placeholder="z. B. Dinklage" autocomplete="address-level2"></div>
+<div class="field"><label for="tagline">Kurzer Slogan (optional)</label><input id="tagline" maxlength="100" placeholder="z. B. Qualität, auf die Sie bauen können"></div>
+<div class="field"><label for="services">Leistungen (mit Komma trennen)</label><textarea id="services" maxlength="240">Persönliche Beratung, Zuverlässige Arbeit, Faire Preise</textarea><span class="hint">Bis zu 4 Leistungen werden angezeigt.</span></div>
+<div class="ai-card"><strong>✦ Intelligenter Textassistent</strong><p>Erstellt passende Textideen anhand deiner Branche – ohne externe KI-Verbindung.</p><button id="aiAssist" type="button">✦ Texte & Leistungen vorschlagen</button></div>
+<div class="field"><label for="style">Designstil</label><select id="style"><option value="modern">Modern & klar</option><option value="elegant">Elegant & hochwertig</option><option value="natural">Natürlich & freundlich</option></select></div>
+<div class="actions"><button class="primary" id="download" type="button">Komplette Website als ZIP speichern</button><button class="secondary" id="reset" type="button">Zurücksetzen</button></div>
+<p class="hint">Der ZIP-Download enthält vier HTML-Seiten. Kontakt, Formulare, Buchung und Veröffentlichung sind nicht verbunden.</p>
+</aside>
+<section class="preview-panel" aria-label="Website-Vorschau">
+<div class="preview-head"><strong>Live-Vorschau</strong><div class="controls"><select id="previewPage" aria-label="Vorschauseite"><option value="home">Startseite</option><option value="services">Leistungen</option><option value="about">Über uns</option><option value="contact">Kontakt</option></select><button id="desktop" type="button" aria-pressed="true">Desktop</button><button id="mobile" type="button" aria-pressed="false">Smartphone</button></div></div>
+<div class="preview-wrap" id="previewWrap"><iframe id="preview" title="Live-Vorschau der generierten Website" sandbox="allow-scripts"></iframe></div>
+<p class="footnote">Beispielinhalte und Gestaltungsvorschau · Keine echte Unternehmenswebsite · Nicht veröffentlicht</p>
+</section>
+</div>
+</main>
+<dialog class="pwa-dialog" id="pwa-help" aria-labelledby="pwa-title"><h2 id="pwa-title">WebsitePilot als App nutzen</h2><p>Füge die Testversion zum Home-Bildschirm hinzu. Sie öffnet sich dann wie eine App.</p><div class="pwa-step"><b>1</b><p>Tippe in Safari auf das <strong>Teilen-Symbol</strong> (Quadrat mit Pfeil).</p></div><div class="pwa-step"><b>2</b><p>Wähle <strong>„Zum Home-Bildschirm“</strong>.</p></div><div class="pwa-step"><b>3</b><p>Bestätige mit <strong>„Hinzufügen“</strong>.</p></div><p>Auf Android oder Desktop kannst du die Installationsoption deines Browsers verwenden, sobald die Seite über HTTPS bereitgestellt wird.</p><button class="pwa-close" data-pwa-close type="button">Alles klar</button></dialog>
+<script>(function(){
+const bar=document.createElement('div');bar.id='app-progress';document.body.prepend(bar);
+const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'};addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+const targets=[...document.querySelectorAll('main section, .visual, .steps, .trust, .card, .preview-panel')];
+if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('reveal-ready');targets.forEach(el=>el.classList.add('reveal'));const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.12});targets.forEach(el=>io.observe(el))}
+const btn=document.querySelector('[data-pwa-install]');const dialog=document.querySelector('#pwa-help');let deferred=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+if(!isIOS&&dialog){const steps=dialog.querySelectorAll('.pwa-step p');if(steps.length===3){steps[0].textContent='Öffne das Menü deines Browsers (⋮ oder Teilen).';steps[1].textContent='Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“. ';steps[2].textContent='Bestätige die Installation.'}const intro=dialog.querySelector('p');if(intro)intro.textContent='Installiere die Testversion über das Browser-Menü. Sie öffnet sich anschließend in einem eigenen App-Fenster.'}
+
+const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(btn){if(standalone){btn.textContent='✓ App-Modus aktiv';btn.disabled=true}else{btn.addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;return}if(dialog&&typeof dialog.showModal==='function')dialog.showModal()})}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(btn)btn.textContent='App installieren'});
+addEventListener('appinstalled',()=>{if(btn){btn.textContent='✓ App installiert';btn.disabled=true}deferred=null});
+const close=document.querySelector('[data-pwa-close]');if(close&&dialog)close.addEventListener('click',()=>dialog.close());
+if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}))}
+})();
+(function(){
+const $=id=>document.getElementById(id);
+const defaults={business:"Musterbetrieb",industry:"handwerk",city:"",tagline:"",services:"Persönliche Beratung, Zuverlässige Arbeit, Faire Preise",style:"modern"};
+const data=()=>({business:$("business").value.trim()||"Dein Unternehmen",industry:$("industry").value,city:$("city").value.trim(),tagline:$("tagline").value.trim(),services:$("services").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,4),style:$("style").value});
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const configs={
+handwerk:{label:"Handwerk",headline:"Gute Arbeit. <em>Starke Ergebnisse.</em>",sub:"Zuverlässige Arbeit und persönliche Betreuung – von der ersten Idee bis zum fertigen Ergebnis."},
+restaurant:{label:"Restaurant & Café",headline:"Mit Liebe gemacht. <em>Mit Freude genießen.</em>",sub:"Entdecke ehrlichen Geschmack, herzlichen Service und besondere Momente."},
+beauty:{label:"Beauty & Kosmetik",headline:"Zeit für dich. <em>Natürlich schön.</em>",sub:"Individuelle Pflege und entspannte Wohlfühlmomente – ganz auf dich abgestimmt."},
+beratung:{label:"Beratung & Dienstleistung",headline:"Gute Lösungen. <em>Klarer Weg.</em>",sub:"Persönliche Beratung und durchdachte Lösungen, die dich und dein Vorhaben weiterbringen."},
+immobilien:{label:"Immobilien",headline:"Räume für Ideen. <em>Platz fürs Leben.</em>",sub:"Persönliche Begleitung rund um Immobilien – transparent und verlässlich."},
+fitness:{label:"Fitness & Gesundheit",headline:"Dein Ziel. <em>Dein nächster Schritt.</em>",sub:"Finde deinen Weg zu mehr Bewegung, Energie und Wohlbefinden."},
+general:{label:"Unternehmen",headline:"Was dich ausmacht. <em>Professionell gezeigt.</em>",sub:"Lerne ein Unternehmen kennen, das Wert auf Qualität, Service und persönliche Betreuung legt."},
+auto:{label:"Auto, Werkstatt & Mobilität",headline:"Dein Fahrzeug in guten Händen. <em>Wir bringen dich weiter.</em>",sub:"Service, Wartung und Mobilitätslösungen – transparent, zuverlässig und nah."},
+handel:{label:"Einzelhandel & Onlineshop",headline:"Entdecken, was zu dir passt. <em>Einfach besonders.</em>",sub:"Produkte, Beratung und Einkaufserlebnisse – online klar und ansprechend präsentiert."},
+medizin:{label:"Praxis, Therapie & Gesundheit",headline:"Im Mittelpunkt steht der Mensch. <em>Persönlich gut betreut.</em>",sub:"Ein klarer, vertrauensvoller Überblick über Praxis, Team, Sprechzeiten und Leistungen."},
+bildung:{label:"Bildung, Coaching & Kurse",headline:"Wissen bewegt. <em>Entwicklung beginnt hier.</em>",sub:"Kurse, Lernangebote und persönliche Begleitung verständlich und übersichtlich vorgestellt."},
+hotel:{label:"Hotel, Ferienwohnung & Tourismus",headline:"Ankommen und wohlfühlen. <em>Deine Auszeit beginnt hier.</em>",sub:"Zimmer, Ausstattung und Umgebung – ein einladender erster Eindruck für Gäste."},
+event:{label:"Events, Hochzeit & Kreativ",headline:"Besondere Momente. <em>Einzigartig erzählt.</em>",sub:"Kreative Konzepte, Veranstaltungen und echte Emotionen in einem starken Auftritt."},
+landwirtschaft:{label:"Landwirtschaft & Garten",headline:"Mit der Natur verbunden. <em>Mit Leidenschaft gemacht.</em>",sub:"Hof, Gartenbau und regionale Produkte authentisch und nahbar präsentiert."},
+
+};
+function build(d,page="home"){
+const cfg=configs[d.industry]||configs.general;
+const blue=document.documentElement.dataset.theme==="blue";const palettes={modern:{bg:blue?"#101827":"#080a0e",ink:"#ffffff",accent:blue?"#8daeff":"#ff6b2c",soft:blue?"#1b2b48":"#392116",font:"Arial,Helvetica,sans-serif"},elegant:{bg:blue?"#101827":"#080a0e",ink:"#ffffff",accent:blue?"#c8d4e3":"#ff8a55",soft:blue?"#1b2b48":"#392116",font:"Georgia,serif"},natural:{bg:blue?"#101827":"#080a0e",ink:"#ffffff",accent:blue?"#a9bfdc":"#e7a46d",soft:blue?"#1b2b48":"#33251d",font:"Arial,Helvetica,sans-serif"}};
+const p=palettes[d.style],items=(d.services.length?d.services:["Persönliche Beratung","Qualität und Sorgfalt","Zuverlässiger Service"]).slice(0,4);
+const name=escapeHTML(d.business),city=d.city? " · "+escapeHTML(d.city):"",tag=d.tagline?escapeHTML(d.tagline):cfg.sub;
+const sceneDetails={
+handwerk:'',
+restaurant:'<div class="industry-details restaurant-details" aria-hidden="true"><i class="dining-table"></i><i class="dish"></i><i class="steam"></i><i class="pendant"></i></div>',
+beauty:'<div class="industry-details beauty-details" aria-hidden="true"><i class="mirror"></i><i class="salon-chair"></i><i class="beauty-orbit"></i></div>',
+beratung:'<div class="industry-details consulting-details" aria-hidden="true"><i class="glass-panel"></i><i class="data-column one"></i><i class="data-column two"></i><i class="data-column three"></i><i class="consulting-line"></i></div>',
+immobilien:'<div class="industry-details property-details" aria-hidden="true"><i class="property-tower"></i><i class="property-tower second"></i><i class="property-ground"></i></div>',
+fitness:'<div class="industry-details fitness-details" aria-hidden="true"><i class="weight-bar"></i><i class="weight left"></i><i class="weight right"></i><i class="fitness-pulse"></i></div>',
+auto:'<div class="industry-details auto-details" aria-hidden="true"><i class="car-body"></i><i class="car-window"></i><i class="car-wheel left"></i><i class="car-wheel right"></i><i class="headlight-sweep"></i></div>',
+handel:'<div class="industry-details retail-details" aria-hidden="true"><i class="store-awning"></i><i class="store-shelf one"></i><i class="store-shelf two"></i><i class="store-product one"></i><i class="store-product two"></i><i class="store-product three"></i></div>',
+medizin:'<div class="industry-details medical-details" aria-hidden="true"><i class="medical-cross"></i><i class="medical-monitor"><b></b></i><i class="medical-pulse"></i></div>',
+bildung:'<div class="industry-details education-details" aria-hidden="true"><i class="book one"></i><i class="book two"></i><i class="book three"></i><i class="education-cap"></i><i class="education-orbit"></i></div>',
+hotel:'<div class="industry-details hotel-details" aria-hidden="true"><i class="hotel-balcony"></i><i class="hotel-balcony second"></i><i class="hotel-door"></i><i class="hotel-warmth"></i></div>',
+event:'<div class="industry-details event-details" aria-hidden="true"><i class="stage-platform"></i><i class="stage-beam one"></i><i class="stage-beam two"></i><i class="stage-beam three"></i><i class="stage-light"></i></div>',
+landwirtschaft:'<div class="industry-details farm-details" aria-hidden="true"><i class="farm-sun"></i><i class="crop-row one"></i><i class="crop-row two"></i><i class="crop-row three"></i><i class="farm-barn"></i></div>',
+general:'<div class="industry-details general-details" aria-hidden="true"><i class="general-orbit"></i><i class="general-column"></i><i class="general-glint"></i></div>'
+};
+
+
+const pageInfo={home:{title:"Startseite",headline:cfg.headline,lead:tag},services:{title:"Leistungen",headline:"Leistungen, die <em>weiterbringen.</em>",lead:"Entdecke das Leistungsspektrum und finde die passende Unterstützung für dein Vorhaben."},about:{title:"Über uns",headline:"Persönlich. Engagiert. <em>Verlässlich.</em>",lead:"Lerne das Team, die Werte und die Arbeitsweise von "+name+" kennen."},contact:{title:"Kontakt",headline:"Lass uns <em>ins Gespräch kommen.</em>",lead:"Hier findest du später die freigegebenen Kontaktmöglichkeiten."}}[page]||{title:"Startseite",headline:cfg.headline,lead:tag};
+const pageLinks=[["home","Startseite","index.html"],["services","Leistungen","leistungen.html"],["about","Über uns","ueber-uns.html"],["contact","Kontakt","kontakt.html"]];
+const pageNav='<header class="nav"><a class="site-brand" href="index.html">'+name+'<span>.</span></a><nav class="site-links" aria-label="Hauptnavigation">'+pageLinks.map(([key,label,url])=>'<a href="'+url+'"'+(page===key?' aria-current="page"':'')+'>'+label+'</a>').join("")+'</nav><small>'+cfg.label+city+'</small></header>';
+const pageHero='<section class="hero page-hero"><div class="pill">'+escapeHTML(cfg.label)+'</div><h1>'+pageInfo.headline+'</h1><p>'+pageInfo.lead+'</p><span class="cta">Unverbindlicher Designentwurf</span></section>';
+const homeBody=`<section class="hero"><div class="hero-architecture" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div><div class="orb"></div><div class="pill">${cfg.label}</div><h1>${cfg.headline}</h1><p>${tag}</p><span class="cta">Unverbindliche Vorschau <span aria-hidden="true">↗</span></span><div class="hero-editorial" aria-label="Projektinformationen"><span>FOKUS / ${escapeHTML(cfg.label)}</span><span>STANDORT / ${escapeHTML(d.city||"Flexibel")}</span><span>STATUS / DESIGNENTWURF</span></div><div class="hero-glass" aria-label="Entwurfsmerkmale"><div><small>01 / KONZEPT</small><strong>Deine Markenwelt</strong><span>Visuell auf deine Branche abgestimmt</span></div><div><small>02 / ERLEBNIS</small><strong>Vier Seiten</strong><span>Ein zusammenhängender Auftritt</span></div></div></section><section class="section"><h2>Ein erster Blick in deine Welt</h2><p>Ein visueller Entwurf, der sich an deiner Branche orientiert.</p><div class="scene scene-${d.industry}" role="img" aria-label="Stilisierte Branchen-Szene für ${escapeHTML(cfg.label)}"><div class="scene-label">DEIN BUSINESS<b>${escapeHTML(cfg.label)}</b></div>${sceneDetails[d.industry]||sceneDetails.general}<div class="scene-skyline" aria-hidden="true"><i class="scene-tower"></i><i class="scene-tower"></i><i class="scene-tower"></i><i class="scene-tower"></i></div><div class="scene-eye" aria-hidden="true"></div><div class="scene-building"></div><div class="scene-house" aria-hidden="true"></div><div class="scene-scan" aria-hidden="true"></div>${d.industry==="handwerk"?'<div class="build-sequence" role="img" aria-label="Animierte Baugeschichte: Fundament, Rohbau, Dach und fertiges Haus"><div class="build-sky"><i class="build-sun"></i></div><div class="build-ground"></div><div class="build-machine"></div><div class="build-crane" aria-hidden="true"></div><div class="build-scaffold" aria-hidden="true"></div><div class="build-phase"><div class="build-slab"></div><div class="build-rebar"></div></div><div class="build-phase"><div class="build-slab"></div><div class="build-wall left"></div><div class="build-wall right"></div><div class="build-wall back"></div><div class="build-window"></div></div><div class="build-phase"><div class="build-slab"></div><div class="build-wall left"></div><div class="build-wall right"></div><div class="build-wall back"></div><div class="build-window"></div><div class="build-roof"></div></div><div class="build-phase"><div class="build-garden"></div><div class="build-facade"></div><div class="build-door"></div><div class="build-tree"></div></div><div class="build-caption">BAUPROJEKT / IN 4 PHASEN<strong>Vom Fundament zum Zuhause</strong></div><div class="build-step-label">FUNDAMENT · ROHBAU · DACH · FERTIG</div><div class="build-progress"><i></i></div></div>':''}<div class="scene-floor"></div></div></section><section class="section"><h2>Willkommen bei ${name}</h2><p>Ein erster Eindruck davon, wie dein Unternehmen online auftreten könnte.</p><div class="cards">${items.map(x=>'<div class="card">'+escapeHTML(x)+'</div>').join("")}</div></section><section class="contact"><strong>Wir freuen uns auf dich.</strong><br>Dies ist nur ein Designentwurf. Kontaktdaten und Funktionen werden erst nach Abstimmung ergänzt.</section>`;
+const serviceCards=items.map(x=>'<div class="card">'+escapeHTML(x)+'</div>').join("");
+const pageBody=page==="home"?homeBody:page==="services"?pageHero+'<section class="section"><h2>Leistungen für '+escapeHTML(cfg.label)+'</h2><p>Beispielinhalte – bitte individuell prüfen und ergänzen.</p><div class="cards">'+serviceCards+'</div></section>':page==="about"?pageHero+'<section class="section"><h2>Was uns ausmacht</h2><p>Hier kannst du Geschichte, Erfahrung und Arbeitsweise vorstellen.</p><div class="cards"><div class="card">Persönliche Betreuung</div><div class="card">Klare Kommunikation</div><div class="card">Qualität und Sorgfalt</div><div class="card">Verlässliche Zusammenarbeit</div></div></section>':pageHero+'<section class="section"><h2>Kontakt und Erreichbarkeit</h2><p>Ergänze hier nur geprüfte und freigegebene Kontaktdaten.</p><div class="cards"><div class="card">Telefon<br><small>Telefonnummer ergänzen</small></div><div class="card">E-Mail<br><small>E-Mail-Adresse ergänzen</small></div><div class="card">Standort<br><small>Adresse ergänzen</small></div><div class="card">Öffnungszeiten<br><small>Erreichbarkeit ergänzen</small></div></div></section><section class="contact"><strong>Kontakt-Demo</strong><br>Kein aktives Formular und keine Datenübertragung.</section>';
+const pageFooter='<footer class="footer">'+name+' · '+pageInfo.title+' · Entwurf zur Ansicht · '+new Date().getFullYear()+'</footer>';
+return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name} – ${pageInfo.title}</title><style>*{box-sizing:border-box}body{margin:0;color:${p.ink};font-family:${p.font};background:#09090b}.demo{background:#2b2108;color:#ffe08a;text-align:center;padding:8px;font:700 10px Arial;letter-spacing:.5px}.nav{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;font-size:13px;font-weight:bold;background:#111114e8;backdrop-filter:blur(14px);position:relative;z-index:2}.nav span{color:${p.accent}}.nav small{font-weight:normal;color:#777}.hero{background:radial-gradient(circle at 82% 24%,${p.soft} 0,transparent 31%),linear-gradient(130deg,${p.bg},#09090b 88%);padding:70px 9%;min-height:390px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid ${p.accent}22;border-radius:50%;right:-100px;bottom:-260px;box-shadow:0 0 0 35px ${p.accent}08,0 0 0 75px ${p.accent}05;pointer-events:none}.pill{font:700 10px Arial;letter-spacing:1.5px;text-transform:uppercase;color:${p.accent}}h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-1.8px;max-width:650px;margin:20px 0}h1 em{color:${p.accent};font-style:normal}.hero p{max-width:520px;line-height:1.8;color:#c2c2ca;font-size:14px}.cta{display:inline-block;background:${p.accent};color:white;padding:13px 19px;border-radius:6px;font:700 12px Arial;margin-top:13px}.orb{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,${p.soft} 65%);right:7%;top:70px;opacity:.82;filter:drop-shadow(0 25px 35px ${p.accent}22);animation:float 7s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}.section{padding:55px 9%}.section h2{font-size:27px;margin:0 0 9px}.section>p{font-size:13px;color:#718096}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:25px}.card{padding:22px;background:linear-gradient(145deg,${p.bg},#111114);border:1px solid ${p.accent}18;border-radius:12px;font-size:13px;font-weight:bold;box-shadow:0 8px 22px ${p.accent}0d;transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-5px);box-shadow:0 15px 28px ${p.accent}20}.card:before{content:"✦";display:block;color:${p.accent};font-size:18px;margin-bottom:12px}.contact{background:#050506;color:white;padding:35px 9%;font-size:12px;line-height:1.8}.contact strong{font-size:20px}.footer{padding:16px 9%;font:10px Arial;color:#7a8492}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:520px){.hero{padding:50px 7%;min-height:340px}.orb{width:110px;height:110px;right:-20px;top:28px}.section{padding:40px 7%}.cards{grid-template-columns:1fr}.nav{padding:16px 7%}}.scene{height:210px;position:relative;overflow:hidden;border-radius:14px;margin:18px 0 4px;background:linear-gradient(145deg,#2b1118,#09090b);border:1px solid ${p.accent}55;perspective:700px}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 20%,${p.accent}55,transparent 56%);opacity:.6}
+.scene-building{position:absolute;left:28%;bottom:-10%;width:46%;height:82%;background:linear-gradient(100deg,#55545b,#17171c 35%,#38333a);border:2px solid #aaa5ad;transform:rotateY(-12deg);box-shadow:20px 10px 35px #0009}
+.scene-building:before{content:"";position:absolute;inset:13% 12%;background:repeating-linear-gradient(90deg,transparent 0 24%,#f3bf83 25% 30%,transparent 31% 49%),repeating-linear-gradient(0deg,transparent 0 25%,#777 26% 28%,transparent 29% 49%);filter:drop-shadow(0 0 8px #f4b77a)}
+.scene-building:after{content:"";position:absolute;left:36%;bottom:0;width:28%;height:42%;background:linear-gradient(90deg,#1c1c22,#f6c78a55,#16161a);border:1px solid #aaa}
+.scene-label{position:absolute;left:7%;top:12%;font:800 11px Arial;letter-spacing:1.4px;color:#fff;text-transform:uppercase;max-width:38%;text-shadow:0 2px 10px #000;z-index:2}
+.scene-label b{display:block;color:${p.accent};font-size:22px;letter-spacing:-.5px;margin-top:8px}
+.scene-floor{position:absolute;left:0;right:0;bottom:-45%;height:75%;transform:perspective(180px) rotateX(58deg);background:repeating-linear-gradient(90deg,#ffffff16 0 1px,transparent 1px 32px),repeating-linear-gradient(0deg,#ffffff13 0 1px,transparent 1px 32px)}
+.scene-handwerk .scene-building{clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)}
+.scene-restaurant .scene-building{border-radius:50% 50% 10px 10px;background:linear-gradient(140deg,#6e3a25,#20120f)}
+.scene-beauty .scene-building{border-radius:40% 40% 10px 10px;background:linear-gradient(140deg,#8a5a66,#25131c)}
+.scene-auto .scene-building{width:55%;height:48%;left:23%;border-radius:50% 50% 16px 16px;transform:skewX(-12deg);background:linear-gradient(140deg,#d2d3d8,#292b31)}
+.scene-handel .scene-building{width:58%;height:72%;left:22%;background:linear-gradient(90deg,#222,#4b3034)}
+.scene-medizin .scene-building{background:linear-gradient(140deg,#d9e7f2,#536b80);border-color:#dbe9f4}
+.scene-bildung .scene-building{background:linear-gradient(140deg,#455b86,#141a2b)}
+.scene-hotel .scene-building{width:52%;height:88%;left:25%;background:linear-gradient(90deg,#8b7159,#25201b)}
+.scene-event .scene-building{border-radius:50% 50% 0 0;background:linear-gradient(140deg,#663f56,#1a111d)}
+.scene-landwirtschaft .scene-building{height:54%;background:linear-gradient(140deg,#56724b,#1d2b1d);clip-path:polygon(0 24%,50% 0,100% 24%,100% 100%,0 100%)}
+@media(max-width:520px){.scene{height:170px}.scene-building{left:34%;width:43%}.scene-label{font-size:9px}.scene-label b{font-size:18px}}
+
+/* Immersive architecture layers: eye portal, skyline, house facade */
+.scene{isolation:isolate;min-height:220px;background:radial-gradient(ellipse at 48% 42%,${p.accent}38,transparent 58%),linear-gradient(145deg,#14141b,#050507)}
+.scene-skyline{position:absolute;inset:auto 0 0;height:68%;display:flex;align-items:flex-end;justify-content:space-around;gap:3%;opacity:.8;z-index:1;pointer-events:none}
+.scene-tower{position:relative;width:12%;height:68%;background:linear-gradient(90deg,#11131a,#62616a 48%,#17171d);border:1px solid #aaa8b2;box-shadow:0 0 14px ${p.accent}33}
+.scene-tower:nth-child(2){height:96%;width:14%}.scene-tower:nth-child(3){height:78%}.scene-tower:nth-child(4){height:55%}
+.scene-tower:after{content:"";position:absolute;inset:8% 18%;background:repeating-linear-gradient(0deg,transparent 0 10px,#ffd09a 11px 13px);filter:drop-shadow(0 0 5px #ffb36b);opacity:.7;animation:sceneWindows 4s ease-in-out infinite alternate}
+.scene-eye{position:absolute;z-index:2;left:25%;top:43%;width:26%;aspect-ratio:1.55;border:2px solid ${p.accent};border-radius:80% 12% 80% 12%;rotate:45deg;box-shadow:0 0 16px ${p.accent},0 0 36px ${p.accent}88,inset 0 0 18px ${p.accent}66;background:radial-gradient(circle,#08080b 40%,${p.accent}22 72%);animation:sceneEye 4s ease-in-out infinite}
+.scene-eye:before{content:"";position:absolute;inset:28%;border-radius:50%;background:radial-gradient(circle at 35% 30%,white 0 4%,${p.accent} 28%,#09090b 75%);box-shadow:0 0 18px ${p.accent}}
+.scene-house{display:none;position:absolute;z-index:3;right:9%;bottom:8%;width:42%;height:54%;background:linear-gradient(90deg,#292a31,#74717a 45%,#202128);border:1px solid #d5c6b7;box-shadow:0 0 24px ${p.accent}44;clip-path:polygon(0 25%,50% 0,100% 25%,100% 100%,0 100%)}
+.scene-house:before{content:"";position:absolute;inset:36% 12% 0;background:repeating-linear-gradient(90deg,transparent 0 22%,#ffd29a 23% 29%,transparent 30% 48%),repeating-linear-gradient(0deg,transparent 0 34%,#b4a9a0 35% 38%,transparent 39%);filter:drop-shadow(0 0 7px #ffbd80)}
+.scene-immobilien .scene-house{display:block}
+.scene-immobilien .scene-building{left:5%;width:23%;height:72%;opacity:.72}
+.scene-building{z-index:2}
+.scene-floor{z-index:4;opacity:.7;animation:sceneFloor 9s linear infinite}
+.scene-label{z-index:5}
+.scene-scan{position:absolute;z-index:4;left:8%;right:8%;height:2px;top:56%;background:linear-gradient(90deg,transparent,${p.accent},white,${p.accent},transparent);box-shadow:0 0 12px ${p.accent};animation:sceneScan 5s ease-in-out infinite;pointer-events:none}
+@keyframes sceneEye{0%,100%{scale:.92;filter:brightness(.85)}50%{scale:1.08;filter:brightness(1.35)}}
+@keyframes sceneScan{0%,100%{translate:0 -40px;opacity:0}45%,55%{opacity:1}50%{translate:0 40px}}
+@keyframes sceneWindows{to{opacity:1}}
+@keyframes sceneFloor{to{background-position:0 64px,64px 0}}
+@media(prefers-reduced-motion:reduce){.scene-eye,.scene-scan,.scene-tower:after,.scene-floor{animation:none!important}}
+
+
+
+/* Bespoke animated visual environments */
+.industry-details{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.industry-details i{display:block;position:absolute}
+.scene-floor{z-index:4}.scene-label{z-index:6}.scene-scan{z-index:5}
+.restaurant-details{background:radial-gradient(ellipse at 75% 75%,#e49a4933,transparent 48%)}
+.dining-table{right:7%;bottom:12%;width:43%;height:13%;border-radius:50%;background:linear-gradient(#b77c48,#4d2819);box-shadow:0 12px 22px #0009}
+.dish{right:19%;bottom:20%;width:19%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d8a56b 0 8%,#6f3020 10% 22%,#f0dfc4 24% 58%,#8c644b 60% 66%,#241713 68%);box-shadow:0 0 22px #ffb66b55}
+.steam{right:27%;bottom:43%;width:14px;height:42px;border-left:2px solid #fff9;border-radius:50%;animation:steamRise 3s ease-in-out infinite}
+.pendant{right:25%;top:0;width:38px;height:30%;border-top:0;border-bottom:18px solid #a96a37;border-left:4px solid transparent;border-right:4px solid transparent;filter:drop-shadow(0 8px 18px #ffb75a66)}
+.beauty-details{background:radial-gradient(ellipse at 75% 45%,#e9b3d544,transparent 48%)}
+.mirror{right:13%;top:10%;width:29%;height:72%;border:5px solid #c9a9ad;border-radius:48% 48% 8px 8px;background:linear-gradient(135deg,#f8dce833,#5b354c66 55%,#16131b);box-shadow:0 0 30px #f4c4db44,inset 0 0 24px #fff2}
+.salon-chair{right:49%;bottom:9%;width:18%;height:42%;border-radius:40% 40% 18% 18%;background:linear-gradient(90deg,#1b1520,#a16b7c 48%,#261823);box-shadow:0 12px 22px #0009}
+.beauty-orbit{right:3%;top:16%;width:49%;height:65%;border:1px solid #f4c4db88;border-radius:50%;box-shadow:0 0 30px #f4c4db33}
+.consulting-details{background:linear-gradient(110deg,transparent 45%,#a9c1d522 46%,transparent 85%)}
+.glass-panel{right:7%;top:13%;width:43%;height:70%;border:1px solid #a9c1d588;background:linear-gradient(130deg,#d9efff20,#28476533);transform:skewY(-7deg);box-shadow:0 18px 40px #0005}
+.data-column{bottom:20%;width:5%;background:linear-gradient(0deg,#4b83ff,#b9d8ff);box-shadow:0 0 14px #4b83ff77}
+.data-column.one{right:37%;height:20%}.data-column.two{right:28%;height:36%}.data-column.three{right:19%;height:54%}
+.consulting-line{right:14%;top:34%;width:27%;height:28%;border-top:2px solid #b9d8ff;border-right:2px solid #b9d8ff;transform:skewY(-24deg);filter:drop-shadow(0 0 5px #8dbaff)}
+.property-details{background:linear-gradient(180deg,transparent 65%,#a8b8cf22)}
+.property-tower{right:12%;bottom:10%;width:24%;height:70%;border:1px solid #d5c6b7;background:repeating-linear-gradient(0deg,transparent 0 18px,#ffd29a 19px 22px),repeating-linear-gradient(90deg,#34343b 0 24%,#f4c98b 25% 30%,#22232a 31% 49%);box-shadow:0 0 25px #e4c18b44;transform:perspective(500px) rotateY(-12deg)}
+.property-tower.second{right:39%;height:48%;width:16%;opacity:.65}
+.property-ground{right:5%;bottom:7%;width:75%;height:9%;background:linear-gradient(90deg,transparent,#d4bd9b88,transparent);filter:blur(4px)}
+.fitness-details{background:radial-gradient(ellipse at 73% 48%,#6ec5ff33,transparent 45%)}
+.weight-bar{right:12%;top:43%;width:48%;height:7px;border-radius:9px;background:linear-gradient(90deg,#9aa9b9,#f2f5fa,#66798b);box-shadow:0 0 16px #91cfff88}
+.weight{top:29%;width:8%;height:34%;border-radius:5px;background:linear-gradient(90deg,#1c2630,#91a8ba,#26333e);border:1px solid #aab8c5}
+.weight.left{right:54%}.weight.right{right:8%}
+.fitness-pulse{right:7%;top:18%;width:56%;height:62%;border:1px solid #75caff77;border-radius:50%;animation:pulseRing 3s ease-out infinite}
+.auto-details{background:linear-gradient(180deg,transparent 55%,#b5c7dc33)}
+.car-body{right:9%;bottom:19%;width:51%;height:27%;border-radius:55% 40% 18% 16%;background:linear-gradient(180deg,#dce8f4,#536879 42%,#111923 80%);box-shadow:0 14px 28px #000b,0 0 22px #9dcfff55;transform:skewX(-9deg)}
+.car-window{right:21%;bottom:43%;width:26%;height:17%;border-radius:65% 35% 0 0;background:linear-gradient(135deg,#d9f2ff,#293f52 72%);transform:skewX(-15deg)}
+.car-wheel{right:17%;bottom:12%;width:10%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#b8c5d0 0 18%,#15191f 21% 60%,#788b9b 62% 67%,#08090c 70%);box-shadow:0 0 0 2px #111}
+.car-wheel.left{right:48%}
+.headlight-sweep{right:-20%;top:55%;width:65%;height:3px;background:linear-gradient(90deg,transparent,#d9f3ff,transparent);filter:blur(2px);transform:rotate(-13deg);animation:lightSweep 4s ease-in-out infinite}
+.retail-details{background:radial-gradient(ellipse at 80% 75%,#f6c66b33,transparent 48%)}
+.store-awning{right:9%;top:20%;width:44%;height:13%;background:repeating-linear-gradient(90deg,#f0e2d0 0 12%,#8b3545 13% 24%);clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);box-shadow:0 7px 18px #0007}
+.store-shelf{right:10%;width:43%;height:3px;background:#d7c5aa;box-shadow:0 3px 8px #0008}
+.store-shelf.one{top:55%}.store-shelf.two{top:76%}
+.store-product{right:16%;bottom:47%;width:7%;height:13%;background:linear-gradient(90deg,#c7a46d,#f1d7a4,#76532e);border-radius:3px}
+.store-product.two{right:29%;height:10%;background:linear-gradient(90deg,#6e8fa7,#d1e6f4,#34536c)}
+.store-product.three{right:41%;height:15%;background:linear-gradient(90deg,#9b5665,#f0c2c9,#68303d)}
+.medical-details{background:radial-gradient(ellipse at 75% 48%,#8edbff33,transparent 45%)}
+.medical-cross{right:22%;top:20%;width:13%;height:42%;background:#e8f7ff;border-radius:7px;box-shadow:0 0 24px #8edbff88}
+.medical-cross:after{content:"";position:absolute;left:-48%;top:34%;width:196%;height:32%;background:#e8f7ff;border-radius:7px}
+.medical-monitor{right:7%;bottom:16%;width:34%;height:35%;border:3px solid #8da7b7;border-radius:8px;background:#101b24;box-shadow:0 0 20px #8edbff44}
+.medical-monitor b{position:absolute;left:8%;right:8%;top:48%;height:2px;background:#77e1d4;transform:skewY(-18deg);box-shadow:0 0 8px #77e1d4}
+.medical-pulse{right:5%;top:42%;width:37%;height:1px;background:#77e1d4;filter:drop-shadow(0 0 5px #77e1d4);animation:medicalBlink 2s steps(2) infinite}
+.education-details{background:radial-gradient(ellipse at 76% 75%,#8baeff33,transparent 48%)}
+.book{right:10%;bottom:16%;width:14%;height:36%;border:2px solid #c5d5f5;border-radius:5px 10px 3px 3px;background:linear-gradient(90deg,#283f6b,#7189b5);box-shadow:4px 5px 10px #0008}
+.book.two{right:24%;height:43%;background:linear-gradient(90deg,#6e3349,#c17b91)}
+.book.three{right:38%;height:31%;background:linear-gradient(90deg,#8b7044,#d8bc80)}
+.education-cap{right:12%;top:20%;width:30%;height:18%;background:#b9c9ed;clip-path:polygon(50% 0,100% 45%,50% 90%,0 45%);filter:drop-shadow(0 0 10px #9bb9ff)}
+.education-orbit{right:8%;top:14%;width:42%;height:60%;border:1px solid #9bb9ff88;border-radius:50%;transform:rotate(-25deg)}
+.hotel-details{background:linear-gradient(90deg,transparent 40%,#ffd6a533)}
+.hotel-balcony{right:10%;top:35%;width:34%;height:4px;background:#d7c0a3;box-shadow:0 18px 0 #d7c0a3,0 36px 0 #d7c0a3}
+.hotel-balcony:after{content:"";position:absolute;inset:-18px 0 0;background:repeating-linear-gradient(90deg,transparent 0 20%,#d7c0a3 21% 23%)}
+.hotel-balcony.second{right:47%;width:20%;top:47%;opacity:.55}
+.hotel-door{right:22%;bottom:10%;width:12%;height:28%;border:2px solid #d9b98a;border-radius:30px 30px 0 0;background:linear-gradient(90deg,#3b2720,#d3a66d55)}
+.hotel-warmth{right:8%;top:10%;width:42%;height:70%;background:radial-gradient(ellipse,#ffc77a33,transparent 68%);animation:warmGlow 5s ease-in-out infinite}
+.event-details{background:radial-gradient(ellipse at 72% 68%,#d18bff33,transparent 48%)}
+.stage-platform{right:8%;bottom:10%;width:50%;height:15%;background:linear-gradient(180deg,#62416d,#17101f);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);box-shadow:0 0 24px #c48bff77}
+.stage-beam{top:-12%;height:100%;width:16%;background:linear-gradient(180deg,#fff9,#b989ff33,transparent);transform-origin:top;filter:blur(5px);animation:beamMove 5s ease-in-out infinite}
+.stage-beam.one{right:14%;transform:rotate(25deg)}.stage-beam.two{right:38%;transform:rotate(-18deg);animation-delay:1.3s}.stage-beam.three{right:58%;transform:rotate(12deg);animation-delay:2.1s}
+.stage-light{right:27%;top:22%;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 20px 8px #d9a7ff;animation:lightPulse 2.4s ease-in-out infinite}
+.farm-details{background:linear-gradient(180deg,transparent 35%,#7d9b4c33)}
+.farm-sun{right:15%;top:13%;width:14%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff2c2,#e7b95e 62%,transparent 70%);box-shadow:0 0 40px #e7b95e77}
+.crop-row{bottom:-5%;width:28%;height:78%;border-left:3px solid #9dbb72;border-right:3px solid #9dbb72;border-radius:50%;transform:perspective(180px) rotateX(42deg) rotateZ(-14deg);opacity:.8}
+.crop-row.one{right:4%}.crop-row.two{right:27%;height:66%}.crop-row.three{right:50%;height:55%}
+.farm-barn{right:25%;bottom:21%;width:19%;height:28%;background:linear-gradient(90deg,#5b3025,#b46b49);clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);box-shadow:0 0 18px #e8b87955}
+.general-details{background:radial-gradient(ellipse at 75% 50%,#b7c3ff22,transparent 55%)}
+.general-orbit{right:12%;top:14%;width:42%;height:70%;border:1px solid #b7c3ff99;border-radius:50%;transform:rotate(35deg);box-shadow:0 0 28px #b7c3ff55}
+.general-column{right:29%;bottom:12%;width:13%;height:55%;background:linear-gradient(90deg,#17171d,#77737d,#202027);transform:skewY(-8deg);box-shadow:0 0 25px #b7c3ff55}
+.general-glint{right:12%;top:45%;width:45%;height:2px;background:linear-gradient(90deg,transparent,#fff,#b7c3ff,transparent);animation:lightSweep 4.5s ease-in-out infinite}
+@keyframes steamRise{0%,100%{transform:translateY(8px) scale(.8);opacity:0}45%{opacity:.7}80%{transform:translateY(-28px) scale(1.3);opacity:0}}
+@keyframes pulseRing{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+@keyframes lightSweep{0%,100%{translate:-35px 0;opacity:0}45%,65%{opacity:1}80%{translate:35px 0;opacity:0}}
+@keyframes medicalBlink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes warmGlow{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes beamMove{0%,100%{opacity:.15}50%{opacity:.8;transform:rotate(0)}}
+@keyframes lightPulse{0%,100%{opacity:.6;scale:.85}50%{opacity:1;scale:1.25}}
+@media(max-width:520px){.industry-details{opacity:.9}.mirror{right:7%;width:34%}.car-body{right:4%;width:57%}.stage-beam{width:12%}}
+@media(prefers-reduced-motion:reduce){.industry-details i,.industry-details i:before,.industry-details i:after{animation:none!important;transition:none!important}.industry-details .steam{opacity:.25;transform:none}}
+
+/* Cinematic scene system with a visual identity per industry */
+.hero{isolation:isolate;min-height:430px;background:radial-gradient(ellipse at 75% 38%,${p.soft} 0,transparent 42%),linear-gradient(130deg,${p.bg},#08080b 88%);border:1px solid ${p.accent}55;border-radius:18px;box-shadow:0 24px 70px #0008}
+.hero:before{content:"";position:absolute;inset:0 0 0 42%;opacity:.48;background:repeating-linear-gradient(90deg,transparent 0 9%,#ffffff12 9.2% 9.5%,transparent 9.7% 18%),repeating-linear-gradient(0deg,transparent 0 15%,#ffffff12 15.2% 15.5%,transparent 15.7% 30%);mask-image:linear-gradient(90deg,transparent,#000)}
+.hero:after{content:"";position:absolute;right:9%;top:13%;width:30%;aspect-ratio:1.55;border:2px solid ${p.accent};border-radius:80% 12% 80% 12%;rotate:45deg;box-shadow:0 0 22px ${p.accent},0 0 65px ${p.accent}77,inset 0 0 22px ${p.accent}55;animation:heroPortal 5s ease-in-out infinite;pointer-events:none}
+.hero .orb{z-index:1;right:16%;top:22%;width:13%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 4%,${p.accent} 28%,#08080b 74%);box-shadow:0 0 35px ${p.accent};animation:heroOrb 4s ease-in-out infinite}
+.hero .pill,.hero h1,.hero p,.hero .cta{position:relative;z-index:3}
+.hero h1{max-width:620px;text-shadow:0 5px 35px #000}
+.scene{min-height:280px;border-radius:18px;box-shadow:0 22px 65px #0008}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 15%,#ffffff0c 48%,transparent 70%);transform:translateX(-100%);animation:sceneSheen 8s ease-in-out infinite;pointer-events:none}
+.scene-label{font-size:10px;letter-spacing:1.8px}
+.scene-label b{font-size:clamp(20px,3vw,30px);display:block;text-shadow:0 0 22px ${p.accent}88}
+.scene-house{filter:drop-shadow(0 0 14px ${p.accent}44)}
+.scene-handwerk .scene-building{clip-path:polygon(0 18%,100% 0,100% 100%,0 100%);border-top:5px solid #b5a9a0}
+.scene-handwerk .scene-building:after{content:"";position:absolute;right:-28%;top:-20%;width:35%;height:90%;border-left:3px solid #d5bd85;border-top:3px solid #d5bd85;transform:skewY(-18deg)}
+.scene-restaurant .scene-building{border-radius:48% 48% 8px 8px;background:linear-gradient(140deg,#8b4d2e,#21110d);box-shadow:0 0 25px #ff9a4a55}
+.scene-beauty .scene-building{border-radius:45% 45% 8px 8px;background:linear-gradient(140deg,#a16b7c,#28131f)}
+.scene-beratung .scene-building{background:linear-gradient(90deg,#243d55,#8295a7 48%,#172333);border-color:#a9c1d5}
+.scene-fitness .scene-building{background:linear-gradient(90deg,#202a35,#697987 50%,#111923);transform:skewY(-4deg)}
+.scene-auto .scene-building{width:55%;height:42%;left:23%;border-radius:45% 45% 18% 18%;transform:skewX(-12deg);background:linear-gradient(140deg,#c7d2dc,#252c37);border-color:#dbe6f0}
+.scene-handel .scene-building{width:58%;height:72%;left:22%;background:linear-gradient(90deg,#20242d,#5c3a42);border-top:8px solid #d0c0ad}
+.scene-medizin .scene-building{background:linear-gradient(140deg,#d9e7f2,#536b80);border-color:#dbe9f4}
+.scene-bildung .scene-building{background:linear-gradient(140deg,#455b86,#141a2b);border-top:6px solid #aebbd2}
+.scene-hotel .scene-building{width:52%;height:88%;left:25%;background:linear-gradient(90deg,#8b7159,#25201b);border-color:#d5c1a8}
+.scene-event .scene-building{border-radius:50% 50% 0 0;background:linear-gradient(140deg,#64427d,#16101e);box-shadow:0 0 30px ${p.accent}55}
+.scene-landwirtschaft .scene-building{clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);background:linear-gradient(90deg,#41513a,#1b2419);border-color:#a4b18b}
+.scene-general .scene-building{background:linear-gradient(90deg,#34343d,#73737c 48%,#22222a)}
+.scene-scan{mix-blend-mode:screen}
+@keyframes heroPortal{0%,100%{filter:brightness(.8);scale:.96}50%{filter:brightness(1.35);scale:1.04}}
+@keyframes heroOrb{50%{transform:translateY(-13px) scale(1.08)}}
+@keyframes sceneSheen{0%,65%,100%{transform:translateX(-100%)}85%{transform:translateX(100%)}}
+@media(max-width:620px){.hero{min-height:360px;padding:48px 7%}.hero:after{right:7%;top:18%;width:34%;opacity:.72}.hero .orb{right:15%;top:28%}.scene{min-height:235px}}
+@media(prefers-reduced-motion:reduce){.hero:after,.hero .orb,.scene:after{animation:none!important}}
+
+
+/* Actual generated preview: cinematic architecture, portal and responsive layouts */
+.hero{isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0 0 0 40%;opacity:.55;background:repeating-linear-gradient(90deg,transparent 0 9%,#ffffff12 9.2% 9.5%,transparent 9.7% 18%),repeating-linear-gradient(0deg,transparent 0 15%,#ffffff12 15.2% 15.5%,transparent 15.7% 30%);mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+.hero:after{z-index:1;content:"";position:absolute;right:11%;top:20%;width:31%;aspect-ratio:1.55;border:2px solid ${p.accent};border-radius:80% 12% 80% 12%;transform:rotate(45deg);box-shadow:0 0 20px ${p.accent},0 0 55px ${p.accent}88,inset 0 0 22px ${p.accent}66;animation:previewEye 4.5s ease-in-out infinite;pointer-events:none}
+.hero .orb{z-index:2;right:20%;top:27%;width:12%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 4%,${p.accent} 28%,#09090b 74%);box-shadow:0 0 30px ${p.accent};animation:previewOrb 4s ease-in-out infinite}
+.hero-architecture{position:absolute;z-index:1;inset:auto 0 0;height:65%;display:flex;align-items:flex-end;justify-content:space-evenly;gap:3%;opacity:.82;pointer-events:none}
+.hero-architecture i{position:relative;width:11%;height:66%;border:1px solid #8a8993;background:linear-gradient(90deg,#14151b,#68636c 50%,#17171d);box-shadow:0 0 15px ${p.accent}22}
+.hero-architecture i:nth-child(2){height:100%;width:14%}.hero-architecture i:nth-child(3){height:79%}.hero-architecture i:nth-child(4){height:55%}.hero-architecture i:nth-child(5){height:86%;width:12%}
+.hero-architecture i:after{content:"";position:absolute;inset:8% 18%;background:repeating-linear-gradient(0deg,transparent 0 11px,#ffd09a 12px 14px);filter:drop-shadow(0 0 5px #ffb36b);opacity:.7;animation:previewWindows 4s ease-in-out infinite alternate}
+.hero-architecture b{position:absolute;right:7%;bottom:8%;width:36%;height:55%;background:linear-gradient(100deg,#25262d,#79747b 50%,#1a1b20);border:1px solid #d5c6b7;clip-path:polygon(0 25%,50% 0,100% 25%,100% 100%,0 100%);box-shadow:0 0 20px ${p.accent}44}
+.hero-architecture b:after{content:"";position:absolute;inset:35% 12% 0;background:repeating-linear-gradient(90deg,transparent 0 22%,#ffd29a 23% 29%,transparent 30% 48%),repeating-linear-gradient(0deg,transparent 0 34%,#b4a9a0 35% 38%,transparent 39%);filter:drop-shadow(0 0 7px #ffbd80)}
+.hero .pill,.hero h1,.hero p,.hero .cta{z-index:3;position:relative}
+.hero h1,.hero p{max-width:62%}
+.scene{isolation:isolate;min-height:290px;background:radial-gradient(ellipse at 48% 42%,${p.accent}38,transparent 58%),linear-gradient(145deg,#14141b,#050507)}
+.scene-skyline{position:absolute;inset:auto 0 0;height:68%;display:flex;align-items:flex-end;justify-content:space-around;gap:3%;opacity:.8;z-index:1;pointer-events:none}
+.scene-tower{position:relative;width:12%;height:68%;background:linear-gradient(90deg,#11131a,#62616a 48%,#17171d);border:1px solid #aaa8b2;box-shadow:0 0 14px ${p.accent}33}
+.scene-tower:nth-child(2){height:96%;width:14%}.scene-tower:nth-child(3){height:78%}.scene-tower:nth-child(4){height:55%}
+.scene-tower:after{content:"";position:absolute;inset:8% 18%;background:repeating-linear-gradient(0deg,transparent 0 10px,#ffd09a 11px 13px);filter:drop-shadow(0 0 5px #ffb36b);opacity:.7;animation:previewWindows 4s ease-in-out infinite alternate}
+.scene-eye{position:absolute;z-index:2;left:25%;top:43%;width:26%;aspect-ratio:1.55;border:2px solid ${p.accent};border-radius:80% 12% 80% 12%;transform:rotate(45deg);box-shadow:0 0 16px ${p.accent},0 0 36px ${p.accent}88,inset 0 0 18px ${p.accent}66;background:radial-gradient(circle,#08080b 40%,${p.accent}22 72%);animation:previewEye 4s ease-in-out infinite}
+.scene-eye:before{content:"";position:absolute;inset:28%;border-radius:50%;background:radial-gradient(circle at 35% 30%,white 0 4%,${p.accent} 28%,#09090b 75%);box-shadow:0 0 18px ${p.accent}}
+.scene-house{display:none;position:absolute;z-index:3;right:9%;bottom:8%;width:42%;height:54%;background:linear-gradient(90deg,#292a31,#74717a 45%,#202128);border:1px solid #d5c6b7;box-shadow:0 0 24px ${p.accent}44;clip-path:polygon(0 25%,50% 0,100% 25%,100% 100%,0 100%)}
+.scene-house:before{content:"";position:absolute;inset:36% 12% 0;background:repeating-linear-gradient(90deg,transparent 0 22%,#ffd29a 23% 29%,transparent 30% 48%),repeating-linear-gradient(0deg,transparent 0 34%,#b4a9a0 35% 38%,transparent 39%);filter:drop-shadow(0 0 7px #ffbd80)}
+.scene-immobilien .scene-house{display:block}
+.scene-immobilien .scene-building{left:5%;width:23%;height:72%;opacity:.72}
+.scene-building{z-index:2}
+.scene-scan{z-index:4;position:absolute;left:8%;right:8%;height:2px;top:56%;background:linear-gradient(90deg,transparent,${p.accent},white,${p.accent},transparent);box-shadow:0 0 12px ${p.accent};animation:previewScan 5s ease-in-out infinite;pointer-events:none}
+.scene-floor{z-index:4;opacity:.7;animation:previewFloor 9s linear infinite}
+.scene-label{z-index:5}
+.scene-handwerk .scene-building{clip-path:polygon(0 18%,100% 0,100% 100%,0 100%);border-top:5px solid #b5a9a0}
+.scene-restaurant .scene-building{border-radius:48% 48% 8px 8px;background:linear-gradient(140deg,#8b4d2e,#21110d)}
+.scene-beauty .scene-building{border-radius:45% 45% 8px 8px;background:linear-gradient(140deg,#a16b7c,#28131f)}
+.scene-beratung .scene-building{background:linear-gradient(90deg,#243d55,#8295a7 48%,#172333);border-color:#a9c1d5}
+.scene-fitness .scene-building{background:linear-gradient(90deg,#202a35,#697987 50%,#111923);transform:skewY(-4deg)}
+.scene-auto .scene-building{width:55%;height:42%;left:23%;border-radius:45% 45% 18% 18%;transform:skewX(-12deg);background:linear-gradient(140deg,#c7d2dc,#252c37);border-color:#dbe6f0}
+.scene-handel .scene-building{width:58%;height:72%;left:22%;background:linear-gradient(90deg,#20242d,#5c3a42);border-top:8px solid #d0c0ad}
+.scene-medizin .scene-building{background:linear-gradient(140deg,#d9e7f2,#536b80);border-color:#dbe9f4}
+.scene-bildung .scene-building{background:linear-gradient(140deg,#455b86,#141a2b);border-top:6px solid #aebbd2}
+.scene-hotel .scene-building{width:52%;height:88%;left:25%;background:linear-gradient(90deg,#8b7159,#25201b);border-color:#d5c1a8}
+.scene-event .scene-building{border-radius:50% 50% 0 0;background:linear-gradient(140deg,#64427d,#16101e)}
+.scene-landwirtschaft .scene-building{clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);background:linear-gradient(90deg,#41513a,#1b2419);border-color:#a4b18b}
+@keyframes previewEye{0%,100%{filter:brightness(.85);scale:.94}50%{filter:brightness(1.35);scale:1.06}}
+@keyframes previewOrb{50%{transform:translateY(-13px) scale(1.08)}}
+@keyframes previewWindows{to{opacity:1}}
+@keyframes previewScan{0%,100%{translate:0 -40px;opacity:0}45%,55%{opacity:1}50%{translate:0 40px}}
+@keyframes previewFloor{to{background-position:0 64px,64px 0}}
+@media(min-width:1200px){.hero{min-height:470px;padding:82px 8%}.scene{min-height:340px}.section{padding:68px 8%}.hero h1{font-size:clamp(48px,4.6vw,68px)}}
+@media(max-width:900px){.hero{min-height:390px;padding:58px 7%}.hero h1{font-size:clamp(32px,5.4vw,48px)}.scene{min-height:255px}}
+@media(max-width:620px){.hero{min-height:360px;padding:48px 7%}.hero:after{right:7%;top:18%;width:34%;opacity:.72}.hero .orb{right:15%;top:28%}.hero h1,.hero p{max-width:78%}.hero-architecture{height:55%;opacity:.65}.hero-architecture b{width:46%;height:42%;right:4%}.scene{min-height:235px}.scene-eye{left:19%;width:29%}.scene-house{width:47%;right:4%}}
+@media(prefers-reduced-motion:reduce){.hero:after,.hero .orb,.hero-architecture i:after,.scene-eye,.scene-scan,.scene-tower:after,.scene-floor{animation:none!important}}
+
+/* WebsitePilot cinematic branch motion upgrade */
+.scene{transform:translateZ(0);contain:paint}
+.scene-label{max-width:42%;padding:10px 12px;border:1px solid #ffffff24;border-radius:10px;background:#09090b88;backdrop-filter:blur(8px)}
+.scene-label b{line-height:1.05}
+.scene-handwerk .scene-building{animation:craftRise 8s cubic-bezier(.2,.7,.2,1) infinite alternate}
+.scene-restaurant:before{background:radial-gradient(ellipse at 68% 48%,#ffb56a66,transparent 30%),radial-gradient(ellipse at 50% 20%,${p.accent}33,transparent 60%);animation:foodSteam 6s ease-in-out infinite}
+.scene-beauty:before{background:radial-gradient(ellipse at 70% 30%,#f6b9cf66,transparent 35%),radial-gradient(ellipse at 35% 65%,${p.accent}33,transparent 55%);animation:beautyGlow 7s ease-in-out infinite}
+.scene-beratung .scene-building{animation:consultFloat 7s ease-in-out infinite}
+.scene-immobilien .scene-house{display:block;animation:propertyReveal 9s ease-in-out infinite}
+.scene-fitness .scene-building{animation:fitnessPulse 2.8s ease-in-out infinite}
+.scene-auto .scene-building{animation:autoGlide 6s ease-in-out infinite}
+.scene-handel .scene-building{animation:retailShine 5s ease-in-out infinite}
+.scene-medizin .scene-building{animation:calmPulse 5s ease-in-out infinite}
+.scene-bildung .scene-building{animation:learnLift 6s ease-in-out infinite}
+.scene-hotel .scene-building{animation:hotelReveal 7s ease-in-out infinite}
+.scene-event:before{background:radial-gradient(ellipse at 20% 5%,#f6d2ff55,transparent 40%),radial-gradient(ellipse at 80% 10%,#ffcf8a55,transparent 42%);animation:eventLights 8s ease-in-out infinite}
+.scene-landwirtschaft .scene-floor{animation:fieldDrift 12s linear infinite}
+.scene-general .scene-building{animation:consultFloat 8s ease-in-out infinite}
+.build-sequence{position:absolute;inset:0;z-index:6;overflow:hidden;border-radius:inherit;background:linear-gradient(180deg,#9aaab533,#080b12aa 76%);isolation:isolate}
+.build-sky{position:absolute;inset:0;background:linear-gradient(180deg,#8296a955 0%,#d1a77b22 52%,transparent 72%)}
+.build-sun{position:absolute;right:13%;top:12%;width:34px;height:34px;border-radius:50%;background:#ffe0a2;box-shadow:0 0 38px #ffcf83aa}
+.build-ground{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,#69503d,#30251f 65%,#151313);clip-path:polygon(0 18%,24% 8%,49% 16%,73% 4%,100% 14%,100% 100%,0 100%)}
+.build-machine{position:absolute;left:5%;bottom:27%;width:25%;height:35%;opacity:.9}
+.build-machine:before{content:"";position:absolute;left:10%;bottom:0;width:58%;height:25%;border:5px solid #17191c;border-radius:50%;box-shadow:inset 0 0 0 4px #d5a44d}
+.build-machine:after{content:"";position:absolute;left:30%;bottom:20%;width:10%;height:70%;background:#d9a64c;transform:rotate(22deg);transform-origin:bottom}
+.build-crane{position:absolute;left:17%;bottom:30%;width:5px;height:58%;background:linear-gradient(90deg,#9b7438,#e0b85e);z-index:2;filter:drop-shadow(2px 2px 3px #0008)}
+.build-crane:before{content:"";position:absolute;left:-5px;top:0;width:clamp(90px,31vw,210px);height:5px;background:linear-gradient(180deg,#f1c66b,#8e632b);transform-origin:left;transform:rotate(-2deg);box-shadow:0 3px 4px #0008}
+.build-crane:after{content:"";position:absolute;left:clamp(70px,27vw,185px);top:3px;width:2px;height:32px;background:#d7b16b;box-shadow:0 31px 0 -0.5px #d7b16b}
+.build-scaffold{position:absolute;left:31%;bottom:34%;width:49%;height:35%;z-index:3;opacity:.65;background:repeating-linear-gradient(90deg,transparent 0 23%,#d0b58a 23.5% 24.5%,transparent 25%),repeating-linear-gradient(0deg,transparent 0 47%,#d0b58a 48% 50%,transparent 51%);border:1px solid #d0b58a55;mask-image:linear-gradient(90deg,#000,transparent 96%)}
+.build-step-label{font-size:0}
+.build-step-label:after{content:"01 / FUNDAMENT";font:700 9px Arial;color:#fff;letter-spacing:1px;text-shadow:0 2px 8px #000;animation:buildStepLabel 20s steps(1,end) infinite}
+@keyframes buildStepLabel{0%,24.99%{content:"01 / FUNDAMENT"}25%,49.99%{content:"02 / ROHBAU"}50%,74.99%{content:"03 / DACH"}75%,100%{content:"04 / FERTIG"}}
+
+.build-phase{position:absolute;inset:0;opacity:0;animation-duration:20s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.build-phase:nth-of-type(6){animation-name:buildPhase1}
+.build-phase:nth-of-type(7){animation-name:buildPhase2}
+.build-phase:nth-of-type(8){animation-name:buildPhase3}
+.build-phase:nth-of-type(9){animation-name:buildPhase4}
+.build-slab{position:absolute;left:29%;bottom:28%;width:47%;height:9%;background:linear-gradient(180deg,#c8c3b9,#77736d);border:2px solid #e3d8c6;box-shadow:0 8px 18px #0008}
+.build-rebar{position:absolute;left:34%;bottom:36%;width:37%;height:22%;border:2px solid #b66f4c;background:repeating-linear-gradient(90deg,transparent 0 9%,#b66f4c 9.5% 10.5%),repeating-linear-gradient(0deg,transparent 0 18%,#b66f4c 18.5% 20%)}
+.build-wall{position:absolute;bottom:37%;height:31%;width:12%;background:linear-gradient(90deg,#9b8d7a,#e0d1b9 48%,#877867);border:2px solid #d6c6ad}
+.build-wall.left{left:34%}.build-wall.right{right:28%}.build-wall.back{left:45%;width:27%;height:30%}
+.build-window{position:absolute;left:49%;bottom:42%;width:11%;height:17%;border:4px solid #c8b69b;background:linear-gradient(135deg,#9cc8d8,#34556b)}
+.build-roof{position:absolute;left:30%;bottom:65%;width:49%;height:24%;background:linear-gradient(160deg,#71473b,#2d2020);clip-path:polygon(50% 0,100% 75%,94% 100%,6% 100%,0 75%);filter:drop-shadow(0 6px 6px #0009)}
+.build-facade{position:absolute;left:33%;bottom:37%;width:43%;height:29%;background:linear-gradient(90deg,#d8cdbb,#f2e7d6 45%,#b9aa96);border:2px solid #f1e7d7;box-shadow:0 0 30px #f4d5a055}
+.build-facade:before{content:"";position:absolute;left:13%;top:22%;width:22%;height:38%;background:linear-gradient(135deg,#9dc7d6,#344d60);border:4px solid #f5ead9;box-shadow:100px 0 0 -4px #6d8d9d}
+.build-door{position:absolute;left:53%;bottom:37%;width:9%;height:22%;background:linear-gradient(90deg,#49362d,#92735a);border:2px solid #e7d9c6}
+.build-garden{position:absolute;left:0;right:0;bottom:0;height:17%;background:linear-gradient(180deg,#496747,#1e382b)}
+.build-tree{position:absolute;right:12%;bottom:12%;width:11%;height:28%;border-radius:55% 55% 15% 15%;background:linear-gradient(90deg,#25422f,#66865a);box-shadow:0 0 0 12px #4e714733}
+.build-caption{position:absolute;left:6%;top:8%;z-index:8;color:#fff;text-shadow:0 2px 14px #000;font:800 10px Arial;letter-spacing:1.7px}
+.build-caption strong{display:block;margin-top:8px;font-size:clamp(17px,2.4vw,27px);letter-spacing:-.4px}
+.build-progress{position:absolute;left:6%;right:6%;bottom:7%;height:3px;background:#ffffff55;z-index:8;overflow:hidden}
+.build-progress i{display:block;width:0;height:100%;background:#ffd18a;box-shadow:0 0 12px #ffd18a;animation:buildProgress 20s linear infinite}
+.build-step-label{position:absolute;right:6%;bottom:10%;font:700 9px Arial;color:#fff;z-index:8;letter-spacing:1px;text-shadow:0 2px 8px #000}
+@keyframes buildPhase1{0%,20%{opacity:1;transform:none}24%,100%{opacity:0;transform:translateY(-7px) scale(1.015)}}
+@keyframes buildPhase2{0%,24%{opacity:0;transform:translateY(12px) scale(.98)}28%,44%{opacity:1;transform:none}48%,100%{opacity:0;transform:translateY(-7px) scale(1.015)}}
+@keyframes buildPhase3{0%,48%{opacity:0;transform:translateY(12px) scale(.98)}52%,68%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateY(-7px) scale(1.015)}}
+@keyframes buildPhase4{0%,72%{opacity:0;transform:translateY(12px) scale(.98)}76%,96%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-7px) scale(1.015)}}
+@keyframes buildProgress{to{width:100%}}
+@keyframes craftRise{to{transform:translateY(-8px) scale(1.025);filter:brightness(1.15)}}
+@keyframes foodSteam{50%{background-position:8px -12px,0 0;opacity:.85}}
+@keyframes beautyGlow{50%{filter:brightness(1.2);transform:scale(1.04)}}
+@keyframes consultFloat{50%{transform:translateY(-9px)}}
+@keyframes propertyReveal{0%,100%{transform:translateY(8px) scale(.97);opacity:.78}50%{transform:translateY(0) scale(1.04);opacity:1}}
+@keyframes fitnessPulse{50%{filter:brightness(1.3);transform:skewY(-4deg) scale(1.025)}}
+@keyframes autoGlide{50%{transform:translateX(9px) skewX(-12deg)}}
+@keyframes retailShine{50%{filter:brightness(1.28)}}
+@keyframes calmPulse{50%{filter:brightness(1.12)}}
+@keyframes learnLift{50%{transform:translateY(-12px) rotateY(-8deg)}}
+@keyframes hotelReveal{0%,100%{filter:brightness(.75);transform:scale(.97)}50%{filter:brightness(1.2);transform:scale(1.02)}}
+@keyframes eventLights{50%{background-position:35px 0,-25px 0}}
+@keyframes fieldDrift{to{background-position:0 64px,64px 0}}
+@media(max-width:620px){.build-machine{transform:scale(.7);transform-origin:left bottom}.build-caption{font-size:8px}.build-progress{bottom:6%}.build-step-label{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.scene-handwerk .scene-building,.scene-restaurant:before,.scene-beauty:before,.scene-beratung .scene-building,.scene-immobilien .scene-house,.scene-fitness .scene-building,.scene-auto .scene-building,.scene-handel .scene-building,.scene-medizin .scene-building,.scene-bildung .scene-building,.scene-hotel .scene-building,.scene-event:before,.scene-landwirtschaft .scene-floor,.scene-general .scene-building,.build-phase,.build-progress i{animation:none!important}.build-phase{animation:none!important;opacity:0!important}.build-phase:nth-of-type(9){opacity:1!important}.build-progress i{animation:none!important;width:100%}}
+
+/* Distinct composition per business category */
+body.industry-restaurant .hero{text-align:center;background:radial-gradient(ellipse at 50% 30%,#a65a2d55,transparent 55%),linear-gradient(145deg,#21130e,#09090b)}
+body.industry-restaurant .hero h1,body.industry-restaurant .hero p{margin-left:auto;margin-right:auto}
+body.industry-beauty .hero{text-align:center;background:radial-gradient(ellipse at 50% 45%,#a75e7c44,transparent 52%),linear-gradient(145deg,#25131e,#09090b)}
+body.industry-beauty .hero h1,body.industry-beauty .hero p{margin-left:auto;margin-right:auto}
+body.industry-immobilien .hero{background:linear-gradient(115deg,#10151d 0%,#1e2631 54%,#09090b 100%)}
+body.industry-immobilien .hero-architecture{height:82%;opacity:1}
+body.industry-fitness .hero{background:linear-gradient(125deg,#101820,#24313a 55%,#09090b);border-left:5px solid ${p.accent}}
+body.industry-fitness .hero h1{text-transform:uppercase;letter-spacing:-2.5px}
+body.industry-auto .hero{background:linear-gradient(110deg,#090b10 0%,#252a31 48%,#09090b 100%)}
+body.industry-auto .hero:before{transform:skewX(-12deg);opacity:.8}
+body.industry-handel .hero{background:linear-gradient(135deg,#21171a,#09090b 65%);border-radius:4px}
+body.industry-medizin .hero{background:linear-gradient(135deg,#12212b,#1d3441 50%,#09090b)}
+body.industry-medizin .hero:after{border-radius:50%;rotate:0deg}
+body.industry-bildung .hero{background:linear-gradient(135deg,#111a2b,#263b5c 55%,#09090b)}
+body.industry-hotel .hero{background:linear-gradient(135deg,#231d17,#58432d 48%,#09090b)}
+body.industry-event .hero{background:radial-gradient(ellipse at 75% 20%,#9a4f9a44,transparent 45%),linear-gradient(135deg,#201329,#09090b)}
+body.industry-landwirtschaft .hero{background:linear-gradient(135deg,#152216,#34472d 52%,#09090b)}
+body.industry-beratung .hero{background:linear-gradient(135deg,#111c29,#293e52 52%,#09090b)}
+body.industry-general .hero{background:linear-gradient(135deg,#17171d,#303039 52%,#09090b)}
+@media(prefers-reduced-motion:reduce){.build-phase{animation:none!important;opacity:0!important}.build-phase:nth-of-type(9){opacity:1!important}.build-progress i{animation:none!important;width:100%}}
+
+/* Cinematic page transitions: restrained, performant and accessible */
+@media(prefers-reduced-motion:no-preference){
+.hero{isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-35%;z-index:-1;pointer-events:none;background:conic-gradient(from 120deg at 52% 48%,transparent 0 24%,${p.accent}18 31%,transparent 42% 65%,#ffffff0d 74%,transparent 86%);filter:blur(24px);animation:heroAtmosphere 18s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 28%,#ffffff0b 44%,${p.accent}12 50%,transparent 63%);transform:translateX(-110%);animation:heroLightPass 9s ease-in-out 1.2s infinite}
+.hero-architecture{transform-origin:50% 70%;animation:heroDepth 12s ease-in-out infinite alternate}
+.hero .orb{animation:heroOrbFloat 8s ease-in-out infinite}
+.hero h1,.hero p,.hero .cta,.hero .pill{animation:heroTextEnter .9s both}
+.hero p{animation-delay:.12s}.hero .cta{animation-delay:.22s}
+body.cinematic-ready .section{opacity:.12;transform:translateY(38px) scale(.985);filter:blur(3px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.75,.2,1),filter .9s ease}
+body.cinematic-ready .section.is-visible{opacity:1;transform:none;filter:none}
+body.cinematic-ready .section .cards .card{transition:transform .65s cubic-bezier(.2,.75,.2,1),border-color .4s}
+body.cinematic-ready .section.is-visible .cards .card:nth-child(2){transition-delay:.08s}
+body.cinematic-ready .section.is-visible .cards .card:nth-child(3){transition-delay:.16s}
+body.cinematic-ready .section.is-visible .cards .card:nth-child(4){transition-delay:.24s}
+.scene{transform:translateZ(0);transition:box-shadow .8s ease,border-color .8s ease}
+.scene:hover{box-shadow:0 22px 65px #0008,0 0 34px ${p.accent}22;border-color:${p.accent}88}
+}
+@keyframes heroAtmosphere{0%{transform:rotate(-8deg) scale(.9);opacity:.45}100%{transform:rotate(12deg) scale(1.12);opacity:.9}}
+@keyframes heroLightPass{0%,55%{transform:translateX(-110%);opacity:0}65%{opacity:1}90%,100%{transform:translateX(110%);opacity:0}}
+@keyframes heroDepth{0%{transform:perspective(900px) translateZ(0) scale(1)}100%{transform:perspective(900px) translateZ(24px) scale(1.025)}}
+@keyframes heroOrbFloat{0%,100%{translate:0 0}50%{translate:0 -16px}}
+@keyframes heroTextEnter{from{opacity:0;translate:0 18px;filter:blur(5px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){
+.hero:before,.hero:after,.hero-architecture,.hero .orb,.hero h1,.hero p,.hero .cta,.hero .pill{animation:none!important;transform:none!important;filter:none!important}
+body.cinematic-ready .section{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+}
+
+.site-brand{font-weight:800;color:#fff}.site-brand span{color:${p.accent}}.site-links{display:flex;gap:clamp(10px,2vw,24px);align-items:center;flex-wrap:wrap}.site-links a{color:#c7c7cf;font:700 11px Arial;white-space:nowrap}.site-links a[aria-current="page"]{color:${p.accent};text-decoration:underline;text-underline-offset:6px}.site-links a:hover{color:#fff}.nav{gap:18px}.page-hero{min-height:300px}.page-hero h1{max-width:760px}.page-hero p{max-width:620px}@media(max-width:620px){.nav{flex-wrap:wrap}.site-links{order:3;width:100%;justify-content:space-between}.nav small{margin-left:auto}}
+
+/* Luxury editorial system: progressive, lightweight motion without external libraries */
+:root{color-scheme:dark;scroll-behavior:smooth}
+body{background:#080a0e;color:#fff;font-family:Inter,"Plus Jakarta Sans",Arial,sans-serif}
+.demo{background:linear-gradient(90deg,#2b1b12,#11151c 55%,#2b1b12);color:#ffd7bd;border-bottom:1px solid #ff6b2c55;letter-spacing:1.2px;padding:10px}
+.nav{padding:22px clamp(22px,6vw,92px);border-bottom:1px solid #ffffff20;background:rgba(8,10,14,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.nav a:first-child{font-family:Georgia,serif;font-size:19px;letter-spacing:-.4px;color:#fff}
+.nav a:first-child span{color:\${p.accent}}
+.nav small{color:#a0aab8;letter-spacing:1.2px;text-transform:uppercase;font-size:9px}
+.site-links a{color:#c8d4e3;transition:color .25s,text-shadow .25s}
+.site-links a:hover,.site-links a[aria-current=page]{color:#fff;text-shadow:0 0 18px \${p.accent}88}
+.hero{min-height:min(100svh,920px);padding:clamp(72px,10vh,130px) clamp(24px,9vw,140px) 90px;display:flex;flex-direction:column;justify-content:center;isolation:isolate;border:1px solid #ffffff20;border-radius:26px;margin:18px;overflow:hidden;background:radial-gradient(ellipse at 75% 34%,\${p.accent}28,transparent 34%),radial-gradient(ellipse at 84% 78%,#c8d4e318,transparent 38%),linear-gradient(130deg,#11151c 0%,#080a0e 68%,#151923 100%)}
+.hero:before{content:"";position:absolute;inset:8% 4% 5% 35%;z-index:-1;border:1px solid #ffffff24;border-radius:48% 48% 10px 10px;box-shadow:inset 0 0 80px #ffffff08,0 0 100px \${p.accent}14;transform:perspective(900px) rotateY(-12deg);background:linear-gradient(135deg,#ffffff0a,transparent 45%,\${p.accent}0d);pointer-events:none}
+.hero:after{width:min(55vw,680px);height:min(55vw,680px);right:-14%;bottom:-35%;border-color:#ffffff30;box-shadow:0 0 0 32px #ffffff08,0 0 0 74px #ffffff05,0 0 90px \${p.accent}18}
+.hero .pill{color:\${p.accent};font-size:11px;letter-spacing:2.5px}
+.hero h1{max-width:780px;font-family:\${p.font};font-size:clamp(46px,7.2vw,100px);letter-spacing:-.055em;line-height:.98;margin:24px 0 20px;text-wrap:balance;text-shadow:0 8px 40px #0008}
+.hero h1 em{color:#fff;background:linear-gradient(100deg,#fff 5%,\${p.accent} 70%,#c8d4e3);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{max-width:570px;color:#c8d4e3;font-size:clamp(14px,1.3vw,17px);line-height:1.85}
+.hero .cta{align-self:flex-start;border-radius:999px;background:\${p.accent};color:#11151c;padding:15px 24px;font-size:12px;letter-spacing:.3px;box-shadow:0 8px 35px \${p.accent}35;transition:transform .25s,box-shadow .25s}
+.hero .cta:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 42px \${p.accent}55}
+.hero-editorial{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:clamp(32px,6vh,68px);font:700 9px/1.5 Arial,sans-serif;letter-spacing:1.5px;color:#a0aab8}
+.hero-editorial span{padding-top:10px;border-top:1px solid #ffffff32}
+.hero-glass{position:absolute;right:clamp(24px,7vw,100px);bottom:clamp(28px,7vh,80px);display:grid;gap:10px;width:min(290px,32%);z-index:3}
+.hero-glass>div{display:grid;gap:5px;padding:17px 19px;border:1px solid #ffffff28;border-radius:16px;background:rgba(255,255,255,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 50px #0005}
+.hero-glass>div:nth-child(2){transform:translateX(-22px)}
+.hero-glass small{font:700 9px Arial,sans-serif;letter-spacing:1.7px;color:\${p.accent}}
+.hero-glass strong{font:600 16px Georgia,serif;color:#fff}
+.hero-glass span{font-size:10px;color:#c8d4e3}
+.section{padding:clamp(52px,8vw,110px) clamp(24px,9vw,140px);max-width:1500px;margin:auto}
+.section h2{font-family:\${p.font};font-size:clamp(30px,4vw,54px);letter-spacing:-.04em;color:#fff}
+.section>p{color:#a0aab8;max-width:650px;line-height:1.8}
+.scene{height:auto;min-height:clamp(260px,42vw,520px);aspect-ratio:16/9;border-radius:24px;border:1px solid #ffffff30;box-shadow:0 30px 90px #0008;background-color:#11151c}
+.scene-label{top:9%;left:6%;font-size:10px;letter-spacing:2px}
+.scene-label b{font-size:clamp(22px,3vw,40px);font-family:Georgia,serif}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{min-height:130px;padding:26px;border-radius:18px;border:1px solid #ffffff20;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 50px #0004;color:#fff;font-size:14px}
+.card:before{color:\${p.accent}}
+.card:hover{transform:translateY(-6px);border-color:\${p.accent}88;box-shadow:0 24px 60px \${p.accent}18}
+.contact{margin:28px 18px 0;padding:clamp(42px,8vw,100px);border:1px solid #ffffff20;border-radius:26px;background:radial-gradient(ellipse at 80% 10%,\${p.accent}20,transparent 42%),linear-gradient(140deg,#171d27,#080a0e);color:#c8d4e3}
+.contact strong{display:block;font:clamp(30px,5vw,58px)/1.05 \${p.font};letter-spacing:-.04em;color:#fff;margin-bottom:12px}
+.footer{padding:30px clamp(24px,9vw,140px);color:#8e99a8;border-top:1px solid #ffffff16}
+.page-hero{min-height:52vh;border-radius:24px}
+@supports(animation-timeline:view()){.hero-architecture{animation:editorial-zoom linear both;animation-timeline:view();animation-range:exit 0% exit 100%}@keyframes editorial-zoom{to{transform:scale(1.22);opacity:.2;filter:blur(3px)}}}
+@media(max-width:760px){.hero{min-height:760px;margin:8px;padding:70px 7% 240px;border-radius:20px}.hero:before{inset:20% -15% 15% 24%}.hero-glass{left:8%;right:auto;bottom:24px;width:min(290px,82%)}.hero-glass>div:nth-child(2){transform:translateX(12px)}.hero-editorial{gap:9px 16px;margin-top:30px}.hero-editorial span{font-size:8px}.section{padding:48px 7%}.scene{min-height:230px;border-radius:18px}.contact{margin:8px;border-radius:20px}.nav{padding:16px 6%;gap:12px}.site-links{gap:12px}.site-links a{font-size:11px}}
+@media(max-width:420px){.hero{min-height:780px}.hero h1{font-size:clamp(40px,12vw,54px)}.hero-glass{width:84%}.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.hero-architecture,.orb{animation:none!important}.hero .cta,.card,.site-links a{transition:none!important}.hero .cta:hover,.card:hover{transform:none}}
+</style></head><body class="industry-${d.industry}"><div class="demo">UNVERBINDLICHE WEBSITE-VORSCHAU · NICHT VERÖFFENTLICHT</div>${pageNav}<main>${pageBody}</main>${pageFooter}
+<script>
+(function(){
+ const root=document.documentElement,button=document.querySelector('[data-theme-switch]');
+ if(!button)return;
+ const apply=theme=>{
+   root.dataset.theme=theme;
+   const blue=theme==='blue';
+   button.innerHTML=(blue?'🔵 Blau-Schwarz':'🔴 Rot-Schwarz')+' <span aria-hidden="true">↔</span>';
+   button.setAttribute('aria-label','Farbschema wechseln. Aktuell: '+(blue?'Blau-Schwarz':'Rot-Schwarz'));
+   button.setAttribute('aria-pressed',String(blue));
+   document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',blue?'#101b2d':'#09090b'));
+   document.dispatchEvent(new CustomEvent('websitepilot-theme-change',{detail:{theme}}));
+ };
+ apply('red');
+ button.addEventListener('click',()=>apply(root.dataset.theme==='blue'?'red':'blue'));
+})();
+(function(){
+ if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const sections=[...document.querySelectorAll('main .section')];
+ if(!sections.length)return;
+ document.body.classList.add('cinematic-ready');
+ const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+     if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+   });
+ },{threshold:.14,rootMargin:'0px 0px -7% 0px'});
+ sections.forEach(section=>observer.observe(section));
+})();
+</script>
+</body></html>`;
+}
+function render(){const doc=build(data(),$("previewPage").value);$("preview").srcdoc=doc;}
+document.addEventListener('websitepilot-theme-change',render);
+const suggestions={
+handwerk:{tag:"Saubere Handwerksarbeit, persönliche Beratung und zuverlässige Umsetzung – vom ersten Gespräch bis zum letzten Schliff.",services:["Individuelle Beratung","Fachgerechte Umsetzung","Saubere & zuverlässige Arbeit","Transparente Planung"]},
+restaurant:{tag:"Frische Ideen, ehrlicher Genuss und herzlicher Service – wir freuen uns auf deinen Besuch.",services:["Frisch zubereitete Speisen","Saisonale Spezialitäten","Herzlicher Service","Gemütliches Ambiente"]},
+beauty:{tag:"Individuelle Pflege, hochwertige Behandlungen und eine kleine Auszeit nur für dich.",services:["Persönliche Hautberatung","Individuelle Pflege","Entspannende Behandlungen","Wohlfühl-Momente"]},
+beratung:{tag:"Klare Beratung, durchdachte Strategien und Lösungen, die wirklich zu deinen Zielen passen.",services:["Erstberatung","Individuelle Konzepte","Persönliche Betreuung","Nachhaltige Lösungen"]},
+immobilien:{tag:"Persönliche Begleitung, transparente Kommunikation und ein gutes Gefühl bei jedem Schritt.",services:["Immobilienbewertung","Kauf & Verkauf","Persönliche Beratung","Begleitung bis zum Abschluss"]},
+fitness:{tag:"Individuelle Betreuung und motivierende Trainingskonzepte für deinen persönlichen Fortschritt.",services:["Individuelle Trainingspläne","Personal Training","Kurse & Gruppen","Zielorientierte Betreuung"]},
+general:{tag:"Persönlicher Service, klare Kommunikation und Qualität, auf die du dich verlassen kannst.",services:["Persönliche Beratung","Individuelle Lösungen","Zuverlässiger Service","Qualität & Sorgfalt"]},
+auto:{tag:"Kompetenter Fahrzeugservice, transparente Beratung und zuverlässige Mobilität für jeden Tag.",services:["Inspektion & Wartung","Reparatur & Diagnose","Reifenservice","Persönliche Beratung"]},
+handel:{tag:"Entdecke ausgewählte Produkte, persönliche Beratung und einen Einkauf, der Freude macht.",services:["Sortiment & Neuheiten","Persönliche Beratung","Bestellung & Abholung","Service & Support"]},
+medizin:{tag:"Informationen zu Team, Behandlungsschwerpunkten und Praxisabläufen – klar und vertrauensvoll.",services:["Leistungsübersicht","Team & Praxis","Sprechzeiten & Ablauf","Kontaktinformationen"]},
+bildung:{tag:"Lernen mit Struktur, persönlicher Unterstützung und Angeboten, die zu deinen Zielen passen.",services:["Kursübersicht","Individuelle Betreuung","Termine & Ablauf","Lernmaterialien"]},
+hotel:{tag:"Entdecke Unterkunft, Ausstattung und Umgebung und plane deine persönliche Auszeit.",services:["Zimmer & Ausstattung","Buchungsinformationen","Freizeit & Umgebung","Gästeservice"]},
+event:{tag:"Kreative Planung und liebevolle Details für Veranstaltungen, die in Erinnerung bleiben.",services:["Konzept & Planung","Dekoration & Design","Begleitung am Eventtag","Galerie & Referenzen"]},
+landwirtschaft:{tag:"Regionale Qualität, nachhaltige Arbeit und ein authentischer Einblick in Hof und Betrieb.",services:["Hof & Betrieb","Regionale Produkte","Garten- & Landschaftspflege","Saisonale Angebote"]},
+
+};
+$("aiAssist").addEventListener("click",()=>{const v=suggestions[$("industry").value]||suggestions.general;$("tagline").value=v.tag;$("services").value=v.services.join(", ");render();$("aiAssist").textContent="✓ Vorschläge übernommen";setTimeout(()=>{$("aiAssist").textContent="✦ Texte & Leistungen vorschlagen"},1800);});
+["business","industry","city","tagline","services","style","previewPage"].forEach(id=>$(id).addEventListener("input",render));$("previewPage").addEventListener("change",render);
+function mode(m){const isMobile=m==="mobile";$("previewWrap").classList.toggle("mobile",isMobile);$("desktop").setAttribute("aria-pressed",String(!isMobile));$("mobile").setAttribute("aria-pressed",String(isMobile));}
+$("desktop").addEventListener("click",()=>mode("desktop"));$("mobile").addEventListener("click",()=>mode("mobile"));
+
+function makeZip(files){const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;const crc32=b=>{let c=0xffffffff;for(const x of b){c^=x;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^0xffffffff)>>>0};const u16=n=>[n&255,n>>>8&255],u32=n=>[n&255,n>>>8&255,n>>>16&255,n>>>24&255];for(const f of files){const n=enc.encode(f.name),d=enc.encode(f.content),c=crc32(d),local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(c),...u32(d.length),...u32(d.length),...u16(n.length),...u16(0),...n]);locals.push(local,d);const central=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(c),...u32(d.length),...u32(d.length),...u16(n.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...n]);centrals.push(central);offset+=local.length+d.length}const size=centrals.reduce((a,b)=>a+b.length,0),end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(size),...u32(offset),...u16(0)]);return new Blob([...locals,...centrals,end],{type:"application/zip"})}
+$("download").addEventListener("click",()=>{const d=data(),files=[["index.html","home"],["leistungen.html","services"],["ueber-uns.html","about"],["kontakt.html","contact"]].map(([name,page])=>({name,content:build(d,page)}));files.push({name:"README.txt",content:"WebsitePilot Demo-Website\nVier HTML-Seiten. Platzhalter-Inhalte vor echter Nutzung ersetzen. Kontakt ist nicht aktiv; keine Datenübertragung. Vor Veröffentlichung Inhalte, Impressum, Datenschutz und Bildrechte prüfen.\n"});const blob=makeZip(files),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(d.business.replace(/[^a-z0-9_-]+/gi,"-").replace(/^-|-$/g,"").toLowerCase()||"website")+".zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500)});
+
+$("reset").addEventListener("click",()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$("previewPage").value="home";mode("desktop");render();});
+document.addEventListener("websitepilot-theme-change",render);
+render();
+})();
+</script>
+</body></html>
