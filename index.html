@@ -514,8 +514,87 @@ nav a{transition:color .25s,text-shadow .25s}nav a:hover{color:#fff;text-shadow:
 
 <style>.lux-reveal{opacity:0;transform:translateY(22px);filter:blur(2px);transition:opacity .85s ease,transform .95s cubic-bezier(.2,.72,.2,1),filter .85s ease}.lux-reveal.lux-visible{opacity:1;transform:none;filter:none}@media(prefers-reduced-motion:reduce){.lux-reveal,.lux-reveal.lux-visible{opacity:1;transform:none;filter:none;transition:none}}</style>
 
+
+<style id="cinematic-video-entry">
+html.cinematic-intro-active,html.cinematic-intro-active body{overflow:hidden!important;overscroll-behavior:none}
+.earth-intro{display:none}
+html.cinematic-intro-active .earth-intro{display:block;position:fixed;inset:0;z-index:10000;width:100%;height:100svh;min-height:100%;overflow:hidden;isolation:isolate;background:#02040a;color:#fff;animation:cinematic-intro-out var(--intro-duration,9s) linear both;transition:opacity .7s ease,visibility .7s}
+html.cinematic-intro-active .earth-sticky{position:absolute;inset:0;height:100%;min-height:0;display:block;overflow:hidden;background:radial-gradient(ellipse at 68% 48%,#172b43 0%,#080d19 46%,#02040a 80%)}
+html.cinematic-intro-active .earth-sticky:before{opacity:.82;animation:cinematic-stars 28s linear infinite}
+html.cinematic-intro-active .earth-copy{position:absolute;z-index:7;left:max(7vw,calc((100vw - 1320px)/2));top:50%;width:min(540px,43vw);margin:0;transform:translateY(-50%);pointer-events:none;animation:cinematic-copy-out var(--intro-duration,9s) ease both}
+html.cinematic-intro-active .earth-copy .eyebrow{color:#ffb17a;letter-spacing:.25em}
+html.cinematic-intro-active .earth-copy h1{font:500 clamp(54px,6.6vw,92px)/.94 Georgia,serif;letter-spacing:-.065em}
+html.cinematic-intro-active .earth-copy h1 span{color:#ff9865}
+html.cinematic-intro-active .earth-copy p{color:#d0d9e5}
+html.cinematic-intro-active .earth-enter{pointer-events:auto}
+html.cinematic-intro-active .earth-stage{z-index:4;right:2vw;top:50%;width:min(72vw,920px);opacity:1;transform:translate3d(0,-50%,0) scale(.82);transform-origin:56% 50%;animation:cinematic-earth-flight var(--intro-duration,9s) cubic-bezier(.14,.55,.3,1) both}
+html.cinematic-intro-active .earth-orb{filter:drop-shadow(0 0 55px #438de988) drop-shadow(0 0 145px #1c5a9b77)}
+html.cinematic-intro-active .earth-real{animation:earthPhotoSpin 72s linear infinite}
+html.cinematic-intro-active .earth-clouds{z-index:5;inset:-25%;animation:cinematic-clouds var(--intro-duration,9s) ease-in-out both}
+.cinematic-shot{position:absolute;z-index:2;inset:0;overflow:hidden;opacity:0;background:radial-gradient(ellipse at 50% 40%,#29394a,#080b12 72%);will-change:opacity}
+.cinematic-shot img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;filter:brightness(.7) saturate(.82);transform:scale(1.22);will-change:transform,opacity}
+.cinematic-shot.is-loaded img{opacity:1}
+.cinematic-exterior{animation:cinematic-exterior var(--intro-duration,9s) ease both}
+.cinematic-exterior img{animation:cinematic-camera-push var(--intro-duration,9s) cubic-bezier(.2,.65,.25,1) both}
+.cinematic-interior{z-index:3;animation:cinematic-interior var(--intro-duration,9s) ease both}
+.cinematic-interior img{animation:cinematic-interior-push var(--intro-duration,9s) cubic-bezier(.2,.65,.25,1) both;object-position:center 55%}
+.cinematic-shot:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05070de0 0%,#05070d75 45%,#05070d18 100%),linear-gradient(0deg,#05070d9c,transparent 58%);pointer-events:none}
+.cinematic-cloud-pass{position:absolute;z-index:6;inset:-30%;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 38% 50%,#f2f7ffcc 0%,#d5e7f477 15%,transparent 42%),radial-gradient(ellipse at 75% 42%,#e6f0ff99 0%,transparent 38%),linear-gradient(110deg,transparent 20%,#fff5 47%,transparent 72%);filter:blur(24px);mix-blend-mode:screen;animation:cinematic-cloud-flight var(--intro-duration,9s) ease-in-out both}
+.cinematic-final{position:absolute;z-index:8;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:30px;opacity:0;background:linear-gradient(0deg,#05070d66,transparent 65%);pointer-events:none;animation:cinematic-final-title var(--intro-duration,9s) ease both}
+.cinematic-final span,.cinematic-final small{font-size:9px;letter-spacing:.28em;color:#e3e8ef}
+.cinematic-final strong{font:500 clamp(42px,7vw,92px)/.98 Georgia,serif;letter-spacing:-.065em;margin:22px 0;color:#fff;text-shadow:0 12px 50px #000b}
+.cinematic-final em{font-style:normal;color:#ffad7d}
+.cinematic-final small{color:#c6d0dc}
+.cinematic-skip{position:absolute;z-index:20;right:clamp(16px,4vw,48px);top:clamp(16px,4vh,36px);padding:11px 16px;border:1px solid #ffffff55;border-radius:999px;background:#080b12a8;color:#fff;font:600 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);cursor:pointer}
+.cinematic-skip:hover{background:#ff6b2c;color:#101319;border-color:#ff6b2c}
+.cinematic-skip span{margin-left:8px;color:#ffb17a}
+.cinematic-progress{position:absolute;z-index:20;left:0;right:0;bottom:0;height:3px;background:#ffffff20}
+.cinematic-progress i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#c8d4e3,#ff6b2c);transform:scaleX(0);transform-origin:left;animation:cinematic-progress var(--intro-duration,9s) linear both}
+.earth-credit{z-index:9}
+.earth-scroll{display:none!important}
+.earth-intro.is-exiting{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .65s ease,visibility .65s ease}
+@keyframes cinematic-intro-out{0%,91%{opacity:1}100%{opacity:0}}
+@keyframes cinematic-stars{to{background-position:420px 360px}}
+@keyframes cinematic-copy-out{0%,23%{opacity:1;transform:translate3d(0,-50%,0)}39%,100%{opacity:0;transform:translate3d(-35px,-54%,0)}}
+@keyframes cinematic-earth-flight{0%{opacity:1;transform:translate3d(0,-50%,0) scale(.82)}18%{opacity:1;transform:translate3d(0,-50%,0) scale(1)}38%{opacity:1;transform:translate3d(-4%,-50%,0) scale(1.62)}55%,100%{opacity:0;transform:translate3d(-8%,-50%,0) scale(5.4)}}
+@keyframes cinematic-clouds{0%,28%{opacity:0;transform:scale(.7)}43%{opacity:.92;transform:scale(1.05)}58%{opacity:.86;transform:scale(1.55)}75%,100%{opacity:0;transform:scale(2.4)}}
+@keyframes cinematic-exterior{0%,35%{opacity:0}44%{opacity:1}62%{opacity:1}75%,100%{opacity:0}}
+@keyframes cinematic-camera-push{0%,38%{transform:scale(1.25)}67%,100%{transform:scale(1.04)}}
+@keyframes cinematic-interior{0%,59%{opacity:0}69%{opacity:.85}79%,100%{opacity:1}}
+@keyframes cinematic-interior-push{0%,65%{transform:scale(1.32)}100%{transform:scale(1.04)}}
+@keyframes cinematic-cloud-flight{0%,30%{opacity:0;transform:translate3d(-10%,0,0) scale(.8)}46%{opacity:1;transform:translate3d(0,0,0) scale(1.15)}61%{opacity:.82;transform:translate3d(12%,0,0) scale(1.65)}76%,100%{opacity:0;transform:translate3d(25%,0,0) scale(2.2)}}
+@keyframes cinematic-final-title{0%,69%{opacity:0;transform:translate3d(0,24px,0);filter:blur(8px)}78%{opacity:1;transform:none;filter:blur(0)}92%{opacity:1;transform:none;filter:blur(0)}100%{opacity:0}}
+@keyframes cinematic-progress{to{transform:scaleX(1)}}
+@media(max-width:760px){
+ html.cinematic-intro-active .earth-copy{left:7%;top:23%;width:86%;transform:none}
+ html.cinematic-intro-active .earth-copy h1{font-size:clamp(43px,12vw,65px);max-width:500px}
+ html.cinematic-intro-active .earth-copy p{max-width:310px;font-size:13px}
+ html.cinematic-intro-active .earth-stage{right:-22%;top:63%;width:112vw;transform:translate3d(0,-50%,0) scale(.82);transform-origin:55% 50%}
+ .cinematic-final strong{font-size:clamp(40px,11vw,62px)}
+ .cinematic-final span,.cinematic-final small{font-size:8px;letter-spacing:.18em}
+ .cinematic-skip{font-size:9px;padding:10px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .earth-intro{display:none!important}
+ html.cinematic-intro-active,html.cinematic-intro-active body{overflow:auto!important}
+}
+</style>
+<script id="cinematic-intro-controller">
+(()=>{const intro=document.querySelector('#earth-intro');if(!intro||!document.documentElement.classList.contains('cinematic-intro-active'))return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){intro.remove();document.documentElement.classList.remove('cinematic-intro-active');return}
+ let finished=false;let fallback=0;const finish=()=>{if(finished)return;finished=true;clearTimeout(fallback);intro.classList.add('is-exiting');document.documentElement.classList.remove('cinematic-intro-active');setTimeout(()=>intro.remove(),720)};
+ intro.querySelectorAll('.cinematic-shot img').forEach(img=>{const mark=()=>img.closest('.cinematic-shot')?.classList.add('is-loaded');img.addEventListener('load',mark,{once:true});if(img.complete&&img.naturalWidth)mark();if(img.decode)img.decode().then(mark).catch(()=>{})});
+ intro.querySelector('.cinematic-skip')?.addEventListener('click',finish);
+ intro.querySelector('.earth-enter')?.addEventListener('click',event=>{event.preventDefault();finish()});
+ const key=e=>{if(e.key==='Escape'){finish();removeEventListener('keydown',key)}};addEventListener('keydown',key);
+ intro.addEventListener('animationend',event=>{if(event.target===intro&&event.animationName==='cinematic-intro-out')finish()},{once:true});
+ fallback=setTimeout(finish,9800);
+})();
+</script>
+
 </head>
 <body>
+<script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('cinematic-intro-active')}</script>
 
 <section class="earth-intro" id="earth-intro" aria-label="Immersiver Einstieg WebsitePilot">
  <div class="earth-sticky">
@@ -559,6 +638,12 @@ nav a{transition:color .25s,text-shadow .25s}nav a:hover{color:#fff;text-shadow:
     <div class="earth-atmosphere"></div>
    </div>
   </div>
+  <div class="cinematic-shot cinematic-exterior" aria-hidden="true"><img src="https://images.unsplash.com/photo-1768069803726-be26937ec6d8?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1768069803726-be26937ec6d8?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1768069803726-be26937ec6d8?auto=format&fit=crop&w=2200&q=78 2200w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="cinematic-shot cinematic-interior" aria-hidden="true"><img src="https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=2200&q=78 2200w" sizes="100vw" alt="" decoding="async"></div>
+  <div class="cinematic-cloud-pass" aria-hidden="true"></div>
+  <div class="cinematic-final" aria-live="polite"><span>WEBSITEPILOT · DIGITAL WORLDS</span><strong>Eine neue Perspektive.<br><em>Ein starker Auftritt.</em></strong><small>DESIGN · MOTION · DIGITALE ERLEBNISSE</small></div>
+  <button class="cinematic-skip" type="button" aria-label="Filmisches Intro überspringen">Intro überspringen <span aria-hidden="true">↗</span></button>
+  <div class="cinematic-progress" aria-hidden="true"><i></i></div>
   <div class="earth-clouds"></div>
   <div class="earth-scroll"><i></i> SCROLL TO EXPLORE <i></i></div>
   <a class="earth-credit" href="https://science.nasa.gov/resource/blue-marble/" target="_blank" rel="noopener noreferrer">Earth imagery: NASA Blue Marble</a>
@@ -663,9 +748,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
 </script>
 
 
-<script>
-(()=>{const intro=document.querySelector('#earth-intro');if(!intro)return;const orb=intro.querySelector('.earth-orb'),stage=intro.querySelector('.earth-stage'),copy=intro.querySelector('.earth-copy'),clouds=intro.querySelector('.earth-clouds'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));function paint(){raf=0;const r=intro.getBoundingClientRect(),distance=Math.max(1,intro.offsetHeight-innerHeight),p=clamp(-r.top/distance,0,1);if(reduce){orb.style.transform='none';return}const scale=1+p*4.1;orb.style.transform='scale('+scale+') translate3d('+(p*5)+'%,'+(p*-2)+'%,0)';stage.style.opacity=String(1-p*.94);copy.style.opacity=String(clamp(1-p*1.65,0,1));copy.style.transform='translate3d(0,'+(-p*48)+'px,0)';clouds.style.opacity=String(Math.sin(p*Math.PI)*.82);clouds.style.transform='scale('+(1+p*.8)+')'}function request(){if(!raf)raf=requestAnimationFrame(paint)}addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request();if(stage&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){intro.querySelector('.earth-sticky').addEventListener('pointermove',e=>{const r=intro.querySelector('.earth-sticky').getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.marginLeft=(x*14)+'px';stage.style.marginTop=(y*12)+'px'});intro.querySelector('.earth-sticky').addEventListener('pointerleave',()=>{stage.style.marginLeft='0';stage.style.marginTop='0'})}})();
-</script>
+
 <script id="luxury-editorial-motion">
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
  if(!reduce&&'IntersectionObserver'in window){const targets=document.querySelectorAll('.section .heading,.section>.eyebrow,.section .card,.steps article,.band .wrap,.test-note');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lux-visible');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});targets.forEach(el=>{el.classList.add('lux-reveal');io.observe(el)})}
