@@ -474,6 +474,35 @@ body.industry-landwirtschaft .hero{background:linear-gradient(135deg,#152216,#34
 body.industry-beratung .hero{background:linear-gradient(135deg,#111c29,#293e52 52%,#09090b)}
 body.industry-general .hero{background:linear-gradient(135deg,#17171d,#303039 52%,#09090b)}
 @media(prefers-reduced-motion:reduce){.build-phase{animation:none!important;opacity:0!important}.build-phase:nth-of-type(7){opacity:1!important}.build-progress i{animation:none!important;width:100%}}
+
+/* Cinematic page transitions: restrained, performant and accessible */
+@media(prefers-reduced-motion:no-preference){
+.hero{isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-35%;z-index:-1;pointer-events:none;background:conic-gradient(from 120deg at 52% 48%,transparent 0 24%,${p.accent}18 31%,transparent 42% 65%,#ffffff0d 74%,transparent 86%);filter:blur(24px);animation:heroAtmosphere 18s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 28%,#ffffff0b 44%,${p.accent}12 50%,transparent 63%);transform:translateX(-110%);animation:heroLightPass 9s ease-in-out 1.2s infinite}
+.hero-architecture{transform-origin:50% 70%;animation:heroDepth 12s ease-in-out infinite alternate}
+.hero .orb{animation:heroOrbFloat 8s ease-in-out infinite}
+.hero h1,.hero p,.hero .cta,.hero .pill{animation:heroTextEnter .9s both}
+.hero p{animation-delay:.12s}.hero .cta{animation-delay:.22s}
+body.cinematic-ready .section{opacity:.12;transform:translateY(38px) scale(.985);filter:blur(3px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.75,.2,1),filter .9s ease}
+body.cinematic-ready .section.is-visible{opacity:1;transform:none;filter:none}
+body.cinematic-ready .section .cards .card{transition:transform .65s cubic-bezier(.2,.75,.2,1),border-color .4s}
+body.cinematic-ready .section.is-visible .cards .card:nth-child(2){transition-delay:.08s}
+body.cinematic-ready .section.is-visible .cards .card:nth-child(3){transition-delay:.16s}
+body.cinematic-ready .section.is-visible .cards .card:nth-child(4){transition-delay:.24s}
+.scene{transform:translateZ(0);transition:box-shadow .8s ease,border-color .8s ease}
+.scene:hover{box-shadow:0 22px 65px #0008,0 0 34px ${p.accent}22;border-color:${p.accent}88}
+}
+@keyframes heroAtmosphere{0%{transform:rotate(-8deg) scale(.9);opacity:.45}100%{transform:rotate(12deg) scale(1.12);opacity:.9}}
+@keyframes heroLightPass{0%,55%{transform:translateX(-110%);opacity:0}65%{opacity:1}90%,100%{transform:translateX(110%);opacity:0}}
+@keyframes heroDepth{0%{transform:perspective(900px) translateZ(0) scale(1)}100%{transform:perspective(900px) translateZ(24px) scale(1.025)}}
+@keyframes heroOrbFloat{0%,100%{translate:0 0}50%{translate:0 -16px}}
+@keyframes heroTextEnter{from{opacity:0;translate:0 18px;filter:blur(5px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){
+.hero:before,.hero:after,.hero-architecture,.hero .orb,.hero h1,.hero p,.hero .cta,.hero .pill{animation:none!important;transform:none!important;filter:none!important}
+body.cinematic-ready .section{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+}
+
 </style></head><body class="industry-${d.industry}"><div class="demo">UNVERBINDLICHE WEBSITE-VORSCHAU · NICHT VERÖFFENTLICHT</div><header class="nav"><div>${name}<span>.</span></div><small>${cfg.label}${city}</small></header><main><section class="hero"><div class="hero-architecture" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div><div class="orb"></div><div class="pill">${cfg.label}</div><h1>${cfg.headline}</h1><p>${tag}</p><span class="cta">Unverbindliche Vorschau</span></section><section class="section"><h2>Ein erster Blick in deine Welt</h2><p>Ein visueller Entwurf, der sich an deiner Branche orientiert.</p><div class="scene scene-${d.industry}" role="img" aria-label="Stilisierte Branchen-Szene für ${escapeHTML(cfg.label)}"><div class="scene-label">DEIN BUSINESS<b>${escapeHTML(cfg.label)}</b></div>${sceneDetails[d.industry]||sceneDetails.general}<div class="scene-skyline" aria-hidden="true"><i class="scene-tower"></i><i class="scene-tower"></i><i class="scene-tower"></i><i class="scene-tower"></i></div><div class="scene-eye" aria-hidden="true"></div><div class="scene-building"></div><div class="scene-house" aria-hidden="true"></div><div class="scene-scan" aria-hidden="true"></div>${d.industry==="handwerk"?'<div class="build-sequence" role="img" aria-label="Animierte Baugeschichte: Fundament, Rohbau, Dach und fertiges Haus"><div class="build-sky"><i class="build-sun"></i></div><div class="build-ground"></div><div class="build-machine"></div><div class="build-crane" aria-hidden="true"></div><div class="build-scaffold" aria-hidden="true"></div><div class="build-phase"><div class="build-slab"></div><div class="build-rebar"></div></div><div class="build-phase"><div class="build-slab"></div><div class="build-wall left"></div><div class="build-wall right"></div><div class="build-wall back"></div><div class="build-window"></div></div><div class="build-phase"><div class="build-slab"></div><div class="build-wall left"></div><div class="build-wall right"></div><div class="build-wall back"></div><div class="build-window"></div><div class="build-roof"></div></div><div class="build-phase"><div class="build-garden"></div><div class="build-facade"></div><div class="build-door"></div><div class="build-tree"></div></div><div class="build-caption">BAUPROJEKT / IN 4 PHASEN<strong>Vom Fundament zum Zuhause</strong></div><div class="build-step-label">FUNDAMENT · ROHBAU · DACH · FERTIG</div><div class="build-progress"><i></i></div></div>':''}<div class="scene-floor"></div></div></section><section class="section"><h2>Willkommen bei ${name}</h2><p>Ein erster Eindruck davon, wie dein Unternehmen online auftreten könnte.</p><div class="cards">${items.map(x=>'<div class="card">'+escapeHTML(x)+'</div>').join("")}</div></section><section class="contact"><strong>Wir freuen uns auf dich.</strong><br>Dies ist nur ein Designentwurf. Kontaktdaten und Funktionen werden erst nach Abstimmung ergänzt.</section></main><footer class="footer">${name} · Entwurf zur Ansicht · ${new Date().getFullYear()}</footer>
 <script>
 (function(){
@@ -490,6 +519,18 @@ body.industry-general .hero{background:linear-gradient(135deg,#17171d,#303039 52
  };
  apply('red');
  button.addEventListener('click',()=>apply(root.dataset.theme==='blue'?'red':'blue'));
+})();
+(function(){
+ if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const sections=[...document.querySelectorAll('main .section')];
+ if(!sections.length)return;
+ document.body.classList.add('cinematic-ready');
+ const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+     if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+   });
+ },{threshold:.14,rootMargin:'0px 0px -7% 0px'});
+ sections.forEach(section=>observer.observe(section));
 })();
 </script>
 </body></html>`;
