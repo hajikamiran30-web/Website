@@ -287,6 +287,18 @@ input::placeholder,textarea::placeholder{color:#777784}
 @media(max-width:760px){.cinema-track{height:220vh}.cinema-sticky{min-height:600px}.cinema-scene:before{background:linear-gradient(0deg,#08090df5 0%,#08090d88 58%,#08090d12 100%)}.cinema-copy{left:7%;right:7%;top:auto;bottom:15%;transform:none;max-width:86%}.cinema-copy h3{font-size:clamp(42px,12vw,68px)}.cinema-skyline{height:58%;padding:0 2%;gap:2%}.cinema-villa{width:82%;height:43%;right:4%}.cinema-sun{right:12%;top:12%;width:48vw}.cinema-caption{top:6%;right:7%}.cinema-index{bottom:7%;left:7%;right:auto}}
 @media(prefers-reduced-motion:reduce){.cinema-scene,.cinema-scene.is-active{transition:none;transform:none}.cinema-tower:after{animation:none}}
 
+
+/* Fluid motion language shared across the full landing page */
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+main section,.card,.btn,.nav a,.portal,.visual,.cinema-scene{transition-timing-function:cubic-bezier(.22,.75,.25,1)}
+.card{transform:translateZ(0);transition:transform .55s cubic-bezier(.22,.75,.25,1),border-color .4s,box-shadow .55s}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-8px) scale(1.012);box-shadow:0 24px 55px #0008}.btn:hover{transform:translateY(-3px)}}
+.cinema-art{will-change:transform;transition:transform 1.15s cubic-bezier(.2,.7,.2,1)}
+.cinema-scene .cinema-copy{opacity:0;transform:translate3d(0,28px,0);transition:opacity .85s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.cinema-scene.is-active .cinema-copy{opacity:1;transform:translate3d(0,0,0)}
+.cinema-scene.is-active .cinema-copy h3{animation:cinemaTitleIn .95s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cinemaTitleIn{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.cinema-art,.cinema-scene .cinema-copy{transition:none!important}.cinema-scene.is-active .cinema-copy h3{animation:none!important}}
 </style></head>
 <body>
 <div class="test-banner" role="status">TESTVERSION · KEIN OFFIZIELLES ANGEBOT · KEINE KUNDENAUFTRÄGE</div>
@@ -350,7 +362,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
 </script>
 
 <script>
-(()=>{const track=document.querySelector('[data-cinema-track]');if(!track)return;const scenes=[...track.querySelectorAll('[data-cinema-scene]')];const bars=[...track.querySelectorAll('.cinema-index i')];if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){const index=scenes.indexOf(entry.target);scenes.forEach((scene,i)=>scene.classList.toggle('is-active',i===index));bars.forEach((bar,i)=>bar.classList.toggle('is-active',i===index));}}},{rootMargin:'-38% 0px -38% 0px',threshold:0});scenes.forEach(scene=>io.observe(scene));})();
+(()=>{const track=document.querySelector('[data-cinema-track]');if(!track)return;const scenes=[...track.querySelectorAll('[data-cinema-scene]')],bars=[...track.querySelectorAll('.cinema-index i')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0,last=-1;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));function update(){raf=0;const r=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-innerHeight),progress=clamp(-r.top/travel,0,.9999),index=Math.min(scenes.length-1,Math.floor(progress*scenes.length)),local=progress*scenes.length-index;if(index!==last){last=index;scenes.forEach((s,i)=>s.classList.toggle('is-active',i===index));bars.forEach((b,i)=>b.classList.toggle('is-active',i===index));}if(!reduce){scenes.forEach((s,i)=>{const art=s.querySelector('.cinema-art');if(art){const active=i===index;art.style.transform=active?'scale('+(1.025+local*.025)+') translateY('+(-local*16)+'px)':'scale(1.06)';}})}}function request(){if(!raf)raf=requestAnimationFrame(update)}addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request();const sticky=track.querySelector('.cinema-sticky');if(sticky&&!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){sticky.addEventListener('pointermove',e=>{const r=sticky.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,active=scenes[last<0?0:last],art=active&&active.querySelector('.cinema-art');if(art)art.style.transform='scale(1.045) translate3d('+(-x*13)+'px,'+(-y*10)+'px,0)' });sticky.addEventListener('pointerleave',request)}})();
 </script>
 
 </body></html>
