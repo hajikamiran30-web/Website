@@ -69,3 +69,32 @@ def test_pwa_icon_and_cache_are_current():
     assert "websitepilot-shell-v3" in worker
     for asset in ("./index.html", "./generator.html", "./manifest.webmanifest", "./icon.svg"):
         assert asset in worker
+
+
+
+def test_generated_preview_contains_cinematic_effects_and_desktop_layout():
+    page = read("generator.html")
+    template_marker = '</style></head><body><div class="demo">'
+    assert template_marker in page
+    template_style = page.split(template_marker, 1)[0].rsplit("<style>", 1)[-1]
+    assert ".hero-architecture{" in template_style
+    assert ".scene-eye{" in template_style
+    assert ".scene-skyline{" in template_style
+    assert ".scene-house{" in template_style
+    assert ".scene-scan{" in template_style
+    assert "@media(min-width:1200px)" in template_style
+    assert "@media(max-width:900px)" in template_style
+    assert "@media(max-width:620px)" in template_style
+    assert "hero-architecture" in page.split("<script>", 1)[0]
+
+
+def test_landing_page_uses_full_dark_theme_on_desktop_and_mobile():
+    page = read("index.html")
+    assert "Unified full-site dark theme" in page
+    assert "--site-bg:#09090d" in page
+    assert "--site-accent:#ff334f" in page
+    assert ':root[data-theme="blue"]{--site-accent:#4b83ff' in page
+    assert "@media(min-width:1200px)" in page
+    assert "@media(max-width:900px) and (min-width:701px)" in page
+    assert "@media(max-width:700px)" in page
+    assert "prefers-reduced-motion:reduce" in page
