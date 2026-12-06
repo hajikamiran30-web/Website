@@ -254,7 +254,7 @@ input::placeholder,textarea::placeholder{color:#777784}
 .cinema-tour-head h2{font-size:clamp(34px,5vw,68px);line-height:.98;letter-spacing:-.045em;max-width:760px;margin:18px 0}
 .cinema-tour-head h2 span{color:var(--cinema-accent)}
 .cinema-tour-head p{max-width:580px;color:#b8bac4;line-height:1.8}
-.cinema-track{height:260vh;position:relative}
+.cinema-track{height:340vh;position:relative}
 .cinema-sticky{position:sticky;top:0;height:100svh;min-height:620px;max-height:1000px;overflow:hidden;background:#111}
 .cinema-scene{position:absolute;inset:0;opacity:0;transform:scale(1.075);transition:opacity 1s ease,transform 1.8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .cinema-scene.is-active{opacity:1;transform:scale(1);pointer-events:auto}
@@ -272,6 +272,17 @@ input::placeholder,textarea::placeholder{color:#777784}
 .cinema-interior{position:absolute;inset:0;background:linear-gradient(90deg,#151a21,#80654d 28%,#e0b98b 58%,#342b29 100%)}
 .cinema-interior:before{content:"";position:absolute;inset:0 0 0 48%;background:linear-gradient(90deg,#151c23 0 3%,#f5c990 3.5% 4%,#202831 4.5% 7%,transparent 7.5%),repeating-linear-gradient(90deg,transparent 0 24%,#fff0d422 25% 26%,transparent 27% 48%)}
 .cinema-interior:after{content:"";position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(175deg,transparent,#120f0ddd),repeating-linear-gradient(90deg,#d9b48b22 0 2px,transparent 2px 90px)}
+.cinema-showroom{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 70% 30%,#65717c 0,transparent 42%),linear-gradient(165deg,#252c35 0%,#11161d 56%,#080a0e 100%)}
+.cinema-showroom:before{content:"";position:absolute;inset:0 0 32%;background:repeating-linear-gradient(90deg,transparent 0 15%,#dce8f522 15.2% 15.6%,transparent 15.8% 30%),linear-gradient(180deg,#c5d2dc22,transparent 70%);transform:perspective(700px) rotateX(-8deg);transform-origin:top}
+.cinema-showroom:after{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(180deg,#65717c22,#07090def),repeating-linear-gradient(90deg,transparent 0 18%,#dce8f51c 18.2% 18.5%,transparent 18.8% 36%);border-top:1px solid #dce8f533}
+.cinema-car{position:absolute;z-index:2;left:50%;bottom:18%;width:min(66vw,850px);height:34%;transform:translateX(-50%);border-radius:54% 48% 18% 20% / 42% 42% 25% 25%;background:linear-gradient(165deg,#f2f4f6 0%,#aeb8c2 18%,#343e49 48%,#10151d 78%);box-shadow:0 32px 55px #000b,inset 0 7px 12px #fff8,inset 0 -18px 26px #05080d;clip-path:polygon(5% 34%,15% 23%,27% 4%,66% 0,81% 23%,96% 32%,100% 80%,94% 95%,8% 95%,0 76%)}
+.cinema-car:before{content:"";position:absolute;left:25%;top:9%;width:48%;height:39%;background:linear-gradient(115deg,#182431,#8798a5 46%,#1a2633);clip-path:polygon(18% 0,78% 0,100% 100%,0 100%);border:2px solid #c8d2dc;filter:drop-shadow(0 0 12px #cbd9e855)}
+.cinema-car:after{content:"";position:absolute;left:5%;right:5%;bottom:19%;height:7%;background:linear-gradient(90deg,#f6fbff,#202a35 12%,#111820 85%,#f6fbff);border-radius:50%;box-shadow:0 0 20px #e8f4ff66}
+.cinema-car-wheel{position:absolute;z-index:3;bottom:13%;width:13%;aspect-ratio:1;border:8px solid #10151b;border-radius:50%;background:radial-gradient(circle,#9da9b3 0 12%,#29333d 14% 34%,#b5c0c8 36% 42%,#111820 44%);box-shadow:0 0 0 2px #aab5bf}
+.cinema-car-wheel.left{left:18%}.cinema-car-wheel.right{right:18%}
+.cinema-showroom-light{position:absolute;z-index:1;top:8%;left:18%;right:18%;height:3px;background:linear-gradient(90deg,transparent,#eaf5ff,#fff,transparent);box-shadow:0 0 35px 8px #dceeff55;transform:rotate(-5deg)}
+.cinema-auto .cinema-copy small{color:#d8eaff}
+.cinema-auto .cinema-copy h3{text-shadow:0 8px 45px #000}
 .cinema-copy{position:absolute;z-index:4;left:max(6vw,calc((100vw - 1180px)/2));top:50%;transform:translateY(-42%);max-width:min(48%,590px)}
 .cinema-copy small{color:#ffd4a2;letter-spacing:3px;font-size:11px;font-weight:800}
 .cinema-copy h3{font-size:clamp(42px,6.6vw,92px);line-height:.91;letter-spacing:-.055em;margin:20px 0;text-transform:uppercase;text-shadow:0 6px 40px #0008}
@@ -284,7 +295,7 @@ input::placeholder,textarea::placeholder{color:#777784}
 :root[data-theme="blue"] .cinema-tour-head h2 span{color:#70a0ff}
 @keyframes cinemaLights{to{opacity:.95;filter:brightness(1.3)}}
 @media(min-width:1200px){.cinema-sticky{min-height:720px}.cinema-copy{left:max(8vw,calc((100vw - 1180px)/2))}.cinema-villa{height:64%;width:min(50vw,760px)}}
-@media(max-width:760px){.cinema-track{height:220vh}.cinema-sticky{min-height:600px}.cinema-scene:before{background:linear-gradient(0deg,#08090df5 0%,#08090d88 58%,#08090d12 100%)}.cinema-copy{left:7%;right:7%;top:auto;bottom:15%;transform:none;max-width:86%}.cinema-copy h3{font-size:clamp(42px,12vw,68px)}.cinema-skyline{height:58%;padding:0 2%;gap:2%}.cinema-villa{width:82%;height:43%;right:4%}.cinema-sun{right:12%;top:12%;width:48vw}.cinema-caption{top:6%;right:7%}.cinema-index{bottom:7%;left:7%;right:auto}}
+@media(max-width:760px){.cinema-track{height:300vh}.cinema-sticky{min-height:600px}.cinema-scene:before{background:linear-gradient(0deg,#08090df5 0%,#08090d88 58%,#08090d12 100%)}.cinema-copy{left:7%;right:7%;top:auto;bottom:15%;transform:none;max-width:86%}.cinema-copy h3{font-size:clamp(42px,12vw,68px)}.cinema-skyline{height:58%;padding:0 2%;gap:2%}.cinema-villa{width:82%;height:43%;right:4%}.cinema-sun{right:12%;top:12%;width:48vw}.cinema-caption{top:6%;right:7%}.cinema-index{bottom:7%;left:7%;right:auto}}
 @media(prefers-reduced-motion:reduce){.cinema-scene,.cinema-scene.is-active{transition:none;transform:none}.cinema-tower:after{animation:none}}
 
 
@@ -307,14 +318,15 @@ main section,.card,.btn,.nav a,.portal,.visual,.cinema-scene{transition-timing-f
 <div class="trust"><div class="wrap"><span>HANDWERK</span><span>GASTRONOMIE</span><span>DIENSTLEISTUNG</span><span>HANDEL</span><span>UND MEHR</span></div></div>
 <section class="immersive-showcase"><div class="wrap immersive-grid"><div class="immersive-copy"><div class="eyebrow">MEHR ALS EINE NORMALE WEBSITE</div><h2>Deine Website wird zum <span>Erlebnis.</span></h2><p>Räumliche Tiefe, sanfte Bewegung und klare Orientierung – passend zur Branche. Vom Handwerksbetrieb über Gastronomie und Praxen bis zu Immobilien und Handel.</p><div class="immersive-chips"><span>3D-Tiefenwirkung</span><span>Interaktive Details</span><span>Für Smartphone optimiert</span><span>Barrierearme Bewegung</span></div><div class="actions"><a class="btn" href="generator.html">Branchen-Demo ausprobieren ↗</a></div></div><div class="portal-wrap" data-portal><div class="portal"><div class="portal-frame"><div class="portal-top"><i></i><i></i><i></i></div><div class="portal-scene"><div class="portal-glow"></div><div class="portal-skyline" aria-hidden="true"><i class="portal-tower"></i><i class="portal-tower"></i><i class="portal-tower"></i><i class="portal-tower"></i><i class="portal-tower"></i></div><div class="portal-eye" aria-hidden="true"></div><div class="portal-scan" aria-hidden="true"></div><div class="portal-copy">STEP INTO<br><em>YOUR NEXT SITE.</em></div><div class="portal-door"></div><div class="portal-floor"></div></div></div><div class="portal-float one">✦ Individuelles Branchen-Design</div><div class="portal-float two">↗ Ein Erlebnis auf jedem Display</div></div></div></div></section>
 
-<section class="cinema-tour" aria-label="Filmische Architektur- und Immobilienpräsentation">
- <header class="cinema-tour-head"><div class="eyebrow">CINEMATIC WEBSITE EXPERIENCE</div><h2>Architektur, die man <span>erleben</span> kann.</h2><p>Eine scrollgesteuerte Präsentation mit Skyline, moderner Architektur und warm ausgeleuchteten Wohnwelten – für große Desktop-Bildschirme genauso wie für mobile Geräte.</p></header>
+<section class="cinema-tour" aria-label="Scrollgesteuerte Architektur-, Wohn- und Auto-Showcase-Präsentation">
+ <header class="cinema-tour-head"><div class="eyebrow">CINEMATIC WEBSITE EXPERIENCE</div><h2>Architektur, die man <span>erleben</span> kann.</h2><p>Eine zusammenhängende Scrollreise: von der Skyline über Architektur und Wohnwelten bis zum Premium-Showroom – auf Desktop und Smartphone.</p></header>
  <div class="cinema-track" data-cinema-track>
   <div class="cinema-sticky">
    <article class="cinema-scene is-active" data-cinema-scene><div class="cinema-art"><div class="cinema-sun"></div><div class="cinema-skyline"><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i></div></div><div class="cinema-copy"><small>01 / THE CITY</small><h3>Über den Dächern der Stadt.</h3><p>Eine neue Perspektive auf urbane Architektur und außergewöhnliche Standorte.</p></div></article>
    <article class="cinema-scene" data-cinema-scene><div class="cinema-art"><div class="cinema-sun"></div><div class="cinema-skyline"><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i><i class="cinema-tower"></i></div><div class="cinema-villa"></div></div><div class="cinema-copy"><small>02 / THE ARCHITECTURE</small><h3>Form. Licht. Charakter.</h3><p>Architektur wird zur Bühne – mit räumlicher Tiefe, warmem Licht und klaren Linien.</p></div></article>
    <article class="cinema-scene" data-cinema-scene><div class="cinema-art cinema-interior"></div><div class="cinema-copy"><small>03 / THE LIVING</small><h3>Ein Zuhause mit Gefühl.</h3><p>Von der ersten Außenansicht bis in die Räume hinein: ein durchgängiges digitales Erlebnis.</p></div></article>
-   <div class="cinema-caption">WEBSITEPILOT · IMMERSIVE SHOWCASE</div><div class="cinema-index" aria-hidden="true"><i class="is-active"></i><i></i><i></i></div>
+   <article class="cinema-scene cinema-auto" data-cinema-scene><div class="cinema-art cinema-showroom"><div class="cinema-showroom-light"></div><div class="cinema-car"><i class="cinema-car-wheel left"></i><i class="cinema-car-wheel right"></i></div></div><div class="cinema-copy"><small>04 / THE DRIVE</small><h3>Design in Bewegung.</h3><p>Ein Premium-Auftritt für Mobilität und Automobile – mit Licht, Tiefe und einer klaren Bühne für das Fahrzeug.</p></div></article>
+   <div class="cinema-caption">WEBSITEPILOT · IMMERSIVE SHOWCASE</div><div class="cinema-index" aria-hidden="true"><i class="is-active"></i><i></i><i></i><i></i></div>
   </div>
  </div>
 </section>
