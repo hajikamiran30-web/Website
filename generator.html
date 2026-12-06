@@ -193,6 +193,40 @@ return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="v
 @keyframes sceneFloor{to{background-position:0 64px,64px 0}}
 @media(prefers-reduced-motion:reduce){.scene-eye,.scene-scan,.scene-tower:after,.scene-floor{animation:none!important}}
 
+
+/* Cinematic scene system with a visual identity per industry */
+.hero{isolation:isolate;min-height:430px;background:radial-gradient(ellipse at 75% 38%,${p.soft} 0,transparent 42%),linear-gradient(130deg,${p.bg},#08080b 88%);border:1px solid ${p.accent}55;border-radius:18px;box-shadow:0 24px 70px #0008}
+.hero:before{content:"";position:absolute;inset:0 0 0 42%;opacity:.48;background:repeating-linear-gradient(90deg,transparent 0 9%,#ffffff12 9.2% 9.5%,transparent 9.7% 18%),repeating-linear-gradient(0deg,transparent 0 15%,#ffffff12 15.2% 15.5%,transparent 15.7% 30%);mask-image:linear-gradient(90deg,transparent,#000)}
+.hero:after{content:"";position:absolute;right:9%;top:13%;width:30%;aspect-ratio:1.55;border:2px solid ${p.accent};border-radius:80% 12% 80% 12%;rotate:45deg;box-shadow:0 0 22px ${p.accent},0 0 65px ${p.accent}77,inset 0 0 22px ${p.accent}55;animation:heroPortal 5s ease-in-out infinite;pointer-events:none}
+.hero .orb{z-index:1;right:16%;top:22%;width:13%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 4%,${p.accent} 28%,#08080b 74%);box-shadow:0 0 35px ${p.accent};animation:heroOrb 4s ease-in-out infinite}
+.hero .pill,.hero h1,.hero p,.hero .cta{position:relative;z-index:3}
+.hero h1{max-width:620px;text-shadow:0 5px 35px #000}
+.scene{min-height:280px;border-radius:18px;box-shadow:0 22px 65px #0008}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 15%,#ffffff0c 48%,transparent 70%);transform:translateX(-100%);animation:sceneSheen 8s ease-in-out infinite;pointer-events:none}
+.scene-label{font-size:10px;letter-spacing:1.8px}
+.scene-label b{font-size:clamp(20px,3vw,30px);display:block;text-shadow:0 0 22px ${p.accent}88}
+.scene-house{filter:drop-shadow(0 0 14px ${p.accent}44)}
+.scene-handwerk .scene-building{clip-path:polygon(0 18%,100% 0,100% 100%,0 100%);border-top:5px solid #b5a9a0}
+.scene-handwerk .scene-building:after{content:"";position:absolute;right:-28%;top:-20%;width:35%;height:90%;border-left:3px solid #d5bd85;border-top:3px solid #d5bd85;transform:skewY(-18deg)}
+.scene-restaurant .scene-building{border-radius:48% 48% 8px 8px;background:linear-gradient(140deg,#8b4d2e,#21110d);box-shadow:0 0 25px #ff9a4a55}
+.scene-beauty .scene-building{border-radius:45% 45% 8px 8px;background:linear-gradient(140deg,#a16b7c,#28131f)}
+.scene-beratung .scene-building{background:linear-gradient(90deg,#243d55,#8295a7 48%,#172333);border-color:#a9c1d5}
+.scene-fitness .scene-building{background:linear-gradient(90deg,#202a35,#697987 50%,#111923);transform:skewY(-4deg)}
+.scene-auto .scene-building{width:55%;height:42%;left:23%;border-radius:45% 45% 18% 18%;transform:skewX(-12deg);background:linear-gradient(140deg,#c7d2dc,#252c37);border-color:#dbe6f0}
+.scene-handel .scene-building{width:58%;height:72%;left:22%;background:linear-gradient(90deg,#20242d,#5c3a42);border-top:8px solid #d0c0ad}
+.scene-medizin .scene-building{background:linear-gradient(140deg,#d9e7f2,#536b80);border-color:#dbe9f4}
+.scene-bildung .scene-building{background:linear-gradient(140deg,#455b86,#141a2b);border-top:6px solid #aebbd2}
+.scene-hotel .scene-building{width:52%;height:88%;left:25%;background:linear-gradient(90deg,#8b7159,#25201b);border-color:#d5c1a8}
+.scene-event .scene-building{border-radius:50% 50% 0 0;background:linear-gradient(140deg,#64427d,#16101e);box-shadow:0 0 30px ${p.accent}55}
+.scene-landwirtschaft .scene-building{clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);background:linear-gradient(90deg,#41513a,#1b2419);border-color:#a4b18b}
+.scene-general .scene-building{background:linear-gradient(90deg,#34343d,#73737c 48%,#22222a)}
+.scene-scan{mix-blend-mode:screen}
+@keyframes heroPortal{0%,100%{filter:brightness(.8);scale:.96}50%{filter:brightness(1.35);scale:1.04}}
+@keyframes heroOrb{50%{transform:translateY(-13px) scale(1.08)}}
+@keyframes sceneSheen{0%,65%,100%{transform:translateX(-100%)}85%{transform:translateX(100%)}}
+@media(max-width:620px){.hero{min-height:360px;padding:48px 7%}.hero:after{right:7%;top:18%;width:34%;opacity:.72}.hero .orb{right:15%;top:28%}.scene{min-height:235px}}
+@media(prefers-reduced-motion:reduce){.hero:after,.hero .orb,.scene:after{animation:none!important}}
+
 </style></head><body><div class="demo">UNVERBINDLICHE WEBSITE-VORSCHAU · NICHT VERÖFFENTLICHT</div><header class="nav"><div>${name}<span>.</span></div><small>${cfg.label}${city}</small></header><main><section class="hero"><div class="orb"></div><div class="pill">${cfg.label}</div><h1>${cfg.headline}</h1><p>${tag}</p><span class="cta">Unverbindliche Vorschau</span></section><section class="section"><h2>Ein erster Blick in deine Welt</h2><p>Ein visueller Entwurf, der sich an deiner Branche orientiert.</p><div class="scene scene-${d.industry}" role="img" aria-label="Stilisierte Branchen-Szene für ${escapeHTML(cfg.label)}"><div class="scene-label">DEIN BUSINESS<b>${escapeHTML(cfg.label)}</b></div><div class="scene-skyline" aria-hidden="true"><i class="scene-tower"></i><i class="scene-tower"></i><i class="scene-tower"></i><i class="scene-tower"></i></div><div class="scene-eye" aria-hidden="true"></div><div class="scene-building"></div><div class="scene-house" aria-hidden="true"></div><div class="scene-scan" aria-hidden="true"></div><div class="scene-floor"></div></div></section><section class="section"><h2>Willkommen bei ${name}</h2><p>Ein erster Eindruck davon, wie dein Unternehmen online auftreten könnte.</p><div class="cards">${items.map(x=>'<div class="card">'+escapeHTML(x)+'</div>').join("")}</div></section><section class="contact"><strong>Wir freuen uns auf dich.</strong><br>Dies ist nur ein Designentwurf. Kontaktdaten und Funktionen werden erst nach Abstimmung ergänzt.</section></main><footer class="footer">${name} · Entwurf zur Ansicht · ${new Date().getFullYear()}</footer>
 <script>
 (function(){
@@ -214,6 +248,7 @@ return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="v
 </body></html>`;
 }
 function render(){const doc=build(data());$("preview").srcdoc=doc;$("download").dataset.html=doc;}
+document.addEventListener('websitepilot-theme-change',render);
 const suggestions={
 handwerk:{tag:"Saubere Handwerksarbeit, persönliche Beratung und zuverlässige Umsetzung – vom ersten Gespräch bis zum letzten Schliff.",services:["Individuelle Beratung","Fachgerechte Umsetzung","Saubere & zuverlässige Arbeit","Transparente Planung"]},
 restaurant:{tag:"Frische Ideen, ehrlicher Genuss und herzlicher Service – wir freuen uns auf deinen Besuch.",services:["Frisch zubereitete Speisen","Saisonale Spezialitäten","Herzlicher Service","Gemütliches Ambiente"]},
