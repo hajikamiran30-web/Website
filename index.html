@@ -588,11 +588,11 @@ html.cinematic-intro-active .earth-clouds{z-index:5;inset:-25%;animation:cinemat
 <body>
 <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('cinematic-intro-active')}</script>
 
-<section class="earth-intro" id="earth-intro" aria-label="Immersiver Einstieg WebsitePilot">
+<section class="earth-intro" id="earth-intro" role="dialog" aria-modal="true" aria-labelledby="cinematic-intro-title" tabindex="-1">
  <div class="earth-sticky">
   <div class="earth-copy">
    <div class="eyebrow">WEBSITEPILOT · DIGITAL WORLDS</div>
-   <h1>Deine Website.<br><span>Eine neue Welt.</span></h1>
+   <h1 id="cinematic-intro-title">Deine Website.<br><span>Eine neue Welt.</span></h1>
    <p>Ein starker erster Eindruck beginnt mit einer neuen Perspektive. Entdecke die WebsitePilot-Testversion.</p>
    <a class="earth-enter" href="#top">Website entdecken <span aria-hidden="true">↘</span></a>
   </div>
@@ -750,11 +750,18 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
 <script id="cinematic-intro-controller">
 (()=>{const intro=document.querySelector('#earth-intro');if(!intro||!document.documentElement.classList.contains('cinematic-intro-active'))return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){intro.remove();document.documentElement.classList.remove('cinematic-intro-active');return}
- let finished=false;let fallback=0;const finish=()=>{if(finished)return;finished=true;clearTimeout(fallback);intro.classList.add('is-exiting');document.documentElement.classList.remove('cinematic-intro-active');setTimeout(()=>intro.remove(),720)};
- intro.querySelectorAll('.cinematic-shot img').forEach(img=>{const mark=()=>img.closest('.cinematic-shot')?.classList.add('is-loaded');img.addEventListener('load',mark,{once:true});if(img.complete&&img.naturalWidth)mark();if(img.decode)img.decode().then(mark).catch(()=>{})});
+ const siblings=[...document.body.children].filter(node=>node!==intro&&node.tagName!=='SCRIPT');
+ const previousInert=siblings.map(node=>node.inert);siblings.forEach(node=>{node.inert=true});
+ const focusables=()=>[...intro.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+ const skip=intro.querySelector('.cinematic-skip');skip?.focus({preventScroll:true});
+ let finished=false;let fallback=0;
+ const restorePage=()=>siblings.forEach((node,index)=>{node.inert=previousInert[index]});
+ const finish=()=>{if(finished)return;finished=true;clearTimeout(fallback);removeEventListener('keydown',key);restorePage();intro.classList.add('is-exiting');document.documentElement.classList.remove('cinematic-intro-active');document.querySelector('.header .brand')?.focus({preventScroll:true});setTimeout(()=>intro.remove(),720)};
+ intro.querySelectorAll('.cinematic-shot img').forEach(img=>{const mark=()=>img.closest('.cinematic-shot')?.classList.add('is-loaded');img.addEventListener('load',mark,{once:true});img.addEventListener('error',()=>img.closest('.cinematic-shot')?.classList.add('image-failed'),{once:true});if(img.complete&&img.naturalWidth)mark();if(img.decode)img.decode().then(mark).catch(()=>{})});
  intro.querySelector('.cinematic-skip')?.addEventListener('click',finish);
  intro.querySelector('.earth-enter')?.addEventListener('click',event=>{event.preventDefault();finish()});
- const key=e=>{if(e.key==='Escape'){finish();removeEventListener('keydown',key)}};addEventListener('keydown',key);
+ const key=e=>{if(e.key==='Escape'){finish();return}if(e.key==='Tab'){const items=focusables();if(!items.length){e.preventDefault();return}const first=items[0],last=items[items.length-1];if(e.shiftKey&&(document.activeElement===first||!intro.contains(document.activeElement))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||!intro.contains(document.activeElement))){e.preventDefault();first.focus()}}};
+ addEventListener('keydown',key);
  intro.addEventListener('animationend',event=>{if(event.target===intro&&event.animationName==='cinematic-intro-out')finish()},{once:true});
  fallback=setTimeout(finish,9800);
 })();
