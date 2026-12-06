@@ -77,3 +77,44 @@ def test_can_update_and_delete_inquiry(client):
     deleted = client.delete(f"/api/admin/inquiries/{inquiry_id}", headers=auth())
     assert deleted.status_code == 200
     assert client.get("/api/admin/inquiries", headers=auth()).json()["items"] == []
+
+
+def test_rejects_invalid_email(client):
+    response = client.post("/api/inquiries", json=payload(email="not-an-email"))
+    assert response.status_code == 422
+
+
+def test_rejects_marketing_opt_in_without_version(client):
+    response = client.post("/api/inquiries", json=payload(marketing_opt_in=True))
+    assert response.status_code == 422
+
+
+def test_rejects_stale_marketing_text_version(client):
+    response = client.post(
+        "/api/inquiries",
+        json=payload(marketing_opt_in=True, marketing_text_version="old"),
+    )
+    assert response.status_code == 400
+
+
+def test_rejects_invalid_admin_status(client):
+    created = client.post("/api/inquiries", json=payload()).json()
+    response = client.patch(
+        f"/api/admin/inquiries/{created['id']}",
+        json={"status": "Maybe"},
+        headers=auth(),
+    )
+    assert response.status_code == 422
+
+
+def test_rejects_invalid_pagination(client):
+    assert client.get("/api/admin/inquiries?limit=101", headers=auth()).status_code == 400
+    assert client.get("/api/admin/inquiries?offset=-1", headers=auth()).status_code == 400
+
+
+def test_security_headers_are_present(client):
+    response = client.get("/health")
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["Referrer-Policy"] == "no-referrer"
+    assert response.headers["Cache-Control"] == "no-store"
+    assert response.headers["X-Frame-Options"] == "DENY"
