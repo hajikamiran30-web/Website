@@ -582,6 +582,39 @@ html.cinematic-intro-active .earth-clouds{z-index:5;inset:-25%;animation:cinemat
  .earth-intro{display:none!important}
  html.cinematic-intro-active,html.cinematic-intro-active body{overflow:auto!important}
 }
+
+/* WEBSITEPILOT FULL-PAGE FILM MOTION v1 */
+@media(prefers-reduced-motion:no-preference){
+  .cinema-scene.is-active .cinema-photo{animation-duration:7.2s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.18,.68,.22,1)}
+  .cinema-scene:nth-of-type(1).is-active .cinema-photo{animation-name:wp-film-01}
+  .cinema-scene:nth-of-type(2).is-active .cinema-photo{animation-name:wp-film-02}
+  .cinema-scene:nth-of-type(3).is-active .cinema-photo{animation-name:wp-film-03}
+  .cinema-scene:nth-of-type(4).is-active .cinema-photo{animation-name:wp-film-04}
+  .cinema-scene:nth-of-type(5).is-active .cinema-photo{animation-name:wp-film-05}
+  .cinema-scene:nth-of-type(6).is-active .cinema-photo{animation-name:wp-film-06}
+  .cinema-scene:nth-of-type(7).is-active .cinema-photo{animation-name:wp-film-07}
+  @keyframes wp-film-01{from{transform:translate3d(-2%,1%,0) scale(1.18)}to{transform:translate3d(1%,-1%,0) scale(1.07)}}
+  @keyframes wp-film-02{from{transform:translate3d(3%,2%,0) scale(1.2)}to{transform:translate3d(-2%,-1%,0) scale(1.06)}}
+  @keyframes wp-film-03{from{transform:translate3d(-1%,-3%,0) scale(1.16)}to{transform:translate3d(2%,1%,0) scale(1.07)}}
+  @keyframes wp-film-04{from{transform:translate3d(2%,0,0) scale(1.2)}to{transform:translate3d(-2%,0,0) scale(1.08)}}
+  @keyframes wp-film-05{from{transform:translate3d(0,3%,0) scale(1.19)}to{transform:translate3d(-2%,-1%,0) scale(1.07)}}
+  @keyframes wp-film-06{from{transform:translate3d(-3%,0,0) scale(1.17)}to{transform:translate3d(1%,1%,0) scale(1.06)}}
+  @keyframes wp-film-07{from{transform:translate3d(1%,-2%,0) scale(1.2)}to{transform:translate3d(-1%,2%,0) scale(1.07)}}
+  .cinema-scene.is-active .cinema-copy small{animation:wp-caption-in .65s .08s both}
+  .cinema-scene.is-active .cinema-copy p{animation:wp-caption-in .85s .22s both}
+  @keyframes wp-caption-in{from{opacity:0;transform:translateY(16px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  main>.section,.immersive-showcase,.cinema-tour-head,.trust,.band,.footer{position:relative}
+  main>.section:before,.immersive-showcase:before,.cinema-tour-head:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 82% 18%,rgba(255,255,255,.045),transparent 42%);opacity:.8}
+  .hero .visual{animation:wp-hero-camera 1.4s cubic-bezier(.18,.68,.22,1) both}
+  @keyframes wp-hero-camera{from{opacity:0;transform:translate3d(0,34px,0) scale(.94);filter:blur(10px)}to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .cinema-scene.is-active .cinema-photo{animation-duration:6s}
+  .cinema-copy h3{animation-duration:.7s}
+}
+@media(prefers-reduced-motion:reduce){
+  .cinema-scene.is-active .cinema-photo,.cinema-scene.is-active .cinema-copy small,.cinema-scene.is-active .cinema-copy p,.hero .visual{animation:none!important}
+}
 </style>
 
 
