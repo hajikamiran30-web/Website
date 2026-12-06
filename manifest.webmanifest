@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "WebsitePilot Deutschland",
+  "short_name": "WebsitePilot",
+  "description": "Interaktive, unverbindliche Website-Design-Testversion.",
+  "lang": "de-DE",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f9fc",
+  "theme_color": "#101b2d",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
