@@ -86,7 +86,7 @@ def test_rejects_invalid_email(client):
 
 def test_rejects_marketing_opt_in_without_version(client):
     response = client.post("/api/inquiries", json=payload(marketing_opt_in=True))
-    assert response.status_code == 422
+    assert response.status_code == 400
 
 
 def test_rejects_stale_marketing_text_version(client):
