@@ -81,6 +81,7 @@ input:focus,select:focus,textarea:focus{border-color:#ef233c;outline:2px solid #
 
 
 </style>
+<link rel="stylesheet" href="film-motion.css">
 </head>
 <body>
 <header class="top"><a class="brand" href="index.html">website<span>pilot</span></a><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="theme-switch" data-theme-switch type="button">🔴 Rot-Schwarz ↔</button><button class="pwa-install" data-pwa-install type="button">✦ App installieren</button><a href="index.html">← Zur Test-Startseite</a></div></header>
@@ -295,6 +296,7 @@ return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="v
  button.addEventListener('click',()=>apply(root.dataset.theme==='blue'?'red':'blue'));
 })();
 </script>
+<script src="film-motion.js" defer></script>
 </body></html>`;
 }
 function render(){const doc=build(data());$("preview").srcdoc=doc;$("download").dataset.html=doc;}
