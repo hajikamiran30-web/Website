@@ -66,7 +66,7 @@ def test_pwa_icon_and_cache_are_current():
     assert manifest["display"] == "standalone"
     assert any(item["src"] == "./icon.svg" for item in manifest["icons"])
     assert "WP" in icon and "circle" in icon and "ff5269" in icon
-    assert "websitepilot-shell-v3" in worker
+    assert "websitepilot-shell-v4" in worker
     for asset in ("./index.html", "./generator.html", "./manifest.webmanifest", "./icon.svg"):
         assert asset in worker
 
