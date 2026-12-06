@@ -699,7 +699,7 @@ body:after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;back
 .film-chapter{position:relative;isolation:isolate;--film-progress:.5;--film-glow:rgba(215,138,85,.12);--film-word:"EXPERIENCE"}
 .film-chapter:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-1px 0;background:radial-gradient(ellipse at 82% 28%,var(--film-glow),transparent 42%),linear-gradient(180deg,rgba(255,255,255,.018),transparent 28%,rgba(0,0,0,.12));opacity:calc(.35 + var(--film-progress)*.45);transform:translate3d(0,calc((.5 - var(--film-progress))*-24px),0) scale(calc(1.015 + var(--film-progress)*.018));transform-origin:center;will-change:transform,opacity}
 .film-chapter:after{content:var(--film-word);position:absolute;z-index:-1;pointer-events:none;top:clamp(18px,4vw,54px);right:4vw;color:rgba(255,255,255,.035);font:800 clamp(38px,9vw,132px)/.8 Inter,Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap;transform:translate3d(0,calc((.5 - var(--film-progress))*-34px),0);transition:opacity .6s ease}
-#top.film-chapter{--film-glow:rgba(215,138,85,.18);--film-word:"THE OPENING"}
+.hero.film-chapter{--film-glow:rgba(215,138,85,.18);--film-word:"THE OPENING"}
 #branchen.film-chapter{--film-glow:rgba(116,155,190,.16);--film-word:"WORLDS"}
 #leistungen.film-chapter{--film-glow:rgba(188,82,92,.14);--film-word:"CRAFT"}
 #ablauf.film-chapter{--film-glow:rgba(106,143,171,.16);--film-word:"THE PROCESS"}
@@ -954,20 +954,17 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
 (()=> {
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const chapters=[
-  ['top','THE OPENING'],['branchen','WORLDS'],['leistungen','CRAFT'],
-  ['ablauf','THE PROCESS'],['preise','TRANSPARENCY'],['kontakt','THE ENDING']
+  ['.hero','THE OPENING'],['#branchen','WORLDS'],['#leistungen','CRAFT'],
+  ['#ablauf','THE PROCESS'],['#preise','TRANSPARENCY'],['.band','NEXT CHAPTER'],['#kontakt','THE ENDING']
  ];
- const targets=chapters.map(([id])=>document.getElementById(id)).filter(Boolean);
- const band=document.querySelector('.band');
- if(band)targets.splice(Math.max(0,targets.findIndex(x=>x.id==='kontakt')),0,band);
- targets.forEach((el,i)=>{el.classList.add('film-chapter');el.dataset.filmChapter=String(i+1).padStart(2,'0');el.dataset.filmTitle=chapters.find(x=>x[0]===el.id)?.[1]||(el.classList.contains('band')?'NEXT CHAPTER':'CHAPTER')});
+ const targets=chapters.map(([selector])=>document.querySelector(selector)).filter(Boolean);
+ targets.forEach((el,i)=>{el.classList.add('film-chapter');el.dataset.filmChapter=String(i+1).padStart(2,'0');el.dataset.filmTitle=chapters.find(([selector])=>document.querySelector(selector)===el)?.[1]||'CHAPTER'});
+ const revealNodes=[...document.querySelectorAll('.hero > div:first-child,.hero .visual,.immersive-showcase,.cinema-tour .cinema-sticky,#leistungen .heading,#leistungen .card,#ablauf .heading,#ablauf .steps article,#preise .eyebrow,#preise h2,#preise .test-note,.band .wrap,#kontakt .eyebrow,#kontakt h2,#kontakt .test-note,.footer .wrap')];
+ revealNodes.forEach((el,i)=>{el.classList.add('film-reveal');if(!el.style.getPropertyValue('--film-delay'))el.style.setProperty('--film-delay',Math.min(i%4,3)*75+'ms')});
  const edgeTop=document.createElement('i');edgeTop.className='film-edge top';edgeTop.setAttribute('aria-hidden','true');
  const edgeBottom=document.createElement('i');edgeBottom.className='film-edge bottom';edgeBottom.setAttribute('aria-hidden','true');
  const label=document.createElement('div');label.id='film-chapter-label';label.setAttribute('aria-hidden','true');label.innerHTML='<span>01</span> THE OPENING';
  document.body.append(edgeTop,edgeBottom,label);
- const revealSelectors='.heading,.card,.steps article,.test-note,.band .wrap,.footer .wrap,.cinema-caption';
- const revealNodes=[...document.querySelectorAll('#top .hero-copy,.immersive-showcase,.cinema-tour .cinema-sticky,#leistungen .heading,#leistungen .card,#ablauf .heading,#ablauf .steps article,#preise .eyebrow,#preise h2,#preise .test-note,.band .wrap,#kontakt .eyebrow,#kontakt h2,#kontakt .test-note,.footer .wrap')];
- revealNodes.forEach((el,i)=>{el.classList.add('film-reveal');if(!el.style.getPropertyValue('--film-delay'))el.style.setProperty('--film-delay',Math.min(i%4,3)*75+'ms')});
  if(reduce){revealNodes.forEach(el=>el.classList.add('film-visible'));return}
  let active=-1,raf=0;
  const setActive=(index)=>{if(index===active)return;active=index;const el=targets[index];if(!el)return;label.innerHTML='<span>'+String(index+1).padStart(2,'0')+'</span> '+(el.dataset.filmTitle||'CHAPTER');label.classList.add('is-visible')};
