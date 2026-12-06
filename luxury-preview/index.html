@@ -147,7 +147,8 @@ event:{label:"Events, Hochzeit & Kreativ",headline:"Besondere Momente. <em>Einzi
 landwirtschaft:{label:"Landwirtschaft & Garten",headline:"Mit der Natur verbunden. <em>Mit Leidenschaft gemacht.</em>",sub:"Hof, Gartenbau und regionale Produkte authentisch und nahbar präsentiert."},
 
 };
-function build(d,page="home"){
+function build(d,page="home",exporting=false){
+const motionBase=exporting?"":"../";
 const cfg=configs[d.industry]||configs.general;
 const blue=document.documentElement.dataset.theme==="blue";const palettes={modern:{bg:blue?"#101827":"#080a0e",ink:"#ffffff",accent:blue?"#8daeff":"#ff6b2c",soft:blue?"#1b2b48":"#392116",font:"Arial,Helvetica,sans-serif"},elegant:{bg:blue?"#101827":"#080a0e",ink:"#ffffff",accent:blue?"#c8d4e3":"#ff8a55",soft:blue?"#1b2b48":"#392116",font:"Georgia,serif"},natural:{bg:blue?"#101827":"#080a0e",ink:"#ffffff",accent:blue?"#a9bfdc":"#e7a46d",soft:blue?"#1b2b48":"#33251d",font:"Arial,Helvetica,sans-serif"}};
 const p=palettes[d.style],items=(d.services.length?d.services:["Persönliche Beratung","Qualität und Sorgfalt","Zuverlässiger Service"]).slice(0,4);
@@ -560,7 +561,7 @@ body{background:#080a0e;color:#fff;font-family:Inter,"Plus Jakarta Sans",Arial,s
 @media(max-width:760px){.hero{min-height:760px;margin:8px;padding:70px 7% 240px;border-radius:20px}.hero:before{inset:20% -15% 15% 24%}.hero-glass{left:8%;right:auto;bottom:24px;width:min(290px,82%)}.hero-glass>div:nth-child(2){transform:translateX(12px)}.hero-editorial{gap:9px 16px;margin-top:30px}.hero-editorial span{font-size:8px}.section{padding:48px 7%}.scene{min-height:230px;border-radius:18px}.contact{margin:8px;border-radius:20px}.nav{padding:16px 6%;gap:12px}.site-links{gap:12px}.site-links a{font-size:11px}}
 @media(max-width:420px){.hero{min-height:780px}.hero h1{font-size:clamp(40px,12vw,54px)}.hero-glass{width:84%}.cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.hero-architecture,.orb{animation:none!important}.hero .cta,.card,.site-links a{transition:none!important}.hero .cta:hover,.card:hover{transform:none}}
-</style><link rel="stylesheet" href="../film-motion.css">
+</style><link rel="stylesheet" href="${motionBase}film-motion.css">
 </head><body class="industry-${d.industry}"><div class="demo">UNVERBINDLICHE WEBSITE-VORSCHAU · NICHT VERÖFFENTLICHT</div>${pageNav}<main>${pageBody}</main>${pageFooter}
 <script>
 (function(){
@@ -591,7 +592,7 @@ body{background:#080a0e;color:#fff;font-family:Inter,"Plus Jakarta Sans",Arial,s
  sections.forEach(section=>observer.observe(section));
 })();
 <\/script>
-<script src="../film-motion.js" defer><\/script>
+<script src="${motionBase}film-motion.js" defer><\/script>
 </body></html>`;
 }
 function render(){const doc=build(data(),$("previewPage").value);$("preview").srcdoc=doc;}
@@ -619,7 +620,7 @@ function mode(m){const isMobile=m==="mobile";$("previewWrap").classList.toggle("
 $("desktop").addEventListener("click",()=>mode("desktop"));$("mobile").addEventListener("click",()=>mode("mobile"));
 
 function makeZip(files){const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;const crc32=b=>{let c=0xffffffff;for(const x of b){c^=x;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^0xffffffff)>>>0};const u16=n=>[n&255,n>>>8&255],u32=n=>[n&255,n>>>8&255,n>>>16&255,n>>>24&255];for(const f of files){const n=enc.encode(f.name),d=enc.encode(f.content),c=crc32(d),local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(c),...u32(d.length),...u32(d.length),...u16(n.length),...u16(0),...n]);locals.push(local,d);const central=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(c),...u32(d.length),...u32(d.length),...u16(n.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...n]);centrals.push(central);offset+=local.length+d.length}const size=centrals.reduce((a,b)=>a+b.length,0),end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(size),...u32(offset),...u16(0)]);return new Blob([...locals,...centrals,end],{type:"application/zip"})}
-$("download").addEventListener("click",()=>{const d=data(),files=[["index.html","home"],["leistungen.html","services"],["ueber-uns.html","about"],["kontakt.html","contact"]].map(([name,page])=>({name,content:build(d,page)}));files.push({name:"README.txt",content:"WebsitePilot Demo-Website\nVier HTML-Seiten. Platzhalter-Inhalte vor echter Nutzung ersetzen. Kontakt ist nicht aktiv; keine Datenübertragung. Vor Veröffentlichung Inhalte, Impressum, Datenschutz und Bildrechte prüfen.\n"});const blob=makeZip(files),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(d.business.replace(/[^a-z0-9_-]+/gi,"-").replace(/^-|-$/g,"").toLowerCase()||"website")+".zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500)});
+$("download").addEventListener("click",async()=>{try{const d=data(),files=[["index.html","home"],["leistungen.html","services"],["ueber-uns.html","about"],["kontakt.html","contact"]].map(([name,page])=>({name,content:build(d,page,true)}));const [motionCss,motionJs]=await Promise.all([fetch("../film-motion.css").then(r=>{if(!r.ok)throw new Error("CSS");return r.text()}),fetch("../film-motion.js").then(r=>{if(!r.ok)throw new Error("JS");return r.text()})]);files.push({name:"film-motion.css",content:motionCss},{name:"film-motion.js",content:motionJs},{name:"README.txt",content:"WebsitePilot Demo-Website\nVier HTML-Seiten plus film-motion.css und film-motion.js für das gemeinsame filmische Scroll-Erlebnis. Platzhalter-Inhalte vor echter Nutzung ersetzen. Kontakt ist nicht aktiv; keine Datenübertragung. Vor Veröffentlichung Inhalte, Impressum, Datenschutz und Bildrechte prüfen.\n"});const blob=makeZip(files),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(d.business.replace(/[^a-z0-9_-]+/gi,"-").replace(/^-|-$/g,"").toLowerCase()||"website")+".zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500)}catch(error){alert("Die Film-Dateien konnten nicht geladen werden. Bitte erneut versuchen, sobald die Vorschau vollständig geladen ist.")}});
 
 $("reset").addEventListener("click",()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$("previewPage").value="home";mode("desktop");render();});
 document.addEventListener("websitepilot-theme-change",render);
