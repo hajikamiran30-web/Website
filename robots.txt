@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hajikamiran30-web.github.io/Website/sitemap.xml
