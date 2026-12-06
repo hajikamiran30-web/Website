@@ -83,10 +83,38 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .test-banner{background:#2b2108;color:#ffe08a;border-color:#73571a}
 @media(prefers-reduced-motion:no-preference){.hero .visual,.card,.browser{will-change:transform}.visual:hover{box-shadow:0 30px 90px #ef233c20}}
 
+
+/* User-selectable accent theme: red-black (default) or blue-black */
+.theme-switch{display:inline-flex;align-items:center;gap:7px;border:1px solid #474751;border-radius:999px;padding:9px 13px;background:#19191f;color:#f5f5f7;font:700 11px Arial,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .2s,border-color .2s,box-shadow .2s}
+.theme-switch:hover{transform:translateY(-2px);border-color:var(--theme-accent,#ff334f);box-shadow:0 8px 22px color-mix(in srgb,var(--theme-accent,#ff334f) 24%,transparent)}
+:root{--theme-accent:#ff334f}
+:root[data-theme="blue"]{--theme-accent:#4b83ff}
+:root[data-theme="blue"] .brand b,:root[data-theme="blue"] .hero h1 span,:root[data-theme="blue"] h2 span,:root[data-theme="blue"] .eyebrow{color:#70a0ff}
+:root[data-theme="blue"] .navbtn,:root[data-theme="blue"] .btn{background:linear-gradient(135deg,#4b83ff,#1747b8);box-shadow:0 9px 28px #2864ef35}
+:root[data-theme="blue"] .hero:before{background:radial-gradient(circle,#2864ef3d 0,transparent 72%)}
+:root[data-theme="blue"] .visual{background:radial-gradient(circle at 60% 40%,#142e60,#101b2d 54%,#0d0d10 78%);border-color:#28477f}
+:root[data-theme="blue"] .screen{background:linear-gradient(145deg,#14213d,#111827)}
+:root[data-theme="blue"] .mocktitle em,:root[data-theme="blue"] .steps article>span{color:#70a0ff}
+:root[data-theme="blue"] .shape{background:#2454a8}
+:root[data-theme="blue"] .shape:after{background:#4b83ff;border-color:#14213d}
+:root[data-theme="blue"] .card:nth-child(2){background:linear-gradient(145deg,#14213d,#101014);border-color:#28477f}
+:root[data-theme="blue"] .card:hover{border-color:#4b83ff;box-shadow:0 18px 38px #2864ef20}
+:root[data-theme="blue"] .ico{background:#14264b;color:#70a0ff}
+:root[data-theme="blue"] .dark h2 span{color:#70a0ff}
+:root[data-theme="blue"] .band{background:linear-gradient(120deg,#101d39,#111114);border-color:#263e70}
+:root[data-theme="blue"] .test-banner{background:#2b2108;color:#ffe08a;border-color:#73571a}
+:root[data-theme="blue"] #app-progress{background:linear-gradient(90deg,#4b83ff,#1747b8);box-shadow:0 0 16px #2864ef88}
+:root[data-theme="blue"] .pwa-install{background:linear-gradient(135deg,#4b83ff,#1747b8);border-color:#70a0ff;color:white}
+:root[data-theme="blue"] .theme-switch{border-color:#315db5}
+:root[data-theme="blue"] .theme-switch .theme-dot{background:#4b83ff}
+.theme-dot{width:9px;height:9px;border-radius:50%;background:#ff334f;display:inline-block;box-shadow:0 0 10px currentColor}
+:root[data-theme="blue"] .theme-dot{background:#4b83ff}
+@media(max-width:700px){.theme-switch{justify-content:center}}
+
 </style></head>
 <body>
 <div class="test-banner" role="status">TESTVERSION · KEIN OFFIZIELLES ANGEBOT · KEINE KUNDENAUFTRÄGE</div>
-<header class="header"><a class="brand" href="#top">website<b>pilot</b></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menü</button><nav id="primary-nav"><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#preise">Preise</a><a href="generator.html">Website erstellen</a><a class="navbtn" href="generator.html">Vorschau starten ↗</a><button class="pwa-install" data-pwa-install type="button">✦ App installieren</button></nav></header>
+<header class="header"><a class="brand" href="#top">website<b>pilot</b></a><button class="theme-switch" data-theme-switch type="button">🔴 Rot-Schwarz ↔</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menü</button><nav id="primary-nav"><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#preise">Preise</a><a href="generator.html">Website erstellen</a><a class="navbtn" href="generator.html">Vorschau starten ↗</a><button class="pwa-install" data-pwa-install type="button">✦ App installieren</button></nav></header>
 <main id="top"><section class="wrap hero"><div><div class="eyebrow">KLICKBARER WEBSITE-ENTWURF · TEST</div><h1>Dein Können verdient <span>einen starken</span> Online-Auftritt.</h1><p class="lead">Dies ist eine technische Vorschau des geplanten WebsitePilot-Auftritts. Sie dient nur zum Testen von Design und Bedienung – es besteht noch kein offizielles Dienstleistungsangebot.</p><div class="actions"><a class="btn" href="generator.html">Website-Generator öffnen ↗</a><a class="plain" href="#leistungen">Leistungen entdecken ↓</a></div><p class="proof"><strong>Persönlich statt kompliziert.</strong><br>Klare Gestaltung. Moderne Technik. Eine unverbindliche Vorschau.</p></div><div class="visual"><div class="browser"><div class="bar">● ● ●　　dein-unternehmen.de</div><div class="screen"><div class="mockbrand">DEIN<b>BUSINESS</b></div><div class="mocktitle">Gute Arbeit.<br><em>Starker Eindruck.</em></div><div class="shape"></div></div></div><div class="tag one">✦ Modernes Design</div><div class="tag two">✓ Für Smartphone optimiert</div></div></section>
 <div class="trust"><div class="wrap"><span>HANDWERK</span><span>GASTRONOMIE</span><span>DIENSTLEISTUNG</span><span>HANDEL</span><span>UND MEHR</span></div></div>
 <section id="leistungen" class="section wrap"><div class="heading"><div><div class="eyebrow">WAS WIR FÜR DICH TUN</div><h2>Ein guter Auftritt.<br><span>Ohne Technikstress.</span></h2></div><p>Die folgenden Bereiche zeigen beispielhaft, wie ein späterer Webdesign-Auftritt aussehen könnte. Sie sind keine bestätigten Kundenleistungen.</p></div><div class="grid"><article class="card"><div class="ico">✳</div><div class="num">01 / DESIGN</div><h3>Modernes Webdesign</h3><p>Ein klarer, professioneller Auftritt, der zu deinem Unternehmen und deinen Kunden passt.</p><a href="#kontakt">Beispiel ansehen ↗</a></article><article class="card"><div class="ico">▣</div><div class="num">02 / ENTWICKLUNG</div><h3>Mobiloptimierte Website</h3><p>Schnell verständlich und auf Smartphone, Tablet und Desktop angenehm nutzbar.</p><a href="generator.html">Beispiel gestalten ↗</a></article><article class="card"><div class="ico">⌁</div><div class="num">03 / SICHTBARKEIT</div><h3>SEO-Grundlagen</h3><p>Saubere Seitenstruktur, passende Seitentitel und eine gute technische Basis für Suchmaschinen.</p><a href="#kontakt">Beispiel gestalten ↗</a></article></div></section>
@@ -111,4 +139,22 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(btn)
 addEventListener('appinstalled',()=>{if(btn){btn.textContent='✓ App installiert';btn.disabled=true}deferred=null});
 const close=document.querySelector('[data-pwa-close]');if(close&&dialog)close.addEventListener('click',()=>dialog.close());
 if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}))}
-})();document.querySelector('#year').textContent=new Date().getFullYear();const menuButton=document.querySelector('.menu-toggle');const primaryNav=document.querySelector('#primary-nav');menuButton.addEventListener('click',()=>{const open=primaryNav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});primaryNav.addEventListener('click',e=>{if(e.target.closest('a')){primaryNav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}});</script></body></html>
+})();document.querySelector('#year').textContent=new Date().getFullYear();const menuButton=document.querySelector('.menu-toggle');const primaryNav=document.querySelector('#primary-nav');menuButton.addEventListener('click',()=>{const open=primaryNav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});primaryNav.addEventListener('click',e=>{if(e.target.closest('a')){primaryNav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}});</script>
+<script>
+(function(){
+ const root=document.documentElement,button=document.querySelector('[data-theme-switch]');
+ if(!button)return;
+ const apply=theme=>{
+   root.dataset.theme=theme;
+   const blue=theme==='blue';
+   button.innerHTML=(blue?'🔵 Blau-Schwarz':'🔴 Rot-Schwarz')+' <span aria-hidden="true">↔</span>';
+   button.setAttribute('aria-label','Farbschema wechseln. Aktuell: '+(blue?'Blau-Schwarz':'Rot-Schwarz'));
+   button.setAttribute('aria-pressed',String(blue));
+   document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',blue?'#101b2d':'#09090b'));
+   document.dispatchEvent(new CustomEvent('websitepilot-theme-change',{detail:{theme}}));
+ };
+ apply('red');
+ button.addEventListener('click',()=>apply(root.dataset.theme==='blue'?'red':'blue'));
+})();
+</script>
+</body></html>
