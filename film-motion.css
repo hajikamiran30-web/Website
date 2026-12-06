@@ -1,0 +1,45 @@
+/* WebsitePilot — shared continuous film language */
+:root{--wp-amber:#e39a62;--wp-ruby:#d64b5e;--wp-ice:#a9c5df;--wp-film-ink:#080a0e;--wp-film-glass:rgba(15,18,24,.58)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{position:relative;isolation:isolate}
+.wp-film-grain,.wp-film-frame{position:fixed;inset:0;pointer-events:none;z-index:80}
+.wp-film-grain{opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.wp-film-frame{inset:10px;border:1px solid rgba(255,255,255,.075);border-radius:18px;z-index:81;opacity:.7}
+#wp-film-progress{position:fixed;left:0;top:0;width:100%;height:2px;z-index:110;background:rgba(255,255,255,.07);pointer-events:none}
+#wp-film-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--wp-ruby),var(--wp-amber),var(--wp-ice));box-shadow:0 0 18px rgba(227,154,98,.5);transform-origin:left}
+#wp-film-chapter{position:fixed;right:clamp(14px,3vw,42px);bottom:18px;z-index:105;max-width:calc(100vw - 28px);padding:9px 13px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(7,9,13,.68);color:#e8edf4;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font:600 9px/1.2 Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:0;transform:translateY(9px);transition:opacity .45s ease,transform .45s ease}
+#wp-film-chapter.is-visible{opacity:1;transform:none}
+#wp-film-chapter b{color:var(--wp-amber);font-weight:700;margin-right:9px}
+.wp-film-scene{position:relative;isolation:isolate;--wp-scene-glow:rgba(227,154,98,.12);--wp-scene-progress:.5;--wp-scene-word:"EXPERIENCE"}
+.wp-film-scene:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 24%,var(--wp-scene-glow),transparent 44%),linear-gradient(180deg,rgba(255,255,255,.018),transparent 34%,rgba(0,0,0,.13));opacity:.8;transform:translate3d(0,calc((.5 - var(--wp-scene-progress))*-20px),0);will-change:transform}
+.wp-film-scene:after{content:var(--wp-scene-word);position:absolute;z-index:-1;pointer-events:none;top:clamp(20px,4vw,55px);right:4vw;color:rgba(255,255,255,.035);font:800 clamp(40px,9vw,132px)/.8 Inter,Arial,sans-serif;letter-spacing:-.075em;white-space:nowrap;transform:translate3d(0,calc((.5 - var(--wp-scene-progress))*-28px),0)}
+.wp-film-scene[data-film-index="0"]{--wp-scene-glow:rgba(227,154,98,.18);--wp-scene-word:"THE OPENING"}
+.wp-film-scene[data-film-index="1"]{--wp-scene-glow:rgba(130,167,202,.17);--wp-scene-word:"DISCOVERY"}
+.wp-film-scene[data-film-index="2"]{--wp-scene-glow:rgba(207,76,94,.15);--wp-scene-word:"CRAFT"}
+.wp-film-scene[data-film-index="3"]{--wp-scene-glow:rgba(122,156,187,.17);--wp-scene-word:"THE PROCESS"}
+.wp-film-scene[data-film-index="4"]{--wp-scene-glow:rgba(227,154,98,.14);--wp-scene-word:"DETAILS"}
+.wp-film-scene[data-film-index="5"]{--wp-scene-glow:rgba(194,74,89,.17);--wp-scene-word:"NEXT CHAPTER"}
+.wp-film-scene[data-film-index="6"]{--wp-scene-glow:rgba(158,188,212,.14);--wp-scene-word:"THE ENDING"}
+.wp-motion-ready .wp-film-reveal{opacity:0;transform:translate3d(0,28px,0) scale(.99);filter:blur(7px);transition:opacity .8s cubic-bezier(.2,.7,.15,1),transform .95s cubic-bezier(.2,.7,.15,1),filter .85s ease;transition-delay:var(--wp-delay,0ms)}
+.wp-motion-ready .wp-film-reveal.wp-film-visible{opacity:1;transform:none;filter:none}
+.wp-film-card{transform:translateZ(0);transition:transform .65s cubic-bezier(.2,.7,.15,1),border-color .4s ease,box-shadow .5s ease}
+@media(hover:hover) and (pointer:fine){.wp-film-card:hover{transform:translate3d(0,-7px,0) scale(1.008);border-color:rgba(227,154,98,.35);box-shadow:0 24px 70px rgba(0,0,0,.28),0 0 30px rgba(227,154,98,.075)}}
+.header.is-scrolled,.top.wp-film-scrolled{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 14px 44px rgba(0,0,0,.25)}
+.wp-film-cta{transition:transform .35s ease,box-shadow .35s ease}
+@media(hover:hover) and (pointer:fine){.wp-film-cta:hover{transform:translateY(-3px);box-shadow:0 0 30px rgba(227,154,98,.2),0 16px 45px rgba(0,0,0,.3)}}
+.wp-film-scene .eyebrow{letter-spacing:.2em}
+.wp-film-scene h1,.wp-film-scene h2{text-wrap:balance}
+@media(max-width:767px){
+ .wp-film-frame{inset:5px;border-radius:12px;opacity:.45}
+ #wp-film-chapter{right:10px;bottom:10px;font-size:8px;padding:8px 10px}
+ .wp-film-scene:after{font-size:clamp(34px,12vw,70px);top:20px;right:5vw}
+ .wp-film-scene:before,.wp-film-scene:after{transform:none}
+ .wp-motion-ready .wp-film-reveal{transform:translate3d(0,16px,0);filter:blur(3px);transition-duration:.62s}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .wp-film-grain,.wp-film-frame,#wp-film-chapter,#wp-film-progress{display:none!important}
+ .wp-film-scene:before,.wp-film-scene:after{transform:none!important}
+ .wp-motion-ready .wp-film-reveal,.wp-motion-ready .wp-film-reveal.wp-film-visible{opacity:1;transform:none;filter:none;transition:none}
+ .wp-film-card,.wp-film-cta{transition:none!important}
+}
