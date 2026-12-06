@@ -25,8 +25,13 @@
  if('IntersectionObserver'in window){
   const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('wp-film-visible');io.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
   reveals.forEach(el=>io.observe(el));
+ }else{
+  // Older browser fallback: never leave content hidden when IO is unavailable.
+  reveals.forEach(el=>el.classList.add('wp-film-visible'));
  }
  const header=document.querySelector('.header,.top');
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
  let active=-1,raf=0;
  const update=()=>{
   raf=0;
@@ -38,7 +43,7 @@
   scenes.forEach((el,i)=>{
    const r=el.getBoundingClientRect();
    const local=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));
-   el.style.setProperty('--wp-scene-progress',local.toFixed(3));el.style.setProperty('--wp-parallax-y',((.5-local)*-20)+'px');el.style.setProperty('--wp-title-parallax-y',((.5-local)*-28)+'px');
+   if(!touch){el.style.setProperty('--wp-scene-progress',local.toFixed(3));el.style.setProperty('--wp-parallax-y',((.5-local)*-20)+'px');el.style.setProperty('--wp-title-parallax-y',((.5-local)*-28)+'px')}
    const d=Math.abs(r.top+Math.min(r.height,innerHeight)*.42-innerHeight*.5);
    if(r.bottom>innerHeight*.15&&r.top<innerHeight*.85&&d<distance){distance=d;nearest=i}
   });
@@ -50,7 +55,6 @@
  };
  const request=()=>{if(!raf)raf=requestAnimationFrame(update)};
  addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request();
- const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
  if(fine){
   document.querySelectorAll('.card,.panel,.preview-panel,.btn,.primary,.band .btn').forEach(el=>{
    el.classList.add(el.matches('.btn,.primary,.band .btn')?'wp-film-cta':'wp-film-card');
