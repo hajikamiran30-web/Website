@@ -1,0 +1,58 @@
+/* WebsitePilot — scroll-led chapter direction and reveal system */
+(()=> {
+ const root=document.documentElement;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const home=!!document.querySelector('.earth-intro')||!!document.querySelector('.cinema-tour');
+ const candidates=home
+  ?['.hero','.immersive-showcase','.cinema-tour','#leistungen','#ablauf','#preise','.band','#kontakt','.footer']
+  :['.intro','.notice','.workspace .panel','.workspace .preview-panel','.section','.contact','.footer'];
+ const scenes=[...new Set(candidates.flatMap(sel=>[...document.querySelectorAll(sel)]))].filter(el=>!el.closest('iframe'));
+ scenes.forEach((el,i)=>{el.classList.add('wp-film-scene');el.dataset.filmIndex=String(i);el.dataset.filmWord=el.dataset.filmWord||(['THE OPENING','WORLDS','CRAFT','THE PROCESS','DETAILS','NEXT CHAPTER','THE ENDING'][i%7]);el.dataset.filmTitle=el.dataset.filmTitle||el.dataset.filmWord});
+ const revealSelector=home
+  ?'.hero .hero-copy,.hero .visual,.immersive-showcase .wrap,.cinema-tour .cinema-sticky,#leistungen .heading,#leistungen .card,#ablauf .heading,#ablauf .steps article,#preise h2,#preise .test-note,.band .wrap,#kontakt h2,#kontakt .test-note,.footer .wrap'
+  :['.intro h1','.intro p','.notice','.workspace .panel h2','.workspace .ai-card','.workspace .preview-panel','.section h2','.contact h2','.footer .wrap'].join(',');
+ const reveals=[...document.querySelectorAll(revealSelector)];
+ reveals.forEach((el,i)=>{el.classList.add('wp-film-reveal');el.style.setProperty('--wp-delay',(i%4)*85+'ms')});
+ const grain=document.createElement('div');grain.className='wp-film-grain';grain.setAttribute('aria-hidden','true');
+ const frame=document.createElement('div');frame.className='wp-film-frame';frame.setAttribute('aria-hidden','true');
+ const progress=document.createElement('div');progress.id='wp-film-progress';progress.innerHTML='<span></span>';progress.setAttribute('aria-hidden','true');
+ const label=document.createElement('div');label.id='wp-film-chapter';label.setAttribute('aria-hidden','true');
+ document.body.append(grain,frame,progress,label);
+ const bar=progress.firstElementChild;
+ if(reduce){reveals.forEach(el=>el.classList.add('wp-film-visible'));return}
+ root.classList.add('wp-motion-ready');
+ if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('wp-film-visible');io.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+  reveals.forEach(el=>io.observe(el));
+ }
+ const header=document.querySelector('.header,.top');
+ let active=-1,raf=0;
+ const update=()=>{
+  raf=0;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const p=max>0?Math.max(0,Math.min(1,scrollY/max)):0;
+  bar.style.width=(p*100)+'%';
+  header?.classList.toggle(header.classList.contains('top')?'wp-film-scrolled':'is-scrolled',scrollY>45);
+  let nearest=0,distance=Infinity;
+  scenes.forEach((el,i)=>{
+   const r=el.getBoundingClientRect();
+   const local=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));
+   el.style.setProperty('--wp-scene-progress',local.toFixed(3));
+   const d=Math.abs(r.top+Math.min(r.height,innerHeight)*.42-innerHeight*.5);
+   if(r.bottom>innerHeight*.15&&r.top<innerHeight*.85&&d<distance){distance=d;nearest=i}
+  });
+  if(nearest!==active&&scenes[nearest]){
+   active=nearest;const scene=scenes[nearest];
+   label.innerHTML='<b>'+String(nearest+1).padStart(2,'0')+'</b>'+(scene.dataset.filmTitle||'CHAPTER');
+   label.classList.add('is-visible');
+  }
+ };
+ const request=()=>{if(!raf)raf=requestAnimationFrame(update)};
+ addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request();
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(fine){
+  document.querySelectorAll('.card,.panel,.preview-panel,.btn,.primary,.band .btn').forEach(el=>{
+   el.classList.add(el.matches('.btn,.primary,.band .btn')?'wp-film-cta':'wp-film-card');
+  });
+ }
+})();
