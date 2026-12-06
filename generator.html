@@ -152,6 +152,7 @@ const blue=document.documentElement.dataset.theme==="blue";const palettes={moder
 const p=palettes[d.style],items=(d.services.length?d.services:["Persönliche Beratung","Qualität und Sorgfalt","Zuverlässiger Service"]).slice(0,4);
 const name=escapeHTML(d.business),city=d.city? " · "+escapeHTML(d.city):"",tag=d.tagline?escapeHTML(d.tagline):cfg.sub;
 const sceneDetails={
+handwerk:'',
 restaurant:'<div class="industry-details restaurant-details" aria-hidden="true"><i class="dining-table"></i><i class="dish"></i><i class="steam"></i><i class="pendant"></i></div>',
 beauty:'<div class="industry-details beauty-details" aria-hidden="true"><i class="mirror"></i><i class="salon-chair"></i><i class="beauty-orbit"></i></div>',
 beratung:'<div class="industry-details consulting-details" aria-hidden="true"><i class="glass-panel"></i><i class="data-column one"></i><i class="data-column two"></i><i class="data-column three"></i><i class="consulting-line"></i></div>',
