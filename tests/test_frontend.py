@@ -85,7 +85,8 @@ def test_generated_preview_contains_cinematic_effects_and_desktop_layout():
     assert "@media(min-width:1200px)" in template_style
     assert "@media(max-width:900px)" in template_style
     assert "@media(max-width:620px)" in template_style
-    assert "hero-architecture" in page.split("<script>", 1)[0]
+    template_markup = page.split("return `<!doctype html>", 1)[1].split("</style></head>", 1)[1]
+    assert "hero-architecture" in template_markup
 
 
 def test_landing_page_uses_full_dark_theme_on_desktop_and_mobile():
