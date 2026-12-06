@@ -303,11 +303,11 @@ return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="v
 .build-machine{position:absolute;left:5%;bottom:27%;width:25%;height:35%;opacity:.9}
 .build-machine:before{content:"";position:absolute;left:10%;bottom:0;width:58%;height:25%;border:5px solid #17191c;border-radius:50%;box-shadow:inset 0 0 0 4px #d5a44d}
 .build-machine:after{content:"";position:absolute;left:30%;bottom:20%;width:10%;height:70%;background:#d9a64c;transform:rotate(22deg);transform-origin:bottom}
-.build-phase{position:absolute;inset:0;opacity:0;animation:buildPhase 20s ease-in-out infinite}
-.build-phase:nth-of-type(4){animation-delay:0s}
-.build-phase:nth-of-type(5){animation-delay:5s}
-.build-phase:nth-of-type(6){animation-delay:10s}
-.build-phase:nth-of-type(7){animation-delay:15s}
+.build-phase{position:absolute;inset:0;opacity:0;animation-duration:20s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.build-phase:nth-of-type(4){animation-name:buildPhase1}
+.build-phase:nth-of-type(5){animation-name:buildPhase2}
+.build-phase:nth-of-type(6){animation-name:buildPhase3}
+.build-phase:nth-of-type(7){animation-name:buildPhase4}
 .build-slab{position:absolute;left:29%;bottom:28%;width:47%;height:9%;background:linear-gradient(180deg,#c8c3b9,#77736d);border:2px solid #e3d8c6;box-shadow:0 8px 18px #0008}
 .build-rebar{position:absolute;left:34%;bottom:36%;width:37%;height:22%;border:2px solid #b66f4c;background:repeating-linear-gradient(90deg,transparent 0 9%,#b66f4c 9.5% 10.5%),repeating-linear-gradient(0deg,transparent 0 18%,#b66f4c 18.5% 20%)}
 .build-wall{position:absolute;bottom:37%;height:31%;width:12%;background:linear-gradient(90deg,#9b8d7a,#e0d1b9 48%,#877867);border:2px solid #d6c6ad}
@@ -324,7 +324,10 @@ return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="v
 .build-progress{position:absolute;left:6%;right:6%;bottom:7%;height:3px;background:#ffffff55;z-index:8;overflow:hidden}
 .build-progress i{display:block;width:0;height:100%;background:#ffd18a;box-shadow:0 0 12px #ffd18a;animation:buildProgress 20s linear infinite}
 .build-step-label{position:absolute;right:6%;bottom:10%;font:700 9px Arial;color:#fff;z-index:8;letter-spacing:1px;text-shadow:0 2px 8px #000}
-@keyframes buildPhase{0%,4%{opacity:0;transform:translateY(12px) scale(.98)}9%,22%{opacity:1;transform:none}27%,100%{opacity:0;transform:translateY(-7px) scale(1.015)}}
+@keyframes buildPhase1{0%,20%{opacity:1;transform:none}24%,100%{opacity:0;transform:translateY(-7px) scale(1.015)}}
+@keyframes buildPhase2{0%,24%{opacity:0;transform:translateY(12px) scale(.98)}28%,44%{opacity:1;transform:none}48%,100%{opacity:0;transform:translateY(-7px) scale(1.015)}}
+@keyframes buildPhase3{0%,48%{opacity:0;transform:translateY(12px) scale(.98)}52%,68%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateY(-7px) scale(1.015)}}
+@keyframes buildPhase4{0%,72%{opacity:0;transform:translateY(12px) scale(.98)}76%,96%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-7px) scale(1.015)}}
 @keyframes buildProgress{to{width:100%}}
 @keyframes craftRise{to{transform:translateY(-8px) scale(1.025);filter:brightness(1.15)}}
 @keyframes foodSteam{50%{background-position:8px -12px,0 0;opacity:.85}}
@@ -340,7 +343,7 @@ return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="v
 @keyframes eventLights{50%{background-position:35px 0,-25px 0}}
 @keyframes fieldDrift{to{background-position:0 64px,64px 0}}
 @media(max-width:620px){.build-machine{transform:scale(.7);transform-origin:left bottom}.build-caption{font-size:8px}.build-progress{bottom:6%}.build-step-label{font-size:8px}}
-@media(prefers-reduced-motion:reduce){.scene-handwerk .scene-building,.scene-restaurant:before,.scene-beauty:before,.scene-beratung .scene-building,.scene-immobilien .scene-house,.scene-fitness .scene-building,.scene-auto .scene-building,.scene-handel .scene-building,.scene-medizin .scene-building,.scene-bildung .scene-building,.scene-hotel .scene-building,.scene-event:before,.scene-landwirtschaft .scene-floor,.scene-general .scene-building,.build-phase,.build-progress i{animation:none!important}.build-phase:nth-of-type(4){opacity:1}}
+@media(prefers-reduced-motion:reduce){.scene-handwerk .scene-building,.scene-restaurant:before,.scene-beauty:before,.scene-beratung .scene-building,.scene-immobilien .scene-house,.scene-fitness .scene-building,.scene-auto .scene-building,.scene-handel .scene-building,.scene-medizin .scene-building,.scene-bildung .scene-building,.scene-hotel .scene-building,.scene-event:before,.scene-landwirtschaft .scene-floor,.scene-general .scene-building,.build-phase,.build-progress i{animation:none!important}.build-phase{animation:none!important;opacity:0!important}.build-phase:nth-of-type(7){opacity:1!important}.build-progress i{animation:none!important;width:100%}}
 
 /* Distinct composition per business category */
 body.industry-restaurant .hero{text-align:center;background:radial-gradient(ellipse at 50% 30%,#a65a2d55,transparent 55%),linear-gradient(145deg,#21130e,#09090b)}
@@ -362,7 +365,7 @@ body.industry-event .hero{background:radial-gradient(ellipse at 75% 20%,#9a4f9a4
 body.industry-landwirtschaft .hero{background:linear-gradient(135deg,#152216,#34472d 52%,#09090b)}
 body.industry-beratung .hero{background:linear-gradient(135deg,#111c29,#293e52 52%,#09090b)}
 body.industry-general .hero{background:linear-gradient(135deg,#17171d,#303039 52%,#09090b)}
-@media(prefers-reduced-motion:reduce){.build-phase:nth-of-type(4){opacity:1}}
+@media(prefers-reduced-motion:reduce){.build-phase{animation:none!important;opacity:0!important}.build-phase:nth-of-type(7){opacity:1!important}.build-progress i{animation:none!important;width:100%}}
 </style></head><body class="industry-${d.industry}"><div class="demo">UNVERBINDLICHE WEBSITE-VORSCHAU · NICHT VERÖFFENTLICHT</div><header class="nav"><div>${name}<span>.</span></div><small>${cfg.label}${city}</small></header><main><section class="hero"><div class="hero-architecture" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div><div class="orb"></div><div class="pill">${cfg.label}</div><h1>${cfg.headline}</h1><p>${tag}</p><span class="cta">Unverbindliche Vorschau</span></section><section class="section"><h2>Ein erster Blick in deine Welt</h2><p>Ein visueller Entwurf, der sich an deiner Branche orientiert.</p><div class="scene scene-${d.industry}" role="img" aria-label="Stilisierte Branchen-Szene für ${escapeHTML(cfg.label)}"><div class="scene-label">DEIN BUSINESS<b>${escapeHTML(cfg.label)}</b></div><div class="scene-skyline" aria-hidden="true"><i class="scene-tower"></i><i class="scene-tower"></i><i class="scene-tower"></i><i class="scene-tower"></i></div><div class="scene-eye" aria-hidden="true"></div><div class="scene-building"></div><div class="scene-house" aria-hidden="true"></div><div class="scene-scan" aria-hidden="true"></div>${d.industry==="handwerk"?'<div class="build-sequence" role="img" aria-label="Animierte Baugeschichte: Fundament, Rohbau, Dach und fertiges Haus"><div class="build-sky"><i class="build-sun"></i></div><div class="build-ground"></div><div class="build-machine"></div><div class="build-phase"><div class="build-slab"></div><div class="build-rebar"></div></div><div class="build-phase"><div class="build-slab"></div><div class="build-wall left"></div><div class="build-wall right"></div><div class="build-wall back"></div><div class="build-window"></div></div><div class="build-phase"><div class="build-slab"></div><div class="build-wall left"></div><div class="build-wall right"></div><div class="build-wall back"></div><div class="build-window"></div><div class="build-roof"></div></div><div class="build-phase"><div class="build-garden"></div><div class="build-facade"></div><div class="build-door"></div><div class="build-tree"></div></div><div class="build-caption">BAUPROJEKT / IN 4 PHASEN<strong>Vom Fundament zum Zuhause</strong></div><div class="build-step-label">FUNDAMENT · ROHBAU · DACH · FERTIG</div><div class="build-progress"><i></i></div></div>':''}<div class="scene-floor"></div></div></section><section class="section"><h2>Willkommen bei ${name}</h2><p>Ein erster Eindruck davon, wie dein Unternehmen online auftreten könnte.</p><div class="cards">${items.map(x=>'<div class="card">'+escapeHTML(x)+'</div>').join("")}</div></section><section class="contact"><strong>Wir freuen uns auf dich.</strong><br>Dies ist nur ein Designentwurf. Kontaktdaten und Funktionen werden erst nach Abstimmung ergänzt.</section></main><footer class="footer">${name} · Entwurf zur Ansicht · ${new Date().getFullYear()}</footer>
 <script>
 (function(){
