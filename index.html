@@ -687,6 +687,22 @@ html.cinematic-intro-active .earth-clouds{z-index:5;inset:-25%;animation:cinemat
 
 <link rel="stylesheet" href="film-motion.css">
 
+<style id="cinematic-viewport-finish">
+/* Keep every sticky film scene inside the real visible viewport, including compact Safari windows. */
+.cinema-sticky{min-height:min(620px,100svh)}
+@media(max-width:700px){
+ .cinema-sticky{height:100svh;min-height:min(560px,100svh);max-height:none;padding-bottom:env(safe-area-inset-bottom)}
+ .cinematic-skip{bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px))}
+ .cinema-credit{bottom:max(6%,calc(env(safe-area-inset-bottom) + 12px))}
+}
+@media(max-width:700px) and (orientation:landscape){
+ .cinema-sticky{min-height:100svh}
+ .cinema-copy{bottom:12%;max-width:76%}
+ .cinema-copy h3{font-size:clamp(34px,7vw,52px);margin:9px 0}
+ .cinema-copy p{font-size:11px;line-height:1.45;max-width:430px}
+ .cinema-credit{font-size:7px}
+}
+</style>
 </head>
 <body>
 <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('cinematic-intro-active')}</script>
