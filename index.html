@@ -615,6 +615,47 @@ html.cinematic-intro-active .earth-clouds{z-index:5;inset:-25%;animation:cinemat
 @media(prefers-reduced-motion:reduce){
   .cinema-scene.is-active .cinema-photo,.cinema-scene.is-active .cinema-copy small,.cinema-scene.is-active .cinema-copy p,.hero .visual{animation:none!important}
 }
+
+/* WEBSITEPILOT CINEMATIC CHAPTERS v1 */
+@media(prefers-reduced-motion:no-preference){
+  .reveal-ready main>.section.reveal,
+  .reveal-ready main>.dark.section.reveal{
+    opacity:0;transform:translate3d(0,54px,0) scale(.985);
+    transition:opacity .9s ease,transform 1.15s cubic-bezier(.16,.72,.2,1);
+  }
+  .reveal-ready main>.section.reveal.is-visible,
+  .reveal-ready main>.dark.section.reveal.is-visible{
+    opacity:1;transform:translate3d(0,0,0) scale(1)
+  }
+  .grid .card.reveal{opacity:0;transform:translate3d(0,46px,0) rotateX(7deg) scale(.97);transform-origin:center bottom;transition:opacity .8s ease,transform 1s cubic-bezier(.16,.72,.2,1),box-shadow .5s}
+  .grid .card.reveal.is-visible{opacity:1;transform:translate3d(0,0,0) rotateX(0) scale(1)}
+  .grid .card:nth-child(2){transition-delay:.12s}.grid .card:nth-child(3){transition-delay:.24s}
+  .steps article.reveal{opacity:0;transform:translate3d(-32px,0,0);transition:opacity .75s ease,transform .9s cubic-bezier(.16,.72,.2,1)}
+  .steps article.reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+  .steps article:nth-child(2){transition-delay:.14s}.steps article:nth-child(3){transition-delay:.28s}
+  .test-note.reveal{opacity:0;transform:translate3d(0,30px,0) scale(.985);transition:opacity .8s ease,transform 1s cubic-bezier(.16,.72,.2,1)}
+  .test-note.reveal.is-visible{opacity:1;transform:none}
+  .band.reveal .wrap{opacity:0;transform:translate3d(0,28px,0) scale(.98);transition:opacity .8s ease,transform 1s cubic-bezier(.16,.72,.2,1)}
+  .band.reveal.is-visible .wrap{opacity:1;transform:none}
+  .section .heading h2{transition:letter-spacing .8s cubic-bezier(.16,.72,.2,1)}
+  .section.is-visible .heading h2{letter-spacing:-.035em}
+  .trust.reveal span{display:inline-block;transition:opacity .7s ease,transform .8s cubic-bezier(.16,.72,.2,1)}
+  .trust.reveal span:nth-child(odd){transform:translateY(12px)}
+  .trust.reveal span:nth-child(even){transform:translateY(-12px)}
+  .trust.reveal.is-visible span{transform:translateY(0)}
+  .trust.reveal span:nth-child(2){transition-delay:.08s}.trust.reveal span:nth-child(3){transition-delay:.16s}.trust.reveal span:nth-child(4){transition-delay:.24s}.trust.reveal span:nth-child(5){transition-delay:.32s}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .reveal-ready main>.section.reveal,.reveal-ready main>.dark.section.reveal{transform:translate3d(0,28px,0)}
+  .grid .card.reveal{transform:translate3d(0,24px,0) scale(.985)}
+  .steps article.reveal{transform:translate3d(0,18px,0)}
+  .grid .card:nth-child(2),.grid .card:nth-child(3),.steps article:nth-child(2),.steps article:nth-child(3){transition-delay:.06s}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal-ready main>.section.reveal,.reveal-ready main>.dark.section.reveal,
+  .grid .card.reveal,.steps article.reveal,.test-note.reveal,.band.reveal .wrap,
+  .trust.reveal span{opacity:1!important;transform:none!important;transition:none!important}
+}
 </style>
 
 
