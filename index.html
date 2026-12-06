@@ -579,18 +579,7 @@ html.cinematic-intro-active .earth-clouds{z-index:5;inset:-25%;animation:cinemat
  html.cinematic-intro-active,html.cinematic-intro-active body{overflow:auto!important}
 }
 </style>
-<script id="cinematic-intro-controller">
-(()=>{const intro=document.querySelector('#earth-intro');if(!intro||!document.documentElement.classList.contains('cinematic-intro-active'))return;
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){intro.remove();document.documentElement.classList.remove('cinematic-intro-active');return}
- let finished=false;let fallback=0;const finish=()=>{if(finished)return;finished=true;clearTimeout(fallback);intro.classList.add('is-exiting');document.documentElement.classList.remove('cinematic-intro-active');setTimeout(()=>intro.remove(),720)};
- intro.querySelectorAll('.cinematic-shot img').forEach(img=>{const mark=()=>img.closest('.cinematic-shot')?.classList.add('is-loaded');img.addEventListener('load',mark,{once:true});if(img.complete&&img.naturalWidth)mark();if(img.decode)img.decode().then(mark).catch(()=>{})});
- intro.querySelector('.cinematic-skip')?.addEventListener('click',finish);
- intro.querySelector('.earth-enter')?.addEventListener('click',event=>{event.preventDefault();finish()});
- const key=e=>{if(e.key==='Escape'){finish();removeEventListener('keydown',key)}};addEventListener('keydown',key);
- intro.addEventListener('animationend',event=>{if(event.target===intro&&event.animationName==='cinematic-intro-out')finish()},{once:true});
- fallback=setTimeout(finish,9800);
-})();
-</script>
+
 
 </head>
 <body>
@@ -753,6 +742,18 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
  if(!reduce&&'IntersectionObserver'in window){const targets=document.querySelectorAll('.section .heading,.section>.eyebrow,.section .card,.steps article,.band .wrap,.test-note');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lux-visible');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});targets.forEach(el=>{el.classList.add('lux-reveal');io.observe(el)})}
  if(!reduce&&fine){document.querySelectorAll('.hero .btn,.navbtn').forEach(btn=>{btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;btn.style.transform='translate3d('+x*5+'px,'+y*4+'px,0)' });btn.addEventListener('pointerleave',()=>btn.style.removeProperty('transform'))})}
+})();
+</script>
+<script id="cinematic-intro-controller">
+(()=>{const intro=document.querySelector('#earth-intro');if(!intro||!document.documentElement.classList.contains('cinematic-intro-active'))return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){intro.remove();document.documentElement.classList.remove('cinematic-intro-active');return}
+ let finished=false;let fallback=0;const finish=()=>{if(finished)return;finished=true;clearTimeout(fallback);intro.classList.add('is-exiting');document.documentElement.classList.remove('cinematic-intro-active');setTimeout(()=>intro.remove(),720)};
+ intro.querySelectorAll('.cinematic-shot img').forEach(img=>{const mark=()=>img.closest('.cinematic-shot')?.classList.add('is-loaded');img.addEventListener('load',mark,{once:true});if(img.complete&&img.naturalWidth)mark();if(img.decode)img.decode().then(mark).catch(()=>{})});
+ intro.querySelector('.cinematic-skip')?.addEventListener('click',finish);
+ intro.querySelector('.earth-enter')?.addEventListener('click',event=>{event.preventDefault();finish()});
+ const key=e=>{if(e.key==='Escape'){finish();removeEventListener('keydown',key)}};addEventListener('keydown',key);
+ intro.addEventListener('animationend',event=>{if(event.target===intro&&event.animationName==='cinematic-intro-out')finish()},{once:true});
+ fallback=setTimeout(finish,9800);
 })();
 </script>
 </body></html>
