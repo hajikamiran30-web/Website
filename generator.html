@@ -81,7 +81,7 @@ $("aiAssist").addEventListener("click",()=>{const v=suggestions[$("industry").va
 ["business","industry","city","tagline","services","style"].forEach(id=>$(id).addEventListener("input",render));
 function mode(m){const isMobile=m==="mobile";$("previewWrap").classList.toggle("mobile",isMobile);$("desktop").setAttribute("aria-pressed",String(!isMobile));$("mobile").setAttribute("aria-pressed",String(isMobile));}
 $("desktop").addEventListener("click",()=>mode("desktop"));$("mobile").addEventListener("click",()=>mode("mobile"));
-$("download").addEventListener("click",()=>{const blob=new Blob([build(data())],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="website-vorschau.html";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);});
+$("download").addEventListener("click",()=>{const blob=new Blob([build(data())],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="website-vorschau.html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);});
 $("reset").addEventListener("click",()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);mode("desktop");render();});
 render();
 })();
