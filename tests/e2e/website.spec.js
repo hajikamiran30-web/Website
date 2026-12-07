@@ -110,6 +110,31 @@ test.describe('Website generator', () => {
     await expect.poll(async () => preview.evaluate(el => el.srcdoc.includes('Test Architektur GmbH'))).toBe(true);
   });
 
+
+  test('generated website navigation points to real sections', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./generator.html');
+    const preview = page.locator('#preview');
+    await expect.poll(async () => preview.evaluate(el => el.srcdoc.length)).toBeGreaterThan(1000);
+    const missingTargets = await preview.evaluate(frame => {
+      const doc = frame.contentDocument;
+      return [...doc.querySelectorAll('nav a[href^="#"]')]
+        .map(link => link.getAttribute('href'))
+        .filter(href => href && !doc.getElementById(href.slice(1)));
+    });
+    expect(missingTargets, 'generated navigation should never point to missing sections').toEqual([]);
+  });
+
+  test('generated website escapes untrusted business names', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./generator.html');
+    const payload = '<img src=x onerror=alert(1)>';
+    await page.locator('#business').fill(payload);
+    const frame = page.frameLocator('#preview');
+    await expect(frame.locator('body')).toContainText(payload);
+    await expect(frame.locator('img[src="x"]')).toHaveCount(0);
+  });
+
   test('switches preview viewport and keeps accessible button state', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./generator.html');
