@@ -825,6 +825,11 @@ html,body{overflow-x:clip}
 .skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid #9bcaff;outline-offset:3px}
 main#top:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
+.header,.header.is-scrolled{position:sticky!important;top:0!important;left:auto;right:auto}
+.header.is-scrolled{height:68px}
+.header .brand b{color:var(--site-accent,#ff334f)!important}
+.wp-hero-cta{background:var(--site-accent,#ff334f)!important}
+.wp-hero-cta:hover{background:color-mix(in srgb,var(--site-accent,#ff334f) 82%,white)!important}
 </style>
 </head>
 <body>
@@ -925,8 +930,8 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
  const apply=theme=>{
    root.dataset.theme=theme;
    const blue=theme==='blue';
-   button.innerHTML=(blue?'🔵 Blau-Schwarz':'🟠 Amber-Platin')+' <span aria-hidden="true">↔</span>';
-   button.setAttribute('aria-label','Farbschema wechseln. Aktuell: '+(blue?'Blau-Schwarz':'Amber-Platin'));
+   button.innerHTML=(blue?'🔵 Blau-Schwarz':'🔴 Rot-Schwarz')+' <span aria-hidden="true">↔</span>';
+   button.setAttribute('aria-label','Farbschema wechseln. Aktuell: '+(blue?'Blau-Schwarz':'Rot-Schwarz'));
    button.setAttribute('aria-pressed',String(blue));
    document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',blue?'#101b2d':'#09090b'));
    document.dispatchEvent(new CustomEvent('websitepilot-theme-change',{detail:{theme}}));
@@ -994,11 +999,12 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
  let ticking=false;
  const updateHeader=()=>{
    ticking=false;
-   const bannerHeight=testBanner?.getBoundingClientRect().height||0;
-   const threshold=Math.max(48,bannerHeight);
-   header?.classList.toggle('is-scrolled',window.scrollY>threshold);
+   const bannerBottom=testBanner?.getBoundingClientRect().bottom??0;
+   header?.classList.toggle('is-scrolled',bannerBottom<=0);
  };
- addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updateHeader)}},{passive:true});
+ const scheduleHeaderUpdate=()=>{if(!ticking){ticking=true;requestAnimationFrame(updateHeader)}};
+ addEventListener('scroll',scheduleHeaderUpdate,{passive:true});
+ addEventListener('resize',scheduleHeaderUpdate,{passive:true});
  updateHeader();
  if(!reduce&&'IntersectionObserver'in window&&sections.length){
    const observer=new IntersectionObserver(entries=>{

@@ -55,24 +55,30 @@ test.describe('WebsitePilot homepage', () => {
     expect(unnamedButtons, 'every button should have an accessible name').toBe(0);
   });
 
-  test('sticky header never covers the multi-line preview banner on small screens', async ({ page }) => {
+  test('sticky header stays below the preview banner until it has fully left the viewport', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 844 });
     await page.goto('./');
-    const bannerHeight = await page.locator('.test-banner').evaluate(el => el.getBoundingClientRect().height);
-    await page.evaluate(height => window.scrollTo(0, Math.min(48, Math.max(0, height - 1))), bannerHeight);
+    const banner = page.locator('.test-banner');
+    const bannerHeight = await banner.evaluate(el => el.getBoundingClientRect().height);
+    await page.evaluate(height => window.scrollTo(0, Math.max(0, height / 2)), bannerHeight);
+    await page.waitForFunction(() => document.querySelector('.test-banner').getBoundingClientRect().bottom > 0);
     const beforeBannerClears = await page.evaluate(() => {
-      const banner = document.querySelector('.test-banner').getBoundingClientRect();
+      const bannerRect = document.querySelector('.test-banner').getBoundingClientRect();
       const header = document.querySelector('.header');
       return {
-        fixed: getComputedStyle(header).position === 'fixed',
+        position: getComputedStyle(header).position,
         headerTop: header.getBoundingClientRect().top,
-        bannerBottom: banner.bottom
+        bannerBottom: bannerRect.bottom
       };
     });
-    expect(beforeBannerClears.fixed).toBe(false);
+    expect(beforeBannerClears.position).toBe('sticky');
     expect(beforeBannerClears.headerTop + 1).toBeGreaterThanOrEqual(beforeBannerClears.bannerBottom);
     await page.evaluate(height => window.scrollTo(0, height + 2), bannerHeight);
-    await expect(page.locator('.header')).toHaveClass(/is-scrolled/);
+    await page.waitForFunction(() => {
+      const bannerBottom = document.querySelector('.test-banner').getBoundingClientRect().bottom;
+      return bannerBottom <= 0 && document.querySelector('.header').classList.contains('is-scrolled');
+    });
+    await expect(page.locator('.header')).toHaveCSS('position', 'sticky');
   });
 
   test('homepage remains usable across narrow, tablet and desktop widths', async ({ page }, testInfo) => {
@@ -127,19 +133,25 @@ test.describe('WebsitePilot homepage', () => {
     expect(errors, 'page should not throw uncaught JavaScript errors').toEqual([]);
   });
 
-  test('theme switch updates its accessible state and announces the displayed palette', async ({ page }) => {
+  test('theme switch updates its accessible state and changes the complete brand palette', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./');
     const toggle = page.locator('[data-theme-switch]');
+    const heroCta = page.locator('#hero-start');
+    const brandAccent = page.locator('.header .brand b');
     await expect(toggle).toBeVisible();
-    await expect(toggle).toContainText('Amber-Platin');
-    await expect(toggle).toHaveAttribute('aria-label', /Amber-Platin/);
+    await expect(toggle).toContainText('Rot-Schwarz');
+    await expect(toggle).toHaveAttribute('aria-label', /Rot-Schwarz/);
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(heroCta).toHaveCSS('background-color', 'rgb(255, 51, 79)');
+    await expect(brandAccent).toHaveCSS('color', 'rgb(255, 51, 79)');
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await expect(toggle).toContainText('Blau-Schwarz');
     await expect(toggle).toHaveAttribute('aria-label', /Blau-Schwarz/);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'blue');
+    await expect(heroCta).toHaveCSS('background-color', 'rgb(75, 131, 255)');
+    await expect(brandAccent).toHaveCSS('color', 'rgb(75, 131, 255)');
   });
 
   test('industry selection links to the matching generator template', async ({ page }) => {
@@ -176,6 +188,22 @@ test.describe('WebsitePilot homepage', () => {
     await page.screenshot({ path: testInfo.outputPath('generator-live-preview.png') });
   });
 
+
+  test('all fourteen industry templates generate a visible, populated preview', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./generator.html');
+    await page.locator('#business').fill('Musterbetrieb Deutschland');
+    const industry = page.locator('#industry');
+    const industryValues = await industry.locator('option').evaluateAll(options => options.map(option => option.value));
+    expect(industryValues).toHaveLength(14);
+    const previewHeading = page.frameLocator('#preview').locator('h1');
+    const previewBody = page.frameLocator('#preview').locator('body');
+    for (const value of industryValues) {
+      await industry.selectOption(value);
+      await expect(previewHeading, `missing generated heading for industry: ${value}`).toBeVisible();
+      await expect(previewBody).toContainText('Musterbetrieb Deutschland');
+    }
+  });
 
   test('generated website navigation points to real sections', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
