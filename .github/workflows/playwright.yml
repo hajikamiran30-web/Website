@@ -1,0 +1,45 @@
+name: WebsitePilot Playwright QA
+
+on:
+  push:
+    branches: [public-preview]
+  pull_request:
+    branches: [public-preview]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: websitepilot-playwright-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-tests:
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Run desktop and mobile browser tests
+        run: npm run test:e2e
+        env:
+          CI: true
+      - name: Upload Playwright report and failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: websitepilot-playwright-results
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
