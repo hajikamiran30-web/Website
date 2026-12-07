@@ -985,6 +985,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
 <script id="cinematic-navigation-outro">
 (()=> {
  const header=document.querySelector('.header');
+ const testBanner=document.querySelector('.test-banner');
  const nav=document.querySelector('#primary-nav');
  const links=[...(nav?.querySelectorAll('a[href^="#"]')||[])];
  const sections=links.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
@@ -993,7 +994,9 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
  let ticking=false;
  const updateHeader=()=>{
    ticking=false;
-   header?.classList.toggle('is-scrolled',window.scrollY>48);
+   const bannerHeight=testBanner?.getBoundingClientRect().height||0;
+   const threshold=Math.max(48,bannerHeight);
+   header?.classList.toggle('is-scrolled',window.scrollY>threshold);
  };
  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updateHeader)}},{passive:true});
  updateHeader();

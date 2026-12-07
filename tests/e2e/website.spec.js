@@ -55,6 +55,26 @@ test.describe('WebsitePilot homepage', () => {
     expect(unnamedButtons, 'every button should have an accessible name').toBe(0);
   });
 
+  test('sticky header never covers the multi-line preview banner on small screens', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto('./');
+    const bannerHeight = await page.locator('.test-banner').evaluate(el => el.getBoundingClientRect().height);
+    await page.evaluate(height => window.scrollTo(0, Math.min(48, Math.max(0, height - 1))), bannerHeight);
+    const beforeBannerClears = await page.evaluate(() => {
+      const banner = document.querySelector('.test-banner').getBoundingClientRect();
+      const header = document.querySelector('.header');
+      return {
+        fixed: getComputedStyle(header).position === 'fixed',
+        headerTop: header.getBoundingClientRect().top,
+        bannerBottom: banner.bottom
+      };
+    });
+    expect(beforeBannerClears.fixed).toBe(false);
+    expect(beforeBannerClears.headerTop + 1).toBeGreaterThanOrEqual(beforeBannerClears.bannerBottom);
+    await page.evaluate(height => window.scrollTo(0, height + 2), bannerHeight);
+    await expect(page.locator('.header')).toHaveClass(/is-scrolled/);
+  });
+
   test('homepage remains usable across narrow, tablet and desktop widths', async ({ page }, testInfo) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./');
@@ -128,7 +148,7 @@ test.describe('WebsitePilot homepage', () => {
     const industry = page.locator('#hero-industry');
     await expect(industry).toBeVisible();
     const homepageOptions = await industry.locator('option').evaluateAll(options => options.map(option => option.value));
-    const generatorHref = await page.locator('#primary-nav').getByRole('link', { name: /Website erstellen/i }).getAttribute('href');
+    const generatorHref = await page.locator('#primary-nav a[href="generator.html"]').first().getAttribute('href');
     await page.goto(generatorHref || './generator.html');
     const generatorOptions = await page.locator('#industry option').evaluateAll(options => options.map(option => option.value));
     expect(homepageOptions).toEqual(generatorOptions);
