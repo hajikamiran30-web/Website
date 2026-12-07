@@ -81,23 +81,33 @@ test.describe('WebsitePilot homepage', () => {
     await expect(page.locator('.header')).toHaveCSS('position', 'sticky');
   });
 
-  test('mobile hero selector and primary CTA fit in the first viewport', async ({ page }, testInfo) => {
+  test('mobile hero card, helper text and primary CTA fit in the first viewport', async ({ page }, testInfo) => {
     for (const width of [320, 390]) {
       await page.setViewportSize({ width, height: 844 });
       await page.goto('./');
+      const panel = page.locator('.wp-hero-card');
       const cta = page.locator('#hero-start');
-      const metrics = await cta.evaluate(element => {
-        const rect = element.getBoundingClientRect();
+      const helper = panel.locator('p');
+      const metrics = await page.evaluate(() => {
+        const panel = document.querySelector('.wp-hero-card').getBoundingClientRect();
+        const cta = document.querySelector('#hero-start').getBoundingClientRect();
+        const helper = document.querySelector('.wp-hero-card p').getBoundingClientRect();
         return {
-          top: rect.top,
-          bottom: rect.bottom,
-          height: rect.height,
+          panelTop: panel.top, panelBottom: panel.bottom,
+          ctaTop: cta.top, ctaBottom: cta.bottom,
+          helperTop: helper.top, helperBottom: helper.bottom,
           viewport: window.innerHeight
         };
       });
-      console.log(`mobile hero CTA at ${width}px: ${JSON.stringify(metrics)}`);
-      expect(metrics.top, `CTA starts outside viewport at ${width}px`).toBeGreaterThanOrEqual(0);
-      expect(metrics.bottom, `CTA is clipped below viewport at ${width}px`).toBeLessThanOrEqual(metrics.viewport - 8);
+      console.log(`mobile hero composition at ${width}px: ${JSON.stringify(metrics)}`);
+      expect(metrics.panelTop, `hero card starts outside viewport at ${width}px`).toBeGreaterThanOrEqual(0);
+      expect(metrics.panelBottom, `hero card is clipped at ${width}px`).toBeLessThanOrEqual(metrics.viewport - 8);
+      expect(metrics.ctaTop, `CTA starts outside viewport at ${width}px`).toBeGreaterThanOrEqual(0);
+      expect(metrics.ctaBottom, `CTA is clipped at ${width}px`).toBeLessThanOrEqual(metrics.viewport - 8);
+      expect(metrics.helperBottom, `helper copy is clipped at ${width}px`).toBeLessThanOrEqual(metrics.viewport - 8);
+      await expect(panel).toBeVisible();
+      await expect(cta).toBeVisible();
+      await expect(helper).toBeVisible();
       await page.screenshot({ path: testInfo.outputPath(`hero-cta-${width}px.png`) });
     }
   });
