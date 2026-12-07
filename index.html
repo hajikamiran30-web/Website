@@ -717,9 +717,9 @@ html.cinematic-intro-active .earth-clouds{z-index:5;inset:-25%;animation:cinemat
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="cinematic-chapters.css">
+<link rel="stylesheet" href="cinematic-scroll-film.css">
 </head>
 <body>
-<script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('cinematic-intro-active')}</script>
 
 <section class="earth-intro" id="earth-intro" role="dialog" aria-modal="true" aria-labelledby="cinematic-intro-title" tabindex="-1">
  <div class="earth-sticky">
@@ -764,8 +764,10 @@ html.cinematic-intro-active .earth-clouds{z-index:5;inset:-25%;animation:cinemat
    </div>
   </div>
   <div class="cinematic-shot cinematic-exterior" aria-hidden="true"><img src="https://images.unsplash.com/photo-1768069803726-be26937ec6d8?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1768069803726-be26937ec6d8?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1768069803726-be26937ec6d8?auto=format&fit=crop&w=2200&q=78 2200w" sizes="100vw" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="cinematic-shot cinematic-cloud-image" aria-hidden="true"><img src="https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=2200&q=80" alt="" loading="lazy" decoding="async"></div>
   <div class="cinematic-shot cinematic-interior" aria-hidden="true"><img src="https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=1200&q=70 1200w, https://images.unsplash.com/photo-1776362355123-ca966d36e29c?auto=format&fit=crop&w=2200&q=78 2200w" sizes="100vw" alt="" decoding="async"></div>
   <div class="cinematic-cloud-pass" aria-hidden="true"></div>
+  <div class="cinematic-city cinematic-shot" aria-hidden="true"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2200&q=82" alt="" loading="lazy" decoding="async"></div>
   <div class="cinematic-final" aria-live="polite"><span>WEBSITEPILOT · DIGITAL WORLDS</span><strong>Eine neue Perspektive.<br><em>Ein starker Auftritt.</em></strong><small>DESIGN · MOTION · DIGITALE ERLEBNISSE</small></div>
   <button class="cinematic-skip" type="button" aria-label="Filmisches Intro überspringen">Intro überspringen <span aria-hidden="true">↗</span></button>
   <div class="cinematic-progress" aria-hidden="true"><i></i></div>
@@ -912,25 +914,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
  if(!reduce&&fine){document.querySelectorAll('.hero .btn,.navbtn').forEach(btn=>{btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;btn.style.transform='translate3d('+x*5+'px,'+y*4+'px,0)' });btn.addEventListener('pointerleave',()=>btn.style.removeProperty('transform'))})}
 })();
 </script>
-<script id="cinematic-intro-controller">
-(()=>{const intro=document.querySelector('#earth-intro');if(!intro||!document.documentElement.classList.contains('cinematic-intro-active'))return;
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){intro.remove();document.documentElement.classList.remove('cinematic-intro-active');return}
- const siblings=[...document.body.children].filter(node=>node!==intro&&node.tagName!=='SCRIPT');
- const previousInert=siblings.map(node=>node.inert);siblings.forEach(node=>{node.inert=true});
- const focusables=()=>[...intro.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')];
- const skip=intro.querySelector('.cinematic-skip');skip?.focus({preventScroll:true});
- let finished=false;let fallback=0;
- const restorePage=()=>siblings.forEach((node,index)=>{node.inert=previousInert[index]});
- const finish=()=>{if(finished)return;finished=true;clearTimeout(fallback);removeEventListener('keydown',key);restorePage();intro.classList.add('is-exiting');document.documentElement.classList.remove('cinematic-intro-active');document.querySelector('.header .brand')?.focus({preventScroll:true});setTimeout(()=>intro.remove(),720)};
- intro.querySelectorAll('.cinematic-shot img').forEach(img=>{const mark=()=>img.closest('.cinematic-shot')?.classList.add('is-loaded');img.addEventListener('load',mark,{once:true});img.addEventListener('error',()=>img.closest('.cinematic-shot')?.classList.add('image-failed'),{once:true});if(img.complete&&img.naturalWidth)mark();if(img.decode)img.decode().then(mark).catch(()=>{})});
- intro.querySelector('.cinematic-skip')?.addEventListener('click',finish);
- intro.querySelector('.earth-enter')?.addEventListener('click',event=>{event.preventDefault();finish()});
- const key=e=>{if(e.key==='Escape'){finish();return}if(e.key==='Tab'){const items=focusables();if(!items.length){e.preventDefault();return}const first=items[0],last=items[items.length-1];if(e.shiftKey&&(document.activeElement===first||!intro.contains(document.activeElement))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||!intro.contains(document.activeElement))){e.preventDefault();first.focus()}}};
- addEventListener('keydown',key);
- intro.addEventListener('animationend',event=>{if(event.target===intro&&event.animationName==='cinematic-intro-out')finish()},{once:true});
- fallback=setTimeout(finish,9800);
-})();
-</script>
+<script id="cinematic-intro-controller">/* Replaced by scroll-driven film controller in cinematic-scroll-film.js. */</script>
 
 <script id="cinematic-navigation-outro">
 (()=> {
@@ -972,4 +956,5 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
 
 <script src="film-motion.js" defer></script>
 <script src="cinematic-chapters.js" defer></script>
+<script src="cinematic-scroll-film.js" defer></script>
 </body></html>
