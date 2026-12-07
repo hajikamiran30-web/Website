@@ -43,3 +43,30 @@ button:focus-visible,.button:focus-visible,a:focus-visible,input:focus-visible,s
 @media(prefers-reduced-motion:reduce){
  .preview-wrap iframe,.panel,.preview-panel{animation:none!important;transition:none!important}
 }
+
+/* Video-reference redesign: generator control room */
+.intro{position:relative;isolation:isolate;overflow:hidden;min-height:320px;padding:74px clamp(22px,5vw,62px) 42px;border:1px solid #ffffff35;border-radius:4px;background:linear-gradient(90deg,rgba(4,9,16,.88),rgba(4,9,16,.40) 72%),linear-gradient(0deg,rgba(4,9,16,.5),transparent 65%),url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85") center 48%/cover;margin-bottom:28px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 28px 80px #0006}
+.intro:after{content:"WEBSITEPILOT / DESIGN STUDIO";position:absolute;right:24px;top:24px;color:#ffffffc4;font-size:8px;letter-spacing:.22em}
+.intro .eyebrow{color:#c6def8}
+.intro h1{max-width:760px;font:500 clamp(42px,6.6vw,78px)/.93 "Cormorant Garamond",Georgia,serif;letter-spacing:-.04em;color:#fff;margin:16px 0}
+.intro p{max-width:640px;color:#e0e7ef;line-height:1.8}
+.notice{border-radius:3px;background:#1b2634;border-color:#ffffff30;color:#dce5ed;line-height:1.7}
+.workspace{align-items:start}
+.panel,.preview-panel{border-radius:4px;background:rgba(10,18,29,.82);border-color:#ffffff30;box-shadow:0 22px 75px #0007}
+.panel h2,.preview-panel h2{font-size:27px}
+.field input,.field select,.field textarea{border-radius:3px}
+.field select option{background:#0d1622;color:#fff}
+.preview-head{border-color:#ffffff24}
+.preview-wrap{background:radial-gradient(ellipse at 50% 0%,#28384a,#0b111a 72%);border:1px solid #ffffff20;border-radius:3px}
+.preview-wrap iframe{border-radius:3px;box-shadow:0 24px 75px #0008}
+.ai-card{border-radius:3px;background:linear-gradient(135deg,#16263a,#151b28);border-color:#ffffff28}
+.ai-card strong{color:#f4f3ef}
+.ai-card p{color:#bac7d5}
+.ai-card button{border-radius:3px;background:linear-gradient(100deg,#247dd4,#8a6c58)}
+.actions .primary{border-radius:3px;background:#1689ed;color:#fff;border-color:#1689ed}
+.actions .secondary,.controls button{border-radius:3px}
+@media(max-width:600px){
+ .intro{min-height:300px;padding:68px 19px 25px;border-radius:3px}
+ .intro:after{top:15px;right:15px;font-size:7px}
+ .intro h1{font-size:clamp(42px,12vw,58px)}
+}
