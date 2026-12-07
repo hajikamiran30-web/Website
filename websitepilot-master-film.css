@@ -1,0 +1,95 @@
+/* WebsitePilot — complete reference-led film system (all four video directions) */
+:root{--wp-night:#070a10;--wp-slate:#111b29;--wp-ice:#a9c5df;--wp-amber:#e39a62;--wp-ruby:#b9485c;--wp-platinum:#e8edf2;--wp-glass:rgba(10,16,24,.58);--wp-serif:"Cormorant Garamond",Georgia,serif;--wp-sans:"Plus Jakarta Sans",Inter,Arial,sans-serif;color-scheme:dark}
+html{background:var(--wp-night);scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:76px}
+body{background:var(--wp-night);color:#f5f4f1;font-family:var(--wp-sans);overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 75% 4%,#29394c 0,transparent 38%),linear-gradient(180deg,#0b111a,#070a10 68%,#05070b)}
+body:after{content:"";position:fixed;inset:9px;z-index:120;pointer-events:none;border:1px solid rgba(238,244,250,.18);border-radius:18px;box-shadow:inset 0 0 50px #ffffff08}
+.header{height:76px;padding-inline:clamp(20px,5vw,76px);background:linear-gradient(180deg,#080d15eF,#080d1599);border-bottom:1px solid #ffffff20;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:100}
+.brand{font:600 27px var(--wp-serif);letter-spacing:.02em;color:#fff}.brand b{color:var(--wp-amber)}
+.header nav{gap:clamp(10px,1.7vw,24px);color:#e2e8ef;font:500 10px var(--wp-sans);letter-spacing:.08em;text-transform:uppercase}
+.header nav a{opacity:.82;transition:opacity .3s,color .3s}.header nav a:hover,.header nav a[aria-current=location]{opacity:1;color:#ffbd94}
+.menu-toggle{background:#ffffff12;color:white;border:1px solid #ffffff30;border-radius:99px}
+.navbtn,.btn{border-radius:99px;background:linear-gradient(120deg,#f8f7f4,#dce4ec);color:#111820;border:1px solid #ffffff90;padding:14px 22px;box-shadow:0 12px 35px #0005;font:700 11px var(--wp-sans);letter-spacing:.025em;transition:transform .35s,box-shadow .35s,background .35s}
+.navbtn:hover,.btn:hover{background:var(--wp-amber);color:#111820;transform:translateY(-3px);box-shadow:0 16px 42px #e39a6244}
+.eyebrow{color:#efb18a;font:600 9px var(--wp-sans);letter-spacing:.24em;text-transform:uppercase}
+h1,h2,h3,.hero h1,.heading h2,.contact h2,.band h2,.cinema-copy h3{font-family:var(--wp-serif);font-weight:500;letter-spacing:-.035em}
+h2 span,.hero h1 span,.heading h2 span,.contact h2 span,.band h2 span{color:#f0ad82}
+.lead,.heading p,.contact p,.card p,.steps p{color:#c1cad5;line-height:1.85}
+main>.hero,main>.immersive-showcase,main>.cinema-tour,main>#leistungen,main>#ablauf,main>#preise,main>.band,main>#kontakt,.footer{scroll-snap-align:start;scroll-snap-stop:normal}
+.hero{position:relative;isolation:isolate;width:calc(100% - 24px);max-width:1600px;min-height:calc(100svh - 88px);margin:10px auto 30px;padding:0;border:1px solid #ffffff45;border-radius:24px;overflow:hidden;display:block;background:#111b29;box-shadow:0 34px 100px #0009}
+.hero:before{content:"";position:absolute;inset:11px;border:1px solid #ffffff40;border-radius:17px;z-index:2;pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050910c9 0%,#05091062 44%,#0509101a 76%),linear-gradient(0deg,#050910a8,transparent 56%);pointer-events:none}
+.hero>div:first-child{position:absolute;z-index:3;left:clamp(28px,6vw,92px);bottom:clamp(36px,7vh,82px);width:min(590px,52%);padding:0}
+.hero h1{font-size:clamp(58px,8vw,116px);line-height:.86;max-width:820px;margin:18px 0 22px;text-wrap:balance}
+.hero .lead{max-width:460px;font-size:clamp(13px,1.25vw,16px)}
+.hero .visual{position:absolute;inset:0;z-index:-2;height:auto;border:0;border-radius:0;background-image:url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2600&q=88");background-position:center 48%;background-size:cover}
+.hero .visual:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#07101c88,transparent 66%),linear-gradient(0deg,#07101c66,transparent 50%)}
+.hero .visual-scene,.hero .browser,.hero .tag{display:none}
+.hero .hero-glass{position:absolute;right:clamp(25px,6vw,88px);bottom:clamp(28px,6vh,72px);z-index:4;display:grid;grid-template-columns:repeat(2,minmax(125px,1fr));gap:9px;max-width:420px}
+.hero-glass>div,.glass-card,.test-note,.card,.pricecard{background:rgba(9,15,23,.54);border:1px solid #ffffff35;border-radius:16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 18px 55px #0005;color:#f5f4f1}
+.hero-glass>div{padding:14px 16px}.hero-glass small{display:block;color:#f0ad82;font-size:8px;letter-spacing:.18em;margin-bottom:8px}.hero-glass strong{font:600 19px var(--wp-serif)}.hero-glass span{display:block;color:#c7d0da;font-size:9px;margin-top:5px}
+.trust{background:#0b111ad9;border-block:1px solid #ffffff1b;padding:25px 0}.trust .wrap{color:#c2cbd5;font-size:9px;letter-spacing:.18em}
+.immersive-showcase{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 70% 50%,#263d55 0,transparent 45%),linear-gradient(130deg,#0b111a,#111d2b 56%,#070a10);border-block:1px solid #ffffff20}
+.immersive-showcase:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#060a11b8,transparent 70%),url("https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2200&q=82") center/cover;opacity:.24;transform:scale(1.04);transition:transform 1.4s}
+.immersive-showcase.wp-film-active:before{transform:scale(1.12)}
+.immersive-grid{align-items:center;gap:clamp(25px,6vw,88px)}.immersive-copy h2{font-size:clamp(42px,5.6vw,76px);line-height:.95}.immersive-copy p{color:#c4cfda;font-size:13px;line-height:1.9;max-width:480px}
+.immersive-chips span{border:1px solid #ffffff2a;background:#ffffff0b;color:#e5eaf0;border-radius:99px;padding:9px 13px;font-size:9px;backdrop-filter:blur(12px)}
+.portal-wrap{perspective:1200px}.portal{transform:rotateY(-7deg) rotateX(2deg);transition:transform 1s cubic-bezier(.2,.7,.15,1)}.wp-film-active .portal{transform:rotateY(0) rotateX(0) scale(1.025)}
+.portal-frame{border:1px solid #ffffff60;background:#0a1119a8;box-shadow:0 28px 80px #0008,0 0 60px #9fc6e822;border-radius:18px;padding:8px}
+.portal-scene{background:linear-gradient(180deg,#9ab3c8,#24374a 58%,#0a111a);border-radius:12px;overflow:hidden}.portal-glow{background:radial-gradient(circle at 50% 35%,#ffd1a0aa,transparent 50%)}
+.portal-copy{font:500 clamp(20px,3vw,38px) var(--wp-serif);text-shadow:0 4px 20px #0009}.portal-copy em{color:#ffbd94}
+.portal-float{background:#0b121bbf;border:1px solid #ffffff35;color:#e8edf2;border-radius:12px;backdrop-filter:blur(16px);box-shadow:0 12px 35px #0005}
+.cinema-tour{background:#060a10;color:#fff;border-block:1px solid #ffffff20}.cinema-tour-head{max-width:1150px;margin:auto;padding:clamp(58px,8vh,95px) 24px 28px}.cinema-tour-head h2{font-size:clamp(42px,5.4vw,74px);line-height:.96}.cinema-tour-head p{max-width:650px;color:#c0cad5;font-size:13px;line-height:1.85}.cinema-industries span{border-color:#ffffff30;background:#ffffff0a;color:#dce4eb}
+.cinema-track{height:680vh!important}.cinema-sticky{height:100svh!important;top:0!important;background:#05080d!important}
+.cinema-scene{inset:0!important}.cinema-art{inset:0!important}.cinema-art img{filter:brightness(.7) saturate(.82)!important;transform:scale(1.1);transition:transform 1.5s cubic-bezier(.2,.7,.15,1),filter 1.2s}
+.cinema-scene.is-active .cinema-art img{transform:scale(1.01)!important;filter:brightness(.86) saturate(1)!important}
+.cinema-copy{left:clamp(26px,8vw,120px)!important;bottom:clamp(55px,12vh,130px)!important;max-width:min(620px,72vw)!important;text-shadow:0 8px 36px #0009}
+.cinema-copy small{color:#ffbc91;letter-spacing:.2em}.cinema-copy h3{font-size:clamp(48px,7vw,96px);line-height:.88}.cinema-copy p{color:#e0e5eb;font-size:clamp(12px,1.25vw,15px);max-width:480px}
+.cinema-caption,.cinema-counter{color:#e3eaf1}.cinema-index i{background:#ffffff55}.cinema-index i.is-active{background:#ffad82;box-shadow:0 0 20px #ff875099}
+#leistungen,#ablauf,#preise,#kontakt{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border-block:1px solid #ffffff17}
+#leistungen:before,#ablauf:before,#preise:before,#kontakt:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#070b12e8,#070b1288),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=75") center/cover;opacity:.36;transform:scale(1.04);transition:transform 1.6s cubic-bezier(.2,.7,.15,1)}
+#leistungen.wp-film-active:before,#ablauf.wp-film-active:before,#preise.wp-film-active:before,#kontakt.wp-film-active:before{transform:scale(1.1)}
+#leistungen .heading h2,#ablauf .heading h2,#preise h2,#kontakt h2{font-size:clamp(42px,5.5vw,76px);line-height:.94}
+#leistungen .heading p,#ablauf .heading p{max-width:400px}
+#leistungen .grid{gap:14px}
+#leistungen .card{min-height:300px;padding:clamp(22px,3vw,36px);border-radius:18px;background:linear-gradient(150deg,#172332d9,#0b111bd9);border-color:#ffffff28;backdrop-filter:blur(16px);transform:translateY(0);transition:transform .7s cubic-bezier(.2,.7,.15,1),border-color .4s,box-shadow .5s}
+#leistungen.wp-film-active .card:nth-child(1){transform:translateY(-9px)}#leistungen.wp-film-active .card:nth-child(2){transform:translateY(-18px)}#leistungen.wp-film-active .card:nth-child(3){transform:translateY(-5px)}
+#leistungen .card h3{font-size:25px}#leistungen .card p{color:#c4cdd7}#leistungen .card a{color:#ffb48b}
+#ablauf.dark{background:linear-gradient(120deg,#101b29,#070a10 80%);color:white}
+#ablauf .steps article{border-color:#ffffff2a;padding:26px 0}#ablauf .steps article>span{font:500 25px var(--wp-serif);color:#ffad82}#ablauf .steps h3{font:500 24px var(--wp-serif);color:white}#ablauf .steps p{color:#bfc9d4}
+#preise:before{background:linear-gradient(90deg,#070b12eb,#070b1290),url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2200&q=78") center/cover}
+#preise .test-note,#kontakt .test-note{max-width:900px;padding:clamp(22px,4vw,42px);line-height:1.95;background:#0c141fca;border-color:#ffffff35;border-radius:18px;color:#d3dce5;backdrop-filter:blur(20px)}
+#preise .test-note strong,#kontakt .test-note strong{color:#fff;font:600 25px var(--wp-serif)}
+.band{position:relative;isolation:isolate;min-height:76svh;display:flex;align-items:center;overflow:hidden;background:#0a111b;border-block:1px solid #ffffff24}
+.band:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#070b12df,#070b1255),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=82") center 48%/cover;transform:scale(1.04);transition:transform 1.4s}
+.band.wp-film-active:before{transform:scale(1.1)}
+.band h2{font-size:clamp(44px,6vw,78px);line-height:.94}.band .eyebrow{color:#ffb48b}
+#kontakt:before{background:linear-gradient(100deg,#070b12ed,#070b12a8),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=75") center/cover}
+.footer{background:#05080d;color:#cbd4de;border-top:1px solid #ffffff25;padding:34px 0}.footer b{font:600 26px var(--wp-serif);color:white}.footer a{color:#ffb48b}
+.wp-master-reveal{opacity:0;transform:translate3d(0,32px,0);filter:blur(8px);transition:opacity .85s,transform 1s cubic-bezier(.2,.7,.15,1),filter .9s}
+.wp-master-reveal.is-in{opacity:1;transform:none;filter:none}
+#wp-master-meter{position:fixed;top:0;left:0;width:100%;height:2px;z-index:140;background:#ffffff18;pointer-events:none}
+#wp-master-meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--wp-ruby),var(--wp-amber),var(--wp-ice));box-shadow:0 0 18px #e39a6277}
+#wp-master-chapter{position:fixed;right:clamp(14px,3vw,40px);bottom:18px;z-index:130;padding:9px 14px;border:1px solid #ffffff2a;border-radius:99px;background:#070c14b8;color:#e8edf2;font:600 8px var(--wp-sans);letter-spacing:.2em;backdrop-filter:blur(16px);opacity:0;transform:translateY(8px);transition:.35s}
+#wp-master-chapter.is-on{opacity:1;transform:none}#wp-master-chapter b{color:#ffb48b;margin-right:8px}
+@media(max-width:760px){
+ body:after{inset:5px;border-radius:11px}
+ .header{height:67px;padding-inline:17px}.header nav{background:#080e17f5;border:1px solid #ffffff25;border-radius:0 0 16px 16px}
+ .hero{width:calc(100% - 14px);min-height:calc(100svh - 78px);border-radius:17px;margin:7px auto 20px}
+ .hero:before{inset:7px;border-radius:12px}.hero>div:first-child{left:23px;right:22px;bottom:34px;width:auto}
+ .hero h1{font-size:clamp(48px,12vw,70px)}.hero .lead{font-size:13px;max-width:360px}
+ .hero .hero-glass{left:22px;right:22px;bottom:auto;top:22px;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-glass>div{padding:10px 12px}.hero-glass strong{font-size:16px}
+ .immersive-showcase{min-height:100svh;padding-block:70px}.immersive-grid{grid-template-columns:1fr;gap:30px}
+ .immersive-copy h2{font-size:clamp(40px,10vw,58px)}.portal{transform:none}
+ .cinema-tour-head{padding:60px 20px 24px}.cinema-tour-head h2{font-size:clamp(39px,10vw,56px)}
+ .cinema-track{height:700vh!important}.cinema-copy{left:22px!important;right:22px!important;bottom:70px!important;max-width:none!important}.cinema-copy h3{font-size:clamp(44px,11vw,64px)}
+ #leistungen,#ablauf,#preise,#kontakt{min-height:100svh;padding-block:76px}
+ #leistungen .grid{grid-template-columns:1fr}#leistungen .card{min-height:0;padding:24px}
+ #leistungen .heading h2,#ablauf .heading h2,#preise h2,#kontakt h2{font-size:clamp(40px,10vw,58px)}
+ #ablauf .steps h3{font-size:22px}
+ .band{min-height:70svh;padding-block:65px}.band h2{font-size:clamp(42px,10vw,62px)}
+ #wp-master-chapter{right:12px;bottom:12px;font-size:7px}
+}
+@media(max-width:390px){.hero .hero-glass{left:18px;right:18px}.hero>div:first-child{left:19px;right:19px}.hero h1{font-size:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wp-master-reveal{opacity:1;transform:none;filter:none;transition:none}.hero .visual,.cinema-art img,#leistungen:before,#ablauf:before,#preise:before,#kontakt:before,.band:before{transition:none!important}}
