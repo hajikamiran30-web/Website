@@ -8,7 +8,7 @@
 .earth-stage{position:absolute!important;z-index:4!important;right:5vw!important;left:auto!important;top:50%!important;width:min(55vw,760px)!important;aspect-ratio:1!important;height:auto!important;opacity:1!important;transform:translate3d(0,-50%,0) scale(.9)!important;transform-origin:56% 50%!important;will-change:transform,opacity}
 .earth-orb{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%!important;overflow:hidden;filter:drop-shadow(0 0 42px #438de988)!important}
 .earth-real{animation:none!important}
-.cinematic-shot{position:absolute!important;z-index:2!important;inset:0!important;opacity:0!important;visibility:visible!important;animation:none!important;transition:none!important;will-change:opacity,transform;pointer-events:none}
+.cinematic-shot{position:absolute!important;z-index:2!important;inset:0!important;opacity:0;visibility:visible!important;animation:none!important;transition:none!important;will-change:opacity,transform;pointer-events:none}
 .cinematic-shot img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;opacity:1!important;filter:brightness(.76) saturate(.9)!important;transform:scale(1.12)!important;animation:none!important;will-change:transform}
 .cinematic-exterior{z-index:5!important}
 .cinematic-cloud-image{z-index:6!important}
@@ -17,8 +17,8 @@
 .cinematic-interior{z-index:8!important}
 .cinematic-interior img{object-position:center 55%!important}
 .cinematic-shot:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,7,13,.64),rgba(3,7,13,.12) 65%),linear-gradient(0deg,rgba(3,7,13,.48),transparent 58%);pointer-events:none}
-.cinematic-cloud-pass{z-index:10!important;animation:none!important;opacity:0!important;inset:-25%!important;filter:blur(22px)!important}
-.cinematic-final{z-index:14!important;animation:none!important;opacity:0!important;transform:translateY(22px);transition:none!important}
+.cinematic-cloud-pass{z-index:10!important;animation:none!important;opacity:0;inset:-25%!important;filter:blur(22px)!important}
+.cinematic-final{z-index:14!important;animation:none!important;opacity:0;transform:translateY(22px);transition:none!important}
 .cinematic-skip,.cinematic-progress{display:none!important}
 .earth-scroll{display:flex!important;z-index:15!important}
 .earth-credit{z-index:15!important}
