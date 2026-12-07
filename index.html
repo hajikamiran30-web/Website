@@ -735,6 +735,84 @@ html.cinematic-intro-active .earth-clouds{z-index:5;inset:-25%;animation:cinemat
 @media(max-width:700px){.wp-journey-sticky{min-height:100svh}.wp-journey-copy{left:7vw;right:7vw;bottom:13vh;max-width:86vw}.wp-journey-copy h2{font-size:clamp(34px,10vw,56px)}.wp-journey-copy p{font-size:13px;max-width:90%}.wp-build{right:-5%;top:10%;width:72vw;height:54%}.wp-build-model{width:64%;height:68%}.wp-journey-progress{left:7vw;right:7vw;bottom:24px}.wp-journey-counter{right:7vw;bottom:38px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.wp-journey-scene,.wp-build-model i{transition:none!important;transform:none!important}}
 </style>
+<style id="websitepilot-video-redesign">
+:root{--wp-blue:#278cf5;--wp-amber:#e6a56d;--wp-glass:rgba(13,20,30,.56)}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:#07090d}
+body{background:#07090d;color:#f5f7fb;font-family:"Plus Jakarta Sans",Arial,sans-serif}
+.header{position:absolute;top:0;left:0;right:0;height:82px;padding:0 clamp(20px,5vw,76px);z-index:40;background:linear-gradient(180deg,rgba(5,9,15,.62),transparent);border:0;color:#fff;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}
+.header .brand{color:#fff;font-family:Syne,Arial,sans-serif;font-size:21px;letter-spacing:-.8px}
+.header .brand b{color:#9bcaff}
+.header nav{gap:clamp(12px,2vw,28px);color:#fff;font-size:11px}
+.header nav a:not(.navbtn){color:#e5eaf1}
+.header .navbtn{border-radius:999px;background:var(--wp-blue);padding:12px 19px;box-shadow:0 8px 26px #1477e94a}
+.header .theme-switch{border:1px solid #ffffff50;background:#ffffff13;color:#fff;border-radius:999px;padding:9px 13px;font-size:10px;backdrop-filter:blur(12px)}
+.header .menu-toggle{background:#ffffff15;color:#fff;border-color:#ffffff55}
+.header.is-scrolled{position:fixed;height:68px;background:rgba(6,10,16,.86);border-bottom:1px solid #ffffff16;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.header.is-scrolled .brand,.header.is-scrolled nav,.header.is-scrolled nav a:not(.navbtn){color:#fff}
+main#top{padding-top:0}
+.wp-journey{height:320svh;background:#07090d}
+.wp-journey-sticky{height:100svh;min-height:640px;max-height:none}
+.wp-journey-scene>img{filter:saturate(.88) contrast(1.08);transform:scale(1.02)}
+.wp-journey-vignette{background:linear-gradient(90deg,rgba(3,7,13,.70),rgba(3,7,13,.12) 65%,rgba(3,7,13,.2)),linear-gradient(0deg,rgba(3,7,13,.56),transparent 58%),linear-gradient(180deg,rgba(3,7,13,.24),transparent 24%)}
+.wp-journey-copy{left:clamp(24px,7vw,110px);right:auto;top:35%;bottom:auto;max-width:min(610px,46vw)}
+.wp-journey-copy small{color:#b8d7f6;font-size:9px;letter-spacing:.25em}
+.wp-journey-copy h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(52px,6.8vw,100px);line-height:.91;letter-spacing:-.045em}
+.wp-journey-copy h2 em{color:#d8b28e}
+.wp-journey-copy p{font-size:clamp(13px,1.1vw,16px);color:#e0e5eb;line-height:1.75;max-width:470px}
+.wp-hero-card{position:absolute;z-index:10;right:clamp(24px,7vw,110px);top:50%;transform:translateY(-42%);width:min(360px,34vw);padding:28px 27px 24px;color:#fff;background:rgba(13,22,34,.48);border:1px solid rgba(255,255,255,.34);box-shadow:0 24px 80px rgba(0,0,0,.24);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.wp-hero-card-kicker{font-size:8px;letter-spacing:.2em;color:#d7e8f7;font-weight:700}
+.wp-hero-card h3{font:600 clamp(25px,2.4vw,34px)/1.04 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:18px 0 24px}
+.wp-hero-card h3 em{font-weight:500;color:#e6b98f}
+.wp-hero-card label{display:block;font-size:10px;font-weight:600;margin-bottom:8px;color:#e3eaf1}
+.wp-hero-card select{width:100%;height:46px;padding:0 13px;border:1px solid #ffffff5c;border-radius:3px;background:rgba(255,255,255,.13);color:#fff;font:500 12px "Plus Jakarta Sans",Arial;outline-offset:3px}
+.wp-hero-card select option{background:#172333;color:#fff}
+.wp-hero-cta{margin-top:12px;min-height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:#1689ed;color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;transition:background .25s,transform .25s}
+.wp-hero-cta:hover{background:#3a9df8;transform:translateY(-2px)}
+.wp-hero-card p{font-size:9px;line-height:1.5;color:#d5dce5;margin:13px 0 0}
+.wp-journey-progress{left:clamp(24px,7vw,110px);right:clamp(24px,7vw,110px);bottom:31px;height:2px;background:#ffffff3d}
+.wp-journey-counter{right:clamp(24px,7vw,110px);bottom:46px;color:#e5e9ef}
+.wp-journey-counter b{color:#e6b98f}
+.wp-build{right:6%;top:7%;width:min(48vw,650px);height:76%}
+.wp-build-model{width:58%;height:70%}
+.trust{position:relative;background:#0b111a;border-top:1px solid #ffffff16;border-bottom:1px solid #ffffff16;padding:24px 0}
+.trust .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.trust span{font-size:9px;letter-spacing:.2em;color:#c5d0dc}
+.cinema-tour-head{background:#0b111a!important;padding:100px 8vw 50px!important}
+.cinema-tour-head .eyebrow,.section .eyebrow{color:#9bcaff}
+.cinema-tour-head h2,.section h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(40px,6vw,74px);font-weight:500;line-height:.98;letter-spacing:-.035em;color:#f7f8fb}
+.cinema-tour-head h2 span,.section h2 span{color:#d8b28e}
+.cinema-tour-head p{max-width:700px;color:#b8c2ce;line-height:1.8}
+.cinema-industries span{border-color:#ffffff28!important;background:#ffffff08!important;color:#d8e0e8!important}
+main>.section,.dark.section{background:#0b111a!important;color:#f3f6fa!important}
+main>.section{padding-top:100px;padding-bottom:100px}
+main>.dark.section{padding-top:100px;padding-bottom:100px;border-block:1px solid #ffffff16}
+.heading p,.section .heading>p,.steps p,.card p{color:#b6c1ce!important}
+.grid .card{background:linear-gradient(145deg,#131e2c,#0d141e)!important;border:1px solid #ffffff18!important;box-shadow:0 18px 50px #0003!important;border-radius:5px!important}
+.grid .card h3{color:#f7f8fb}
+.grid .card .num{color:#9bcaff}
+.grid .card a{color:#e6b98f}
+.steps article{border-color:#ffffff24!important}
+.steps article>span{color:#e6b98f!important}
+.test-note{background:#111c29!important;border:1px solid #ffffff26!important;color:#d4dde7!important;border-radius:4px!important;line-height:1.8}
+.band{background:#101a27!important;border-block:1px solid #ffffff18!important}
+.band h2,.band p{color:#f4f6fa!important}
+.footer{background:#070b11!important;border-top:1px solid #ffffff1a!important;color:#9daab9!important}
+.footer .wrap{padding-top:25px;padding-bottom:25px}
+.pwa-dialog{background:#101a27;color:#fff;border:1px solid #ffffff25;border-radius:8px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #9bcaff;outline-offset:4px}
+@media(max-width:900px){.header{padding:0 20px}.header nav{gap:12px}.header nav a:not(.navbtn){font-size:10px}.wp-journey-copy{max-width:50vw}.wp-hero-card{right:4vw;width:38vw;padding:22px}.wp-build{right:-2%;width:55vw}}
+@media(max-width:680px){
+ .header{height:68px;padding:0 16px}.header .brand{font-size:19px}.header nav{position:absolute;top:68px;left:12px;right:12px;padding:18px;background:rgba(6,10,16,.96);border:1px solid #ffffff24;border-radius:8px;display:none;align-items:stretch;gap:16px;flex-direction:column;backdrop-filter:blur(18px)}.header nav.is-open{display:flex}.header nav a:not(.navbtn){font-size:13px}.header .theme-switch{margin-left:auto;margin-right:8px;font-size:9px;padding:8px}
+ .wp-journey{height:330svh}.wp-journey-sticky{min-height:580px}.wp-journey-copy{left:22px;right:22px;top:17%;bottom:auto;max-width:none}.wp-journey-copy h2{font-size:clamp(42px,12vw,60px);max-width:520px}.wp-journey-copy p{font-size:12px;max-width:340px}
+ .wp-hero-card{left:22px;right:22px;top:auto;bottom:74px;transform:none;width:auto;padding:17px 18px 15px}.wp-hero-card h3{font-size:25px;margin:9px 0 12px}.wp-hero-card-kicker{font-size:7px}.wp-hero-card label{font-size:9px;margin-bottom:5px}.wp-hero-card select{height:40px;font-size:11px}.wp-hero-cta{min-height:42px;margin-top:8px;font-size:10px}.wp-hero-card p{font-size:8px;margin-top:8px}
+ .wp-journey-scene:nth-child(2) .wp-journey-copy{top:12%;}.wp-build{top:24%;right:-6%;width:82vw;height:52%}.wp-build-model{width:65%;height:70%}.wp-journey-scene:nth-child(3) .wp-journey-copy{top:27%}
+ .wp-journey-progress{left:22px;right:22px;bottom:24px}.wp-journey-counter{right:22px;bottom:38px}
+ .trust{padding:18px 0}.trust .wrap{justify-content:center;gap:12px 22px}.trust span{font-size:8px}
+ .cinema-tour-head{padding:72px 22px 35px!important}.cinema-tour-head h2,.section h2{font-size:clamp(38px,10vw,54px)}
+ main>.section,.dark.section{padding-top:70px;padding-bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wp-journey-scene,.wp-journey-copy,.wp-hero-cta{transition:none!important;animation:none!important}.wp-build-model i{transform:none!important}}
+</style>
 </head>
 <body>
 
@@ -742,10 +820,20 @@ html.cinematic-intro-active .earth-clouds{z-index:5;inset:-25%;animation:cinemat
 <div class="test-banner" role="status">TESTVERSION · KEIN OFFIZIELLES ANGEBOT · KEINE KUNDENAUFTRÄGE</div>
 <header class="header"><a class="brand" href="#top">website<b>pilot</b></a><button class="theme-switch" data-theme-switch type="button">🟠 Amber-Platin ↔</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menü</button><nav id="primary-nav"><a href="#branchen">Branchenwelten</a><a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a><a href="#preise">Preise</a><a href="generator.html">Website erstellen</a><a class="navbtn" href="generator.html">Vorschau starten ↗</a><button class="pwa-install" data-pwa-install type="button">✦ App installieren</button></nav></header>
 <main id="top">
+
+
+
+<section class="wp-journey" data-wp-journey aria-label="Scrollgesteuerte Architektur- und Innenraumreise"><div class="wp-journey-sticky"><article class="wp-journey-scene" data-wp-journey-scene><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85" alt="" aria-hidden="true" fetchpriority="high"><div class="wp-hero-card">
+ <div class="wp-hero-card-kicker">WEBSITEPILOT · WEBSITE-GENERATOR</div>
+ <h3>Dein Unternehmen.<br><em>Dein digitaler Auftritt.</em></h3>
+ <label for="hero-industry">Wähle deine Branche</label>
+ <select id="hero-industry">
+  <option value="handwerk">Handwerk & Bau</option><option value="restaurant">Restaurant, Café & Gastronomie</option><option value="beauty">Beauty, Kosmetik & Friseur</option><option value="beratung">Beratung & Dienstleistungen</option><option value="immobilien">Immobilien, Makler & Architektur</option><option value="fitness">Fitness, Sport & Wellness</option><option value="auto">Auto, Werkstatt & Mobilität</option><option value="handel">Einzelhandel & Onlineshop</option><option value="medizin">Praxis, Therapie & Gesundheit</option><option value="bildung">Bildung, Coaching & Kurse</option><option value="hotel">Hotel, Ferienwohnung & Tourismus</option><option value="event">Events & Veranstaltungen</option><option value="landwirtschaft">Landwirtschaft</option>
+ </select>
+ <a class="wp-hero-cta" id="hero-start" href="generator.html?industry=handwerk">Website gestalten <span>↗</span></a>
+ <p>Live-Vorschau direkt im Browser · kostenlos testen</p>
+</div><div class="wp-journey-vignette"></div><div class="wp-journey-copy"><small>01 / DEIN ERSTER EINDRUCK</small><h2>Deine Website.<br><em>Dein nächster Schritt.</em></h2><p>Ein starker digitaler Auftritt für Unternehmen in ganz Deutschland – gestaltet passend zu deiner Branche.</p></div></article><article class="wp-journey-scene" data-wp-journey-scene><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2200&q=85" alt="" aria-hidden="true" loading="lazy"><div class="wp-journey-vignette"></div><div class="wp-build" aria-hidden="true"><div class="wp-build-ground"></div><div class="wp-build-grid"></div><div class="wp-build-model"><i class="wp-build-base" data-wp-build-layer="0"></i><i class="wp-build-floor floor-one" data-wp-build-layer="1"></i><i class="wp-build-floor floor-two" data-wp-build-layer="2"></i><i class="wp-build-floor floor-three" data-wp-build-layer="3"></i><i class="wp-build-core" data-wp-build-layer="4"></i><i class="wp-build-glass" data-wp-build-layer="5"></i><i class="wp-build-roof" data-wp-build-layer="6"></i><i class="wp-build-windows" data-wp-build-layer="7"></i><i class="wp-build-entrance" data-wp-build-layer="8"></i></div><div class="wp-build-caption">A DIGITAL WORLD TAKES SHAPE</div></div><div class="wp-journey-copy"><small>02 / AUS IDEEN WIRD DESIGN</small><h2>Dein Unternehmen nimmt <em>Gestalt an.</em></h2><p>Wie dieses Gebäude entsteht auch dein Website-Entwurf Schritt für Schritt – mit Struktur, Stil und passenden Inhalten.</p></div></article><article class="wp-journey-scene" data-wp-journey-scene><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85" alt="" aria-hidden="true" loading="lazy"><div class="wp-journey-vignette"></div><div class="wp-journey-copy"><small>03 / STEP INSIDE</small><h2>Tritt ein in deine <em>digitale Markenwelt.</em></h2><p>Entdecke, wie dein Unternehmen online wirken kann – vom ersten Eindruck bis zur mobilen Website-Vorschau.</p></div></article><div class="wp-journey-progress"><span></span></div><div class="wp-journey-counter">SCROLL TO EXPLORE <b>01 / 03</b></div></div></section>
 <div class="trust"><div class="wrap"><span>HANDWERK</span><span>GASTRONOMIE</span><span>DIENSTLEISTUNG</span><span>HANDEL</span><span>UND MEHR</span></div></div>
-
-
-<section class="wp-journey" data-wp-journey aria-label="Scrollgesteuerte Architektur- und Innenraumreise"><div class="wp-journey-sticky"><article class="wp-journey-scene" data-wp-journey-scene><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85" alt="" aria-hidden="true" fetchpriority="high"><div class="wp-journey-vignette"></div><div class="wp-journey-copy"><small>01 / THE OPENING</small><h2>Ein neuer Blick auf <em>deine digitale Welt.</em></h2><p>Große Architektur, starke Perspektiven und ein Auftritt, der im Gedächtnis bleibt.</p></div></article><article class="wp-journey-scene" data-wp-journey-scene><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2200&q=85" alt="" aria-hidden="true" loading="lazy"><div class="wp-journey-vignette"></div><div class="wp-build" aria-hidden="true"><div class="wp-build-ground"></div><div class="wp-build-grid"></div><div class="wp-build-model"><i class="wp-build-base" data-wp-build-layer="0"></i><i class="wp-build-floor floor-one" data-wp-build-layer="1"></i><i class="wp-build-floor floor-two" data-wp-build-layer="2"></i><i class="wp-build-floor floor-three" data-wp-build-layer="3"></i><i class="wp-build-core" data-wp-build-layer="4"></i><i class="wp-build-glass" data-wp-build-layer="5"></i><i class="wp-build-roof" data-wp-build-layer="6"></i><i class="wp-build-windows" data-wp-build-layer="7"></i><i class="wp-build-entrance" data-wp-build-layer="8"></i></div><div class="wp-build-caption">A DIGITAL WORLD TAKES SHAPE</div></div><div class="wp-journey-copy"><small>02 / THE BUILD</small><h2>Aus einer Idee wird <em>etwas Großes.</em></h2><p>Scroll weiter und sieh zu, wie sich die Architektur Schicht für Schicht aufbaut.</p></div></article><article class="wp-journey-scene" data-wp-journey-scene><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85" alt="" aria-hidden="true" loading="lazy"><div class="wp-journey-vignette"></div><div class="wp-journey-copy"><small>03 / STEP INSIDE</small><h2>Willkommen in einer <em>neuen Markenwelt.</em></h2><p>Ein warmer, hochwertiger Abschluss – mit Bildsprache, die Menschen hineinzieht.</p></div></article><div class="wp-journey-progress"><span></span></div><div class="wp-journey-counter">SCROLL TO EXPLORE <b>01 / 03</b></div></div></section>
 <section class="cinema-tour" id="branchen" aria-label="Cinematische Branchenwelten für WebsitePilot">
  <header class="cinema-tour-head"><div class="eyebrow">WEBSITEPILOT · INDUSTRY WORLDS</div><h2>Sieben Branchen. Eine digitale Bühne mit <span>Wirkung.</span></h2><p>Eine zusammenhängende Kamerafahrt durch echte Bildwelten – für Immobilien, Handwerk, Architektur, Gastronomie, Auto, Beauty und Fitness. Die übrigen Branchen bleiben im Generator individuell auswählbar.</p><div class="cinema-industries" aria-label="Unterstützte Branchen"><span>Handwerk & Bau</span><span>Gastronomie</span><span>Beauty</span><span>Beratung</span><span>Immobilien</span><span>Fitness</span><span>Auto</span><span>Handel</span><span>Gesundheit</span><span>Bildung</span><span>Hotel</span><span>Events</span><span>Landwirtschaft</span><span>Weitere</span></div></header>
  <div class="cinema-track" data-cinema-track>
@@ -923,4 +1011,7 @@ if('serviceWorker'in navigator&&location.protocol==='https:'){addEventListener('
 <script src="cinematic-scroll-film.js" defer></script>
 <script src="websitepilot-master-film.js" defer></script>
 <script id="wp-home-journey-controller">(()=>{const section=document.querySelector('[data-wp-journey]');if(!section)return;const scenes=[...section.querySelectorAll('[data-wp-journey-scene]')],layers=[...section.querySelectorAll('[data-wp-build-layer]')],bar=section.querySelector('.wp-journey-progress span'),counter=section.querySelector('.wp-journey-counter b'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));if(reduce){scenes.forEach((s,i)=>s.style.setProperty('--wp-scene-opacity',i===0?'1':'0'));layers.forEach(el=>el.style.setProperty('--wp-layer-progress','1'));return}let raf=0,last=-1;function paint(){raf=0;const r=section.getBoundingClientRect(),travel=Math.max(1,section.offsetHeight-innerHeight),progress=clamp(-r.top/travel,0,1),position=progress*(scenes.length-1);scenes.forEach((scene,i)=>{const weight=clamp(1-Math.abs(position-i),0,1);scene.style.setProperty('--wp-scene-opacity',weight.toFixed(3));scene.style.setProperty('--wp-scene-scale',(1.095-weight*.075).toFixed(3));scene.style.setProperty('--wp-scene-y',((1-weight)*18).toFixed(1)+'px');scene.style.setProperty('--wp-copy-opacity',clamp((weight-.12)/.88,0,1).toFixed(3))});const buildProgress=clamp((position-.08)/.88,0,1);layers.forEach((el,i)=>{const start=i*.085,amount=clamp((buildProgress-start)/.2,0,1);el.style.setProperty('--wp-layer-progress',amount.toFixed(3))});if(bar)bar.style.transform='scaleX('+progress.toFixed(4)+')';const active=Math.min(scenes.length-1,Math.round(position));if(active!==last){last=active;if(counter)counter.textContent=String(active+1).padStart(2,'0')+' / 03'}}function request(){if(!raf)raf=requestAnimationFrame(paint)}addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request()})();</script>
+<script id="websitepilot-hero-generator-link">
+(()=>{const select=document.getElementById('hero-industry'),link=document.getElementById('hero-start');if(!select||!link)return;const sync=()=>{link.href='generator.html?industry='+encodeURIComponent(select.value)};select.addEventListener('change',sync);sync()})();
+</script>
 </body></html>
