@@ -33,6 +33,16 @@ test.describe('WebsitePilot homepage', () => {
   });
 
 
+  test('keyboard users can skip to the main content', async ({ page }) => {
+    await page.goto('./');
+    const skip = page.locator('.skip-link');
+    await page.keyboard.press('Tab');
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#top$/);
+  });
+
   test('homepage has one clear primary heading and accessible navigation', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./');
@@ -45,22 +55,44 @@ test.describe('WebsitePilot homepage', () => {
     expect(unnamedButtons, 'every button should have an accessible name').toBe(0);
   });
 
-  test('homepage remains usable across narrow, tablet and desktop widths', async ({ page }) => {
+  test('homepage remains usable across narrow, tablet and desktop widths', async ({ page }, testInfo) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./');
     for (const width of [320, 360, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      const dimensions = await page.evaluate(() => {
-        const offenders = [...document.querySelectorAll('body *')].map(el => {
-          const rect = el.getBoundingClientRect();
-          return { tag: el.tagName, id: el.id, className: typeof el.className === 'string' ? el.className.slice(0, 80) : '', left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) };
-        }).filter(item => item.right > innerWidth + 1 || item.left < -1).sort((a, b) => b.right - a.right).slice(0, 8);
-        return { viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth, offenders };
-      });
-      expect(dimensions.content, `horizontal overflow at ${width}px: ${JSON.stringify(dimensions.offenders)}`).toBeLessThanOrEqual(dimensions.viewport + 4);
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth
+      }));
+      expect(dimensions.content, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport + 4);
+      if ([320, 390, 1440].includes(width)) {
+        await page.screenshot({ path: testInfo.outputPath(`homepage-${width}px.png`) });
+      }
     }
     const snap = await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType);
     expect(snap).toBe('none');
+  });
+
+  test('cinematic scroll journey changes all three scenes and records visual evidence', async ({ page }, testInfo) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('./');
+    const section = page.locator('[data-wp-journey]');
+    await expect(section.locator('[data-wp-journey-scene]')).toHaveCount(3);
+    await page.screenshot({ path: testInfo.outputPath('journey-scene-01.png') });
+    const dimensions = await section.evaluate(el => ({
+      top: el.getBoundingClientRect().top,
+      travel: Math.max(1, el.offsetHeight - window.innerHeight)
+    }));
+    for (const [progress, expected, screenshot] of [
+      [0.50, '02 / 03', 'journey-scene-02.png'],
+      [0.99, '03 / 03', 'journey-scene-03.png']
+    ]) {
+      await page.evaluate(({ top, travel, progress }) => window.scrollTo(0, top + travel * progress), {
+        ...dimensions, progress
+      });
+      await expect(page.locator('.wp-journey-counter b')).toHaveText(expected);
+      await page.screenshot({ path: testInfo.outputPath(screenshot) });
+    }
   });
 
   test('homepage has no uncaught JavaScript errors or broken in-page links', async ({ page }) => {
@@ -75,13 +107,18 @@ test.describe('WebsitePilot homepage', () => {
     expect(errors, 'page should not throw uncaught JavaScript errors').toEqual([]);
   });
 
-  test('theme switch updates its accessible state', async ({ page }) => {
+  test('theme switch updates its accessible state and announces the displayed palette', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./');
     const toggle = page.locator('[data-theme-switch]');
     await expect(toggle).toBeVisible();
+    await expect(toggle).toContainText('Amber-Platin');
+    await expect(toggle).toHaveAttribute('aria-label', /Amber-Platin/);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(toggle).toContainText('Blau-Schwarz');
+    await expect(toggle).toHaveAttribute('aria-label', /Blau-Schwarz/);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'blue');
   });
 
@@ -90,17 +127,22 @@ test.describe('WebsitePilot homepage', () => {
     await page.goto('./');
     const industry = page.locator('#hero-industry');
     await expect(industry).toBeVisible();
-    await industry.selectOption('restaurant');
+    const homepageOptions = await industry.locator('option').evaluateAll(options => options.map(option => option.value));
+    const generatorHref = await page.locator('#primary-nav').getByRole('link', { name: /Website erstellen/i }).getAttribute('href');
+    await page.goto(generatorHref || './generator.html');
+    const generatorOptions = await page.locator('#industry option').evaluateAll(options => options.map(option => option.value));
+    expect(homepageOptions).toEqual(generatorOptions);
+    expect(homepageOptions).toContain('general');
+    await page.goto('./');
+    await page.locator('#hero-industry').selectOption('general');
     const href = await page.locator('#hero-start').getAttribute('href');
-    expect(href).toContain('industry=restaurant');
+    expect(href).toContain('industry=general');
     await page.goto(new URL(href, page.url()).toString());
-    await expect(page).toHaveURL(/generator\.html\?industry=restaurant/);
-    await expect(page.locator('#industry')).toHaveValue('restaurant');
+    await expect(page).toHaveURL(/generator\.html\?industry=general/);
+    await expect(page.locator('#industry')).toHaveValue('general');
   });
-});
 
-test.describe('Website generator', () => {
-  test('renders a live preview and updates it when form data changes', async ({ page }) => {
+  test('renders a live preview and updates it when form data changes', async ({ page }, testInfo) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./generator.html?industry=immobilien');
     await expect(page.locator('#industry')).toHaveValue('immobilien');
@@ -111,6 +153,7 @@ test.describe('Website generator', () => {
     await page.locator('#business').fill('Test Architektur GmbH');
     await expect.poll(async () => preview.evaluate(el => el.srcdoc)).not.toBe(before);
     await expect.poll(async () => preview.evaluate(el => el.srcdoc.includes('Test Architektur GmbH'))).toBe(true);
+    await page.screenshot({ path: testInfo.outputPath('generator-live-preview.png') });
   });
 
 
