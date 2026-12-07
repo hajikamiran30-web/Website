@@ -1,0 +1,26 @@
+/* WebsitePilot Generator — cinematic control room */
+:root{color-scheme:dark;--ink:#f4f3ef;--muted:#b9c3cf;--blue:#e39a62;--line:#ffffff25;--paper:#080c13}
+body{background:radial-gradient(ellipse at 78% 4%,#26394e,#0b111a 42%,#06090f 80%);color:#f4f3ef;font-family:"Plus Jakarta Sans",Inter,Arial,sans-serif}
+body:after{content:"";position:fixed;inset:9px;border:1px solid #ffffff25;border-radius:17px;pointer-events:none;z-index:90}
+.top{position:sticky;top:0;z-index:50;background:#080e17d9;border-bottom:1px solid #ffffff25;backdrop-filter:blur(18px);padding:18px max(20px,calc((100vw - 1200px)/2))}
+.top .brand{font:600 25px "Cormorant Garamond",Georgia,serif;letter-spacing:.02em}.top .brand span{color:#e39a62}
+.top a:last-child{color:#dce5ee}
+.wrap{max-width:1280px;padding:45px 22px 90px}
+.intro{padding:30px 0 34px;border-bottom:1px solid #ffffff20;margin-bottom:26px}.intro h1{font:500 clamp(42px,6vw,70px)/.95 "Cormorant Garamond",Georgia,serif;letter-spacing:-.04em}.intro p{color:#c3ccd6;line-height:1.85;max-width:740px}
+.eyebrow{color:#f0ad82;letter-spacing:.22em}
+.notice{background:#281d19;border:1px solid #e39a6255;color:#f4d6c3;border-radius:13px;padding:16px 18px}
+.workspace{grid-template-columns:minmax(290px,370px) minmax(0,1fr);gap:20px}
+.panel,.preview-panel{background:#0d1622c9;border:1px solid #ffffff2c;border-radius:18px;box-shadow:0 24px 75px #0007;color:#f4f3ef;backdrop-filter:blur(18px)}
+.panel{padding:22px;top:90px}.panel h2{font:500 26px "Cormorant Garamond",Georgia,serif}
+.field label{color:#dbe3eb}.field input,.field select,.field textarea,.panel input,.panel select,.panel textarea{background:#080e17;border:1px solid #ffffff30;color:#f5f4f1;border-radius:10px;padding:13px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #e39a62;outline-offset:2px}
+.preview-panel{padding:14px}.preview-panel h2{font:500 26px "Cormorant Garamond",Georgia,serif}
+.preview-toolbar{background:#111d2b;border:1px solid #ffffff25;border-radius:12px;padding:10px}
+button,.button{border-radius:99px;transition:transform .25s,background .25s,box-shadow .25s}
+button:hover,.button:hover{transform:translateY(-2px)}
+button.primary,.btn,.action{background:linear-gradient(120deg,#f8f7f4,#dce4ec);color:#101820;border:1px solid #ffffff75}
+button.secondary{background:#ffffff12;color:#e8edf2;border:1px solid #ffffff30}
+iframe{border:1px solid #ffffff35;border-radius:14px;background:#fff;box-shadow:0 22px 70px #0007}
+.status,.hint,.help{color:#b7c3d0}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.panel{position:relative;top:auto}.wrap{padding-top:28px}.preview-panel{min-height:480px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
