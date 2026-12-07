@@ -32,6 +32,46 @@ test.describe('WebsitePilot homepage', () => {
     await expect(nav).not.toHaveClass(/open/);
   });
 
+
+  test('homepage has one clear primary heading and accessible navigation', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toContainText('Dein Unternehmen');
+    await expect(page.locator('#primary-nav')).toHaveAttribute('aria-label', 'Hauptnavigation');
+    const unnamedButtons = await page.locator('button').evaluateAll(buttons =>
+      buttons.filter(button => !(button.innerText || '').trim() && !button.getAttribute('aria-label') && !button.getAttribute('title')).length
+    );
+    expect(unnamedButtons, 'every button should have an accessible name').toBe(0);
+  });
+
+  test('homepage remains usable across narrow, tablet and desktop widths', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    for (const width of [320, 360, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        content: document.documentElement.scrollWidth
+      }));
+      expect(dimensions.content, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport + 4);
+    }
+    const snap = await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType);
+    expect(snap).toBe('none');
+  });
+
+  test('homepage has no uncaught JavaScript errors or broken in-page links', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto('./');
+    const missingTargets = await page.locator('a[href^="#"]').evaluateAll(links =>
+      links.map(link => link.getAttribute('href')).filter(href => href && href.length > 1 && !document.getElementById(decodeURIComponent(href.slice(1))))
+    );
+    expect(missingTargets, 'in-page links should point to existing sections').toEqual([]);
+    expect(errors, 'page should not throw uncaught JavaScript errors').toEqual([]);
+  });
+
   test('theme switch updates its accessible state', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./');
