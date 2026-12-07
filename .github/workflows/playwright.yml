@@ -29,10 +29,13 @@ jobs:
         run: npm install
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
+      - name: Start local preview server
+        run: python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/websitepilot-server.log 2>&1 &
       - name: Run desktop and mobile browser tests
         run: npm run test:e2e
         env:
           CI: true
+          BASE_URL: http://127.0.0.1:4173/
       - name: Upload Playwright report and failure artifacts
         if: always()
         uses: actions/upload-artifact@v4
