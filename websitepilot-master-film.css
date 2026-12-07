@@ -93,3 +93,29 @@ main>.hero,main>.immersive-showcase,main>.cinema-tour,main>#leistungen,main>#abl
 }
 @media(max-width:390px){.hero .hero-glass{left:18px;right:18px}.hero>div:first-child{left:19px;right:19px}.hero h1{font-size:46px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wp-master-reveal{opacity:1;transform:none;filter:none;transition:none}.hero .visual,.cinema-art img,#leistungen:before,#ablauf:before,#preise:before,#kontakt:before,.band:before{transition:none!important}}
+
+/* Final quality pass: compositing-safe progress, resilient imagery and accessible controls */
+#wp-master-meter{overflow:hidden}
+#wp-master-meter i{width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.wp-master-scene{--master-progress:0}
+.wp-master-scene .hero .visual,
+.wp-master-scene.band:before,
+.wp-master-scene#leistungen:before,
+.wp-master-scene#ablauf:before,
+.wp-master-scene#preise:before,
+.wp-master-scene#kontakt:before{background-repeat:no-repeat}
+.hero .visual{background-color:#101a28}
+.cinema-art img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cinema-sticky,.earth-sticky,.portal-frame{transform:translateZ(0)}
+.btn:focus-visible,.navbtn:focus-visible,.menu-toggle:focus-visible,.earth-enter:focus-visible,.header a:focus-visible{outline:2px solid #ffc39e;outline-offset:4px}
+@media(max-width:760px){
+ body:after{pointer-events:none}
+ .header nav a,.header .btn,.menu-toggle,.btn,.navbtn{min-height:42px}
+ .hero .visual{background-position:58% center}
+ .hero .hero-glass{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ .cinema-sticky{contain:paint}
+}
+@media(prefers-reduced-motion:reduce){
+ #wp-master-meter,#wp-master-chapter{display:none!important}
+ .cinema-art img,.hero .visual,.portal{transform:none!important}
+}
