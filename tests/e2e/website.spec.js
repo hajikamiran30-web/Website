@@ -50,11 +50,14 @@ test.describe('WebsitePilot homepage', () => {
     await page.goto('./');
     for (const width of [320, 360, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      const dimensions = await page.evaluate(() => ({
-        viewport: document.documentElement.clientWidth,
-        content: document.documentElement.scrollWidth
-      }));
-      expect(dimensions.content, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport + 4);
+      const dimensions = await page.evaluate(() => {
+        const offenders = [...document.querySelectorAll('body *')].map(el => {
+          const rect = el.getBoundingClientRect();
+          return { tag: el.tagName, id: el.id, className: typeof el.className === 'string' ? el.className.slice(0, 80) : '', left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) };
+        }).filter(item => item.right > innerWidth + 1 || item.left < -1).sort((a, b) => b.right - a.right).slice(0, 8);
+        return { viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth, offenders };
+      });
+      expect(dimensions.content, `horizontal overflow at ${width}px: ${JSON.stringify(dimensions.offenders)}`).toBeLessThanOrEqual(dimensions.viewport + 4);
     }
     const snap = await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType);
     expect(snap).toBe('none');
@@ -117,7 +120,7 @@ test.describe('Website generator', () => {
     const preview = page.locator('#preview');
     await expect.poll(async () => preview.evaluate(el => el.srcdoc.length)).toBeGreaterThan(1000);
     const missingTargets = await preview.evaluate(frame => {
-      const doc = frame.contentDocument;
+      const doc = new DOMParser().parseFromString(frame.srcdoc, 'text/html');
       return [...doc.querySelectorAll('nav a[href^="#"]')]
         .map(link => link.getAttribute('href'))
         .filter(href => href && !doc.getElementById(href.slice(1)));
