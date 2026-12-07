@@ -1,6 +1,6 @@
 /* WebsitePilot — pinned cinematic chapter navigation */
-:root{scroll-snap-type:y mandatory;scroll-padding-top:0}
-html{scroll-behavior:smooth;overscroll-behavior-y:contain}
+:root{scroll-snap-type:none;scroll-padding-top:90px}
+html{scroll-behavior:smooth}
 #earth-intro,main>.hero,main>.immersive-showcase,main>.cinema-tour,main>#leistungen,main>#ablauf,main>#preise,main>.band,main>#kontakt,.footer{scroll-snap-align:start;scroll-snap-stop:always}
 main>.hero,main>.immersive-showcase,main>#leistungen,main>#ablauf,main>#preise,main>.band,main>#kontakt,.footer{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 main>.hero{min-height:calc(100svh - 92px)}
@@ -28,5 +28,5 @@ main>.band:before{background:radial-gradient(ellipse at 50% 50%,rgba(255,135,80,
 #wp-chapter-indicator button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #wp-chapter-name{position:fixed;right:52px;top:50%;z-index:79;transform:translateY(-50%) translateX(8px);padding:7px 10px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(8,12,18,.72);color:#e8edf3;font:9px Arial,sans-serif;letter-spacing:.16em;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
 #wp-chapter-indicator:hover+#wp-chapter-name{opacity:1;transform:translateY(-50%) translateX(0)}
-@media(max-width:760px){:root{scroll-snap-type:y proximity}#earth-intro,main>.hero,main>.immersive-showcase,main>.cinema-tour,main>#leistungen,main>#ablauf,main>#preise,main>.band,main>#kontakt,.footer{scroll-snap-stop:normal}main>.hero{min-height:calc(100svh - 76px)}main>.immersive-showcase,main>#leistungen,main>#ablauf,main>#preise,main>.band,main>#kontakt,.footer{min-height:100svh;padding-block:72px}#wp-chapter-indicator{right:7px;gap:7px;padding:9px 6px}#wp-chapter-indicator button{width:6px;height:6px}#wp-chapter-indicator button[aria-current=true]{height:18px}#wp-chapter-name{display:none}}
+@media(max-width:760px){:root{scroll-snap-type:none}#earth-intro,main>.hero,main>.immersive-showcase,main>.cinema-tour,main>#leistungen,main>#ablauf,main>#preise,main>.band,main>#kontakt,.footer{scroll-snap-stop:normal}main>.hero{min-height:calc(100svh - 76px)}main>.immersive-showcase,main>#leistungen,main>#ablauf,main>#preise,main>.band,main>#kontakt,.footer{min-height:100svh;padding-block:72px}#wp-chapter-indicator{right:7px;gap:7px;padding:9px 6px}#wp-chapter-indicator button{width:6px;height:6px}#wp-chapter-indicator button[aria-current=true]{height:18px}#wp-chapter-name{display:none}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto;scroll-snap-type:none}.wp-chapter,.wp-chapter:after,.wp-chapter .card,.wp-chapter .steps article{transition:none!important;transform:none!important}#wp-chapter-indicator,#wp-chapter-name{display:none!important}}
