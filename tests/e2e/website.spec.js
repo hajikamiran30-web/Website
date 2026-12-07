@@ -81,6 +81,27 @@ test.describe('WebsitePilot homepage', () => {
     await expect(page.locator('.header')).toHaveCSS('position', 'sticky');
   });
 
+  test('mobile hero selector and primary CTA fit in the first viewport', async ({ page }, testInfo) => {
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('./');
+      const cta = page.locator('#hero-start');
+      const metrics = await cta.evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        return {
+          top: rect.top,
+          bottom: rect.bottom,
+          height: rect.height,
+          viewport: window.innerHeight
+        };
+      });
+      console.log(`mobile hero CTA at ${width}px: ${JSON.stringify(metrics)}`);
+      expect(metrics.top, `CTA starts outside viewport at ${width}px`).toBeGreaterThanOrEqual(0);
+      expect(metrics.bottom, `CTA is clipped below viewport at ${width}px`).toBeLessThanOrEqual(metrics.viewport - 8);
+      await page.screenshot({ path: testInfo.outputPath(`hero-cta-${width}px.png`) });
+    }
+  });
+
   test('homepage remains usable across narrow, tablet and desktop widths', async ({ page }, testInfo) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./');
@@ -139,12 +160,16 @@ test.describe('WebsitePilot homepage', () => {
     const toggle = page.locator('[data-theme-switch]');
     const heroCta = page.locator('#hero-start');
     const brandAccent = page.locator('.header .brand b');
+    const navCta = page.locator('.header .navbtn');
+    const installCta = page.locator('.header .pwa-install');
     await expect(toggle).toBeVisible();
     await expect(toggle).toContainText('Rot-Schwarz');
     await expect(toggle).toHaveAttribute('aria-label', /Rot-Schwarz/);
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
     await expect(heroCta).toHaveCSS('background-color', 'rgb(255, 51, 79)');
     await expect(brandAccent).toHaveCSS('color', 'rgb(255, 51, 79)');
+    await expect(navCta).toHaveCSS('background-color', 'rgb(255, 51, 79)');
+    await expect(installCta).toHaveCSS('background-color', 'rgb(255, 51, 79)');
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await expect(toggle).toContainText('Blau-Schwarz');
@@ -152,6 +177,8 @@ test.describe('WebsitePilot homepage', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'blue');
     await expect(heroCta).toHaveCSS('background-color', 'rgb(75, 131, 255)');
     await expect(brandAccent).toHaveCSS('color', 'rgb(75, 131, 255)');
+    await expect(navCta).toHaveCSS('background-color', 'rgb(75, 131, 255)');
+    await expect(installCta).toHaveCSS('background-color', 'rgb(75, 131, 255)');
   });
 
   test('industry selection links to the matching generator template', async ({ page }) => {
