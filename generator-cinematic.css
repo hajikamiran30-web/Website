@@ -24,3 +24,22 @@ iframe{border:1px solid #ffffff35;border-radius:14px;background:#fff;box-shadow:
 .status,.hint,.help{color:#b7c3d0}
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.panel{position:relative;top:auto}.wrap{padding-top:28px}.preview-panel{min-height:480px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Final generator quality pass */
+button,.button,.controls button,.primary,.secondary{min-height:44px}
+button:focus-visible,.button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f0ad82;outline-offset:3px}
+.field input,.field select,.field textarea{min-height:44px}
+.preview-wrap{overscroll-behavior:contain}
+.preview-wrap iframe{display:block}
+@media(max-width:600px){
+ .wrap{padding:22px 14px 52px}
+ .workspace{gap:14px}
+ .panel{padding:17px}
+ .preview-head{align-items:flex-start}
+ .controls{flex-wrap:wrap}
+ .controls button{min-height:44px}
+ .preview-wrap{min-height:420px}
+}
+@media(prefers-reduced-motion:reduce){
+ .preview-wrap iframe,.panel,.preview-panel{animation:none!important;transition:none!important}
+}
