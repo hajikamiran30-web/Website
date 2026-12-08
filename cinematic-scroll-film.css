@@ -7,7 +7,7 @@
 .earth-copy p{color:#d4deea!important;max-width:430px}
 .earth-stage{position:absolute!important;z-index:4!important;right:5vw!important;left:auto!important;top:50%!important;width:min(55vw,760px)!important;aspect-ratio:1!important;height:auto!important;opacity:1;transform:translate3d(0,-50%,0) scale(.9);transform-origin:56% 50%!important;will-change:transform,opacity}
 .earth-orb{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:50%!important;overflow:hidden;filter:drop-shadow(0 0 42px #438de988)!important}
-.earth-real{animation:none!important}
+
 .cinematic-shot{position:absolute!important;z-index:2!important;inset:0!important;opacity:0;visibility:visible!important;animation:none!important;transition:none!important;will-change:opacity,transform;pointer-events:none}
 .cinematic-shot img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;opacity:1!important;filter:brightness(.76) saturate(.9)!important;transform:scale(1.12)!important;animation:none!important;will-change:transform}
 .cinematic-exterior{z-index:5!important}
