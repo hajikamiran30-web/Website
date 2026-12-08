@@ -1,23 +1,25 @@
 # Agent workflow setup
 
-This branch prepares repository-level agent guidance for the Website project.
+This repository contains project-level agent guardrails in `AGENTS.md` and uses `.agents/skills/` for Codex-compatible repository skills.
 
-## Prepared
-- Root `AGENTS.md`: project guardrails for coding agents.
-- Intended skill directory: `.agents/skills/` (Codex-compatible project skill location).
+## Installation
 
-## Uploaded tool bundle
-The supplied bundle contains:
-- Claudex Loop, Claudex Route, Codex Build, and Codex Review skills.
-- Impeccable frontend design skill, references, agent profiles, and helper scripts.
-- OpenHuman is a separate early-beta desktop application; it is not a repository skill and is not installed here.
+The workflow `.github/workflows/install-agent-skills.yml` installs the following pinned upstream skills into this repository:
 
-## Important status
-The skill source files from the ZIP have **not** been copied into this repository yet. The ZIP is available in the ChatGPT conversation as `website-agent-tools.zip`; this repository does not receive attachments automatically. Do not treat this preparation branch as a completed skill installation.
+- Claudex Loop
+- Claudex Route
+- Codex Build
+- Codex Review
+- Impeccable
 
-## Runtime requirements
-- Impeccable's bundled helper scripts require a compatible local project runtime; initialize it only in an environment that can run its commands.
-- Claudex's full cross-provider workflow requires both Codex CLI and Claude CLI, Python 3.10+, and authenticated CLI sessions.
-- OpenHuman requires a supported desktop operating system and should be installed separately from its official release.
+It checks the required skill entrypoints and runs Claudex's upstream metadata/reference validator before committing the installed files to `main`. Source commit pins are recorded in `docs/agent-tools/INSTALLED-SOURCES.md` after a successful run.
 
-No global tools, credentials, hooks, deployment settings, or paid services were configured by this branch.
+The workflow runs after its first merge to `main`, and can also be started manually from GitHub Actions. If repository Actions are disabled or the token lacks write permission, the workflow will fail rather than claim installation succeeded.
+
+## Runtime requirements and limits
+
+- Claudex's full cross-provider workflow requires Python 3.10+, Codex CLI, Claude CLI, and authenticated sessions for both. The skills do not install or authenticate those tools.
+- Impeccable's skill and bundled helper scripts are project-scoped. Project initialization, optional hooks, and design-context generation remain separate steps and are not run automatically.
+- OpenHuman is a separate early-beta desktop application, not a website skill or frontend dependency. It is intentionally not copied into this repository. Official release: https://github.com/tinyhumansai/openhuman/releases/latest
+
+No passwords or API keys are stored. No paid infrastructure, deployment settings, publication, global tools, or hooks are configured by the install workflow.
