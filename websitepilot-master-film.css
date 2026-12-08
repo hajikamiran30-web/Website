@@ -159,3 +159,14 @@ main>.hero,main>.immersive-showcase,main>.cinema-tour,main>#leistungen,main>#abl
  .cinema-booking-card>a{margin-top:10px;padding:10px 12px;font-size:8px}
  .cinema-scene:last-of-type .cinema-copy{bottom:14%!important}
 }
+
+/* The first viewport keeps the actual generator entry point in the cinematic opening. */
+.earth-intro .wp-hero-card{left:clamp(22px,7vw,100px);right:auto;top:50%;width:min(430px,42vw);padding:clamp(20px,2.4vw,30px);transform:translate3d(0,-50%,0);z-index:12}
+.earth-intro .wp-hero-card h1{font:600 clamp(27px,3vw,40px)/1.04 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:16px 0 21px}
+.earth-intro .wp-hero-card p{font-size:9px;line-height:1.5;color:#d5dce5;margin:12px 0 0}
+@media(max-width:760px){
+ .earth-intro .wp-hero-card{left:7%;right:7%;top:12%;width:auto;max-width:440px;padding:17px 18px 16px;transform:none}
+ .earth-intro .wp-hero-card h1{font-size:clamp(28px,7.4vw,36px);margin:12px 0 14px}
+ .earth-intro .wp-hero-card select{height:42px}
+ .earth-intro .wp-hero-cta{min-height:43px}
+}
