@@ -119,3 +119,54 @@ main>.hero,main>.immersive-showcase,main>.cinema-tour,main>#leistungen,main>#abl
  #wp-master-meter,#wp-master-chapter{display:none!important}
  .cinema-art img,.hero .visual,.portal{transform:none!important}
 }
+
+
+/* Reference-video adaptation: laptop website build + step-inside booking concept */
+.wp-build-screen{position:absolute;inset:0 0 16%;overflow:hidden;border:clamp(7px,.8vw,12px) solid #172332;border-bottom-width:14px;border-radius:12px;background:linear-gradient(145deg,#d9e8f4,#17283a 78%);box-shadow:0 0 0 1px #ffffff80,0 26px 65px #000b,inset 0 0 0 1px #ffffff28}
+.wp-build-browser{position:absolute;z-index:12;left:0;right:0;top:0;height:clamp(20px,2.1vw,30px);display:flex;align-items:center;gap:7px;padding:0 12px;background:linear-gradient(#1b2837,#0d1622);border-bottom:1px solid #ffffff24}
+.wp-build-browser i{width:6px;height:6px;border-radius:50%;background:#ff766e;box-shadow:0 0 8px #ff766e55}
+.wp-build-browser i:nth-child(2){background:#f6c56f;box-shadow:0 0 8px #f6c56f55}
+.wp-build-browser i:nth-child(3){background:#6dd6a0;box-shadow:0 0 8px #6dd6a055}
+.wp-build-browser span{margin-left:8px;color:#c7d6e4;font:600 7px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.wp-build-keyboard{position:absolute;z-index:1;left:-4%;right:-4%;bottom:4%;height:13%;border-radius:0 0 16px 16px;background:linear-gradient(180deg,#c8d0d7,#7b8793 55%,#202c39);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);box-shadow:0 15px 25px #0008}
+.wp-build-keyboard:before{content:"";position:absolute;left:15%;right:15%;top:18%;height:38%;background:repeating-linear-gradient(90deg,#263340 0 3px,transparent 3px 8px),repeating-linear-gradient(0deg,#263340 0 2px,transparent 2px 8px);opacity:.65}
+.wp-build-keyboard:after{content:"";position:absolute;left:42%;right:42%;bottom:12%;height:18%;background:#5b6672;border-radius:4px}
+.wp-build-caption{z-index:13;top:5%;right:3%;color:#e5b98f;text-shadow:0 2px 10px #000}
+.cinema-booking-card{position:absolute;z-index:4;right:clamp(24px,7vw,108px);top:20%;width:min(390px,35vw);padding:clamp(18px,2vw,27px);border:1px solid #ffffff55;border-radius:18px;background:linear-gradient(145deg,rgba(13,20,29,.82),rgba(8,12,19,.74));box-shadow:0 24px 70px #0009,inset 0 1px #ffffff18;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#f7f4ef}
+.cinema-booking-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:1px solid #ffffff25;color:#f1bd96;font:700 8px Arial,sans-serif;letter-spacing:.17em}
+.cinema-booking-top b{color:#d7e0e9;font-size:7px;letter-spacing:.1em}
+.cinema-booking-card h4{margin:18px 0 8px;font:500 clamp(20px,2.1vw,28px)/1.04 Georgia,serif;color:#fff}
+.cinema-booking-card p{margin:0 0 15px;color:#cbd2dc;font:400 11px/1.6 Arial,sans-serif}
+.cinema-booking-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cinema-booking-slots span{padding:10px 5px;text-align:center;border:1px solid #ffffff30;border-radius:8px;background:#ffffff0b;color:#f2e7dc;font:700 8px Arial,sans-serif;letter-spacing:.05em}
+.cinema-booking-card>a{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px;padding:12px 14px;border-radius:999px;background:linear-gradient(110deg,#f1c39f,#e7eaf0);color:#121923;font:700 9px Arial,sans-serif;letter-spacing:.02em}
+.cinema-booking-card>a:focus-visible{outline:2px solid #ffd1aa;outline-offset:4px}
+.cinema-track{height:780vh!important}
+@media(max-width:1050px){.cinema-track{height:800vh!important}}
+@media(max-width:760px){
+ .wp-build{right:-8%!important;top:9%!important;width:78vw!important;height:52%!important}
+ .wp-build-screen{inset:0 0 18%;border-radius:9px}
+ .wp-build-browser{height:19px;padding:0 7px;gap:5px}
+ .wp-build-browser i{width:5px;height:5px}
+ .wp-build-browser span{font-size:5px;letter-spacing:.08em}
+ .wp-build-keyboard{height:12%;bottom:5%}
+ .wp-build-caption{top:5%;right:3%;font-size:6px}
+ .cinema-track{height:800vh!important}
+ .cinema-booking-card{top:7%;left:7%;right:7%;width:auto;max-width:350px;padding:14px;border-radius:14px}
+ .cinema-booking-card h4{font-size:18px;margin:12px 0 6px}
+ .cinema-booking-card p{font-size:9px;margin-bottom:10px}
+ .cinema-booking-slots span{padding:8px 3px;font-size:7px}
+ .cinema-booking-card>a{margin-top:10px;padding:10px 12px;font-size:8px}
+ .cinema-scene:last-of-type .cinema-copy{bottom:14%!important}
+}
+
+/* The first viewport keeps the actual generator entry point in the cinematic opening. */
+.earth-intro .wp-hero-card{left:clamp(22px,7vw,100px);right:auto;top:50%;width:min(430px,42vw);padding:clamp(20px,2.4vw,30px);transform:translate3d(0,-50%,0);z-index:12}
+.earth-intro .wp-hero-card h1{font:600 clamp(27px,3vw,40px)/1.04 "Cormorant Garamond",Georgia,serif!important;letter-spacing:-.02em!important;margin:16px 0 21px!important}
+.earth-intro .wp-hero-card p{font-size:9px;line-height:1.5;color:#d5dce5;margin:12px 0 0}
+@media(max-width:760px){
+ .earth-intro .wp-hero-card{left:7%;right:7%;top:12%;width:auto;max-width:440px;padding:17px 18px 16px;transform:none}
+ .earth-intro .wp-hero-card h1{font-size:clamp(28px,7.4vw,36px)!important;margin:12px 0 14px!important}
+ .earth-intro .wp-hero-card select{height:42px}
+ .earth-intro .wp-hero-cta{min-height:43px}
+}

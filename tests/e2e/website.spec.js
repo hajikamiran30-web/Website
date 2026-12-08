@@ -297,4 +297,55 @@ test.describe('WebsitePilot homepage', () => {
     }));
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 4);
   });
+  test('cinematic Earth opening follows the sticky header and precedes the architecture journey', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    const intro = page.locator('#earth-intro');
+    await expect(intro).toHaveCount(1);
+    await expect(intro.locator('.earth-stage svg')).toBeAttached();
+    await expect(intro.locator('.earth-real')).toHaveAttribute('src', /science.nasa.gov/);
+    await expect(intro.locator('.earth-credit')).toHaveAttribute('href', /science.nasa.gov/);
+    await expect(intro.locator('.cinematic-shot')).toHaveCount(4);
+    await expect(page.locator('.cinematic-skip')).toBeVisible();
+    const pageOrder = await page.evaluate(() => {
+      const banner = document.querySelector('.test-banner');
+      const header = document.querySelector('.header');
+      const intro = document.querySelector('#earth-intro');
+      const journey = document.querySelector('.wp-journey');
+      const follows = (a, b) => Boolean(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
+      return follows(banner, header) && follows(header, intro) && follows(intro, journey);
+    });
+    expect(pageOrder).toBe(true);
+  });
+
+  test('cinematic intro skip control moves directly to the architecture journey', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    await page.locator('.cinematic-skip').click();
+    await expect(page.locator('.wp-journey')).toBeInViewport();
+  });
+
+
+  test('reference-video laptop build is framed as a live website preview', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    const laptop = page.locator('.wp-build');
+    await expect(laptop.locator('.wp-build-screen')).toBeAttached();
+    await expect(laptop.locator('.wp-build-browser')).toContainText('websitepilot.de / live preview');
+    await expect(laptop.locator('.wp-build-model [data-wp-build-layer]')).toHaveCount(9);
+    await expect(laptop.locator('.wp-build-keyboard')).toBeAttached();
+  });
+
+  test('immersive reference chapter shows a clearly marked non-bookable viewing mockup', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    await expect(page.locator('[data-cinema-scene]')).toHaveCount(8);
+    await expect(page.locator('.cinema-index i')).toHaveCount(8);
+    await expect(page.locator('.cinema-counter')).toContainText('08');
+    const booking = page.locator('.cinema-booking-card');
+    await expect(booking).toContainText('DEMO · NICHT BUCHBAR');
+    await expect(booking.locator('a')).toHaveAttribute('href', 'generator.html?industry=immobilien');
+  });
+
+
 });
