@@ -297,4 +297,28 @@ test.describe('WebsitePilot homepage', () => {
     }));
     expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport + 4);
   });
+  test('cinematic Earth opening precedes the test banner and includes all transition layers', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    const intro = page.locator('#earth-intro');
+    await expect(intro).toHaveCount(1);
+    await expect(intro.locator('.earth-stage svg')).toBeAttached();
+    await expect(intro.locator('.cinematic-shot')).toHaveCount(4);
+    await expect(page.locator('.cinematic-skip')).toBeVisible();
+    const introBeforeBanner = await page.evaluate(() => {
+      const intro = document.querySelector('#earth-intro');
+      const banner = document.querySelector('.test-banner');
+      return Boolean(intro && banner && (intro.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING));
+    });
+    expect(introBeforeBanner).toBe(true);
+  });
+
+  test('cinematic intro skip control moves directly to the architecture journey', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    await page.locator('.cinematic-skip').click();
+    await expect(page.locator('.wp-journey')).toBeInViewport();
+  });
+
+
 });
