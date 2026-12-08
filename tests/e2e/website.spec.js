@@ -323,4 +323,26 @@ test.describe('WebsitePilot homepage', () => {
   });
 
 
+  test('reference-video laptop build is framed as a live website preview', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    const laptop = page.locator('.wp-build');
+    await expect(laptop.locator('.wp-build-screen')).toBeAttached();
+    await expect(laptop.locator('.wp-build-browser')).toContainText('websitepilot.de / live preview');
+    await expect(laptop.locator('.wp-build-model [data-wp-build-layer]')).toHaveCount(9);
+    await expect(laptop.locator('.wp-build-keyboard')).toBeAttached();
+  });
+
+  test('immersive reference chapter shows a clearly marked non-bookable viewing mockup', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    await expect(page.locator('[data-cinema-scene]')).toHaveCount(8);
+    await expect(page.locator('.cinema-index i')).toHaveCount(8);
+    await expect(page.locator('.cinema-counter')).toContainText('08');
+    const booking = page.locator('.cinema-booking-card');
+    await expect(booking).toContainText('DEMO · NICHT BUCHBAR');
+    await expect(booking.locator('a')).toHaveAttribute('href', 'generator.html?industry=immobilien');
+  });
+
+
 });
