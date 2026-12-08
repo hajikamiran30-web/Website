@@ -303,6 +303,8 @@ test.describe('WebsitePilot homepage', () => {
     const intro = page.locator('#earth-intro');
     await expect(intro).toHaveCount(1);
     await expect(intro.locator('.earth-stage svg')).toBeAttached();
+    await expect(intro.locator('.earth-real')).toHaveAttribute('src', /science.nasa.gov/);
+    await expect(intro.locator('.earth-credit')).toHaveAttribute('href', /science.nasa.gov/);
     await expect(intro.locator('.cinematic-shot')).toHaveCount(4);
     await expect(page.locator('.cinematic-skip')).toBeVisible();
     const introBeforeBanner = await page.evaluate(() => {
