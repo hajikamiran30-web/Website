@@ -1,0 +1,82 @@
+name: Install pinned project agent skills
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/install-agent-skills.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: install-pinned-agent-skills
+  cancel-in-progress: false
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Website
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch pinned upstream skill sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none https://github.com/chaseai-yt/claudex-loop.git /tmp/claudex-loop
+          git -C /tmp/claudex-loop checkout --detach 53cddc42e39346fb8c6d5d612281a3b1add14e66
+          git clone --filter=blob:none https://github.com/pbakaus/impeccable.git /tmp/impeccable
+          git -C /tmp/impeccable checkout --detach ba0e130838563317b4cc0488e64f1d883f80f415
+
+      - name: Install repository-scoped skills
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .agents/skills docs/agent-tools
+          for skill in claudex-loop claudex-route codex-build codex-review; do
+            test -f "/tmp/claudex-loop/skills/$skill/SKILL.md"
+            rm -rf ".agents/skills/$skill"
+            cp -R "/tmp/claudex-loop/skills/$skill" ".agents/skills/$skill"
+          done
+          test -f /tmp/impeccable/.agents/skills/impeccable/SKILL.md
+          rm -rf .agents/skills/impeccable
+          cp -R /tmp/impeccable/.agents/skills/impeccable .agents/skills/impeccable
+          cp /tmp/claudex-loop/LICENSE LICENSE-CLAUDEX-MIT
+          cp /tmp/impeccable/LICENSE LICENSE-IMPECCABLE-APACHE-2.0
+          cat > docs/agent-tools/INSTALLED-SOURCES.md <<'EOF'
+          # Installed agent skill sources
+
+          The repository-scoped skills under `.agents/skills/` are copied from these immutable upstream commits:
+
+          - Claudex Loop, Route, Codex Build and Codex Review: `chaseai-yt/claudex-loop@53cddc42e39346fb8c6d5d612281a3b1add14e66`
+          - Impeccable: `pbakaus/impeccable@ba0e130838563317b4cc0488e64f1d883f80f415`
+
+          OpenHuman is intentionally not vendored: it is a separate early-beta desktop application, not a repository skill or frontend dependency. See the official release page: https://github.com/tinyhumansai/openhuman/releases/latest
+
+          Runtime prerequisites remain external: Claudex's full cross-provider workflow needs Python 3.10+, Codex CLI, Claude CLI, and authenticated sessions. The skills do not install CLIs, create credentials, enable hooks, or change deployment settings.
+          EOF
+          test -f .agents/skills/claudex-loop/SKILL.md
+          test -f .agents/skills/claudex-route/SKILL.md
+          test -f .agents/skills/codex-build/SKILL.md
+          test -f .agents/skills/codex-review/SKILL.md
+          test -f .agents/skills/impeccable/SKILL.md
+          python3 /tmp/claudex-loop/scripts/validate.py
+          git diff --check
+
+      - name: Commit installed skills
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .agents/skills LICENSE-CLAUDEX-MIT LICENSE-IMPECCABLE-APACHE-2.0 docs/agent-tools/INSTALLED-SOURCES.md
+          if git diff --cached --quiet; then
+            echo "Pinned skills are already installed."
+            exit 0
+          fi
+          git commit -m "Install pinned project agent skills"
+          git push origin HEAD:main
